@@ -13,6 +13,7 @@ import { GameSettingsPage } from '@/pages/game-settings-page';
 import { GameWishesPage } from '@/pages/game-wishes-page';
 import { GamesPage } from '@/pages/games-page';
 import { JoinByCodePage, JoinByTokenPage } from '@/pages/join-page';
+import { NotificationsPage } from '@/pages/notifications-page';
 import { OnboardingPage } from '@/pages/onboarding-page';
 import { ProfilePage } from '@/pages/profile-page';
 import { ProfileSettingsPage } from '@/pages/profile-settings-page';
@@ -44,8 +45,7 @@ export function AppRouter() {
           />
           <Route path="games/:id/manage" element={<GameManagePage />} />
           <Route path="games/:id/settings" element={<GameSettingsPage />} />
-
-
+          <Route path="notifications" element={<NotificationsPage />} />
           <Route path="profile" element={<ProfilePage />} />
           <Route path="profile/settings" element={<ProfileSettingsPage />} />
         </Route>

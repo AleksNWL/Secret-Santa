@@ -11,7 +11,7 @@
     "lint": "eslint \"src/**/*.ts\"",
     "test": "vitest run",
     "test:unit": "vitest run src/draw/derangement.spec.ts",
-    "test:integration": "vitest run src/draw/draw.integration.spec.ts src/recipient/recipient.integration.spec.ts src/chat/chat.isolation.spec.ts",
+    "test:integration": "vitest run src/draw/draw.integration.spec.ts src/recipient/recipient.integration.spec.ts src/chat/chat.isolation.spec.ts src/lifecycle/lifecycle.integration.spec.ts",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:migrate:deploy": "prisma migrate deploy",

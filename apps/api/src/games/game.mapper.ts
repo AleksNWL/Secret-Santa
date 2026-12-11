@@ -182,6 +182,18 @@ export function mapGameHub(input: {
         (game.status === GameStatus.PREPARING ||
           game.status === GameStatus.EXCHANGE ||
           game.status === GameStatus.COMPLETED),
+      canStartExchange:
+        isOrganizer && game.status === GameStatus.PREPARING,
+      canCompleteGame:
+        isOrganizer && game.status === GameStatus.EXCHANGE,
+      canCancelGame:
+        isOrganizer &&
+        (game.status === GameStatus.RECRUITING ||
+          game.status === GameStatus.PREPARING),
+      canSendReminder:
+        isOrganizer &&
+        game.status !== GameStatus.CANCELLED &&
+        game.status !== GameStatus.COMPLETED,
     },
   };
 }

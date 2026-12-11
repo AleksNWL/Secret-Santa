@@ -102,7 +102,8 @@ Member может снять `giftSelected`/`giftReady` до `giftGiven`; `giftG
 | B | Только авто |
 | C | Только вручную организатором |
 
-**Статус:** OPEN
+**Статус:** CLOSED — **A**  
+Scheduler + `POST /games/:id/exchange/start`.
 
 ---
 
@@ -114,7 +115,8 @@ Member может снять `giftSelected`/`giftReady` до `giftGiven`; `giftG
 | B | Запретить cancel после draw; только complete |
 | C | Cancel в PREPARING и EXCHANGE |
 
-**Статус:** OPEN
+**Статус:** CLOSED — **A**  
+Cancel в RECRUITING и PREPARING; EXCHANGE — нет. Assignments сохраняются; CANCELLED закрывает чаты.
 
 ---
 
@@ -126,7 +128,9 @@ Member может снять `giftSelected`/`giftReady` до `giftGiven`; `giftG
 | B | Авто через N дней после exchangeAt |
 | C | Авто, когда все giftReceived |
 
-**Статус:** OPEN
+**Статус:** CLOSED — **A**  
+`POST /games/:id/complete`; чаты read-only.
+
 
 ---
 

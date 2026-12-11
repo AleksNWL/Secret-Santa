@@ -6,10 +6,15 @@ import { GameAccessService } from '../games/game-access.service';
 import { MessageRateLimiter } from './message-rate-limiter';
 import type { ReportMessageInput, SendMessageInput } from './chat.schemas';
 
-const CHAT_STATUSES: GameStatus[] = [
+const CHAT_READ_STATUSES: GameStatus[] = [
   GameStatus.PREPARING,
   GameStatus.EXCHANGE,
   GameStatus.COMPLETED,
+];
+
+const CHAT_WRITE_STATUSES: GameStatus[] = [
+  GameStatus.PREPARING,
+  GameStatus.EXCHANGE,
 ];
 
 const SANTA_TITLE = 'Твой Тайный Санта';
@@ -35,7 +40,7 @@ export class ChatService {
 
   async listConversations(gameId: string, userId: string) {
     const { game, membership } = await this.access.requireMember(gameId, userId);
-    if (!CHAT_STATUSES.includes(game.status)) {
+    if (!CHAT_READ_STATUSES.includes(game.status)) {
       throw new AppError(
         'GAME_STATE_INVALID',
         'Chats are available after the draw',
@@ -186,6 +191,16 @@ export class ChatService {
   ) {
     this.rateLimiter.assertAllowed(userId);
     const access = await this.requireConversationAccess(conversationId, userId);
+    const game = await this.prisma.game.findUniqueOrThrow({
+      where: { id: access.gameId },
+    });
+    if (!CHAT_WRITE_STATUSES.includes(game.status)) {
+      throw new AppError(
+        'GAME_STATE_INVALID',
+        'Chat is read-only in this game state',
+        409,
+      );
+    }
 
     if (input.clientIdempotencyKey) {
       const existing = await this.prisma.message.findFirst({
@@ -398,7 +413,7 @@ export class ChatService {
       throw new AppError('NOT_FOUND', 'Conversation not found', 404);
     }
 
-    if (!CHAT_STATUSES.includes(conversation.game.status)) {
+    if (!CHAT_READ_STATUSES.includes(conversation.game.status)) {
       throw new AppError(
         'GAME_STATE_INVALID',
         'Chat unavailable in current game state',

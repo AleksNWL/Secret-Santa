@@ -1,7 +1,7 @@
 # Progress
 
 **Обновлено:** 2026-12-11  
-**Текущая фаза:** Phase 7 — Chat  
+**Текущая фаза:** Phase 8 — Notifications & Lifecycle  
 **Статус фазы:** DONE
 
 ## Сводка
@@ -16,29 +16,27 @@
 | 5 Draw | DONE | 8 / 8 |
 | 6 Recipient & Gifts | DONE | 7 / 7 |
 | 7 Chat | DONE | 9 / 9 |
-| 8 Notifications & Lifecycle | TODO | 0 / 8 |
+| 8 Notifications & Lifecycle | DONE | 8 / 8 |
 | 9 Polish & Release | TODO | 0 / 8 |
 
 ## Сейчас
 
-- Conversations на draw; list с `my_recipient` / `my_santa` без linkage.
-- Messages REST + Idempotency-Key; unread/read; report; rate limit.
-- Socket.IO `/chat` (OQ-17A); UI list + thread.
-- `CHAT_MESSAGE` notifications без giver identity.
-- Isolation tests для mutual pair.
+- Notifications CRUD + unread badge + center UI.
+- Reminder cron: draw/gift/reveal; auto EXCHANGE по `exchangeAt`.
+- Lifecycle: exchange start, complete, cancel (RECRUITING/PREPARING), org reminders.
+- OQ-08/09/10 → A.
+- Chat write только PREPARING/EXCHANGE; COMPLETED — read-only.
 
-## Проверки Phase 7
+## Проверки Phase 8
 
-- `pnpm --filter @secret-santa/api test` — OK (12)
+- `pnpm --filter @secret-santa/api test` — OK (14)
 - `pnpm typecheck` / `lint` / `build` — OK
 
 ## Известные ограничения
 
-- Notification center UI — Phase 8.
-- Org lifecycle EXCHANGE/COMPLETED — Phase 8.
-- Attachments/reactions — out of MVP.
+- In-app only (нет email/push).
+- Visual polish / a11y / prod deploy — Phase 9.
 
 ## Следующая задача
 
-**`NOTIFY-001` — Notifications schema + CRUD API** (старт Phase 8) после подтверждения.
-  _(Notification rows уже пишутся; Phase 8 — list/read/badge UI + reminders/lifecycle.)_
+**`RELEASE-001` — Visual concept ADR + tokens** (старт Phase 9) после подтверждения.

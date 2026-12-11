@@ -2,11 +2,14 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   cancelGame,
+  completeGame,
   getGame,
   getInvitation,
   getManageOverview,
   removeMember,
+  sendOrgReminder,
   startDraw,
+  startExchange,
 } from '@/features/games/api';
 import { useToast } from '@/shared/ui/toast-context';
 
@@ -68,6 +71,53 @@ export function GameManagePage() {
       pushToast({
         tone: 'error',
         title: 'Не удалось запустить жеребьёвку',
+        description: error instanceof Error ? error.message : 'Unknown error',
+      });
+    },
+  });
+
+  const exchangeMutation = useMutation({
+    mutationFn: () => startExchange(id),
+    onSuccess: async () => {
+      await invalidate();
+      pushToast({ title: 'Этап вручения начат' });
+    },
+    onError: (error) => {
+      pushToast({
+        tone: 'error',
+        title: 'Не удалось начать вручение',
+        description: error instanceof Error ? error.message : 'Unknown error',
+      });
+    },
+  });
+
+  const completeMutation = useMutation({
+    mutationFn: () => completeGame(id),
+    onSuccess: async () => {
+      await invalidate();
+      pushToast({ title: 'Игра завершена' });
+      navigate(`/games/${id}`);
+    },
+    onError: (error) => {
+      pushToast({
+        tone: 'error',
+        title: 'Не удалось завершить',
+        description: error instanceof Error ? error.message : 'Unknown error',
+      });
+    },
+  });
+
+  const remindMutation = useMutation({
+    mutationFn: () =>
+      sendOrgReminder(id, 'Не забудьте про подготовку подарков и чаты.'),
+    onSuccess: async (result) => {
+      await invalidate();
+      pushToast({ title: `Напоминание отправлено (${result.notified})` });
+    },
+    onError: (error) => {
+      pushToast({
+        tone: 'error',
+        title: 'Не удалось напомнить',
         description: error instanceof Error ? error.message : 'Unknown error',
       });
     },
@@ -200,19 +250,68 @@ export function GameManagePage() {
             {drawMutation.isPending ? 'Жеребьёвка…' : 'Запустить жеребьёвку'}
           </button>
         ) : null}
+        {game.cta.canStartExchange ? (
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={exchangeMutation.isPending}
+            onClick={() => {
+              if (window.confirm('Начать этап вручения досрочно?')) {
+                exchangeMutation.mutate();
+              }
+            }}
+          >
+            Начать вручение
+          </button>
+        ) : null}
+        {game.cta.canCompleteGame ? (
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={completeMutation.isPending}
+            onClick={() => {
+              if (
+                window.confirm(
+                  'Завершить игру? Чаты станут только для чтения, прогресс подарков закроется.',
+                )
+              ) {
+                completeMutation.mutate();
+              }
+            }}
+          >
+            Завершить игру
+          </button>
+        ) : null}
+        {game.cta.canSendReminder ? (
+          <button
+            type="button"
+            className="btn btn-secondary"
+            disabled={remindMutation.isPending}
+            onClick={() => remindMutation.mutate()}
+          >
+            Напомнить участникам
+          </button>
+        ) : null}
         <Link className="btn btn-secondary" to={`/games/${id}/settings`}>
           Настройки
         </Link>
         <Link className="btn btn-secondary" to={`/games/${id}`}>
           К игре
         </Link>
-        {game.status === 'RECRUITING' ? (
+        {game.cta.canCancelGame ? (
           <button
             type="button"
             className="btn btn-danger"
             disabled={cancelMutation.isPending}
             onClick={() => {
-              if (window.confirm('Отменить игру? Приглашения перестанут работать.')) {
+              const afterDraw = game.status === 'PREPARING';
+              if (
+                window.confirm(
+                  afterDraw
+                    ? 'Отменить игру после жеребьёвки? Назначения сохранятся, чаты закроются.'
+                    : 'Отменить игру? Приглашения перестанут работать.',
+                )
+              ) {
                 cancelMutation.mutate();
               }
             }}

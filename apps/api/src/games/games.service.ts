@@ -320,15 +320,24 @@ export class GamesService {
     };
   }
 
+  /** OQ-09A: cancel in RECRUITING or PREPARING. */
   async cancel(gameId: string, userId: string) {
     const { game } = await this.access.requireOrganizer(gameId, userId);
-    if (game.status !== GameStatus.RECRUITING) {
+    if (
+      game.status !== GameStatus.RECRUITING &&
+      game.status !== GameStatus.PREPARING
+    ) {
       throw new AppError(
         'GAME_STATE_INVALID',
-        'Only recruiting games can be cancelled in this phase',
+        'Cancel is allowed only in RECRUITING or PREPARING',
         409,
       );
     }
+
+    const members = await this.prisma.gameMember.findMany({
+      where: { gameId, leftAt: null, isPlaying: true },
+      select: { userId: true },
+    });
 
     await this.prisma.$transaction([
       this.prisma.game.update({
@@ -347,10 +356,27 @@ export class GamesService {
           gameId,
           type: 'game_cancelled',
           actorUserId: userId,
-          payload: {},
+          payload: { fromStatus: game.status },
         },
       }),
     ]);
+
+    const dedupeKey = `GAME_CANCELLED:${gameId}`;
+    await Promise.all(
+      [...new Set(members.map((m) => m.userId))].map((uid) =>
+        this.prisma.notification.upsert({
+          where: { userId_dedupeKey: { userId: uid, dedupeKey } },
+          create: {
+            userId: uid,
+            gameId,
+            type: 'GAME_CANCELLED',
+            dedupeKey,
+            payload: { gameId },
+          },
+          update: { readAt: null, payload: { gameId } },
+        }),
+      ),
+    );
 
     return this.getHub(gameId, userId);
   }

@@ -75,6 +75,10 @@ export type GameHub = {
     canViewRecipient: boolean;
     canUpdateGift: boolean;
     canOpenChats: boolean;
+    canStartExchange: boolean;
+    canCompleteGame: boolean;
+    canCancelGame: boolean;
+    canSendReminder: boolean;
   };
 };
 

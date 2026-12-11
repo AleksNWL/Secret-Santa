@@ -116,3 +116,22 @@ export function updateGift(
 export function getManageOverview(gameId: string) {
   return api.get<ManageOverview>(`/games/${gameId}/manage/overview`);
 }
+
+export function startExchange(gameId: string) {
+  return api.post<{ status: string; already: boolean }>(
+    `/games/${gameId}/exchange/start`,
+  );
+}
+
+export function completeGame(gameId: string) {
+  return api.post<{ status: string; already: boolean }>(
+    `/games/${gameId}/complete`,
+  );
+}
+
+export function sendOrgReminder(gameId: string, message?: string) {
+  return api.post<{ ok: boolean; notified: number }>(
+    `/games/${gameId}/reminders`,
+    { message },
+  );
+}

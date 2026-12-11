@@ -330,35 +330,36 @@
 
 ### NOTIFY-001 — Notifications schema + CRUD API
 - **Deps:** AUTH-004
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### NOTIFY-002 — Notification center UI + badge
 - **Deps:** NOTIFY-001
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### NOTIFY-003 — Reminder jobs (draw/gift/exchange)
 - **Deps:** NOTIFY-001, scheduler
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### LIFE-001 — PREPARING → EXCHANGE transition
 - **Deps:** OQ-08; DRAW-003
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### LIFE-002 — Complete + archive
 - **Deps:** OQ-10; LIFE-001
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### LIFE-003 — Cancel flows
 - **Deps:** OQ-09
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### LIFE-004 — Org reminders
 - **Deps:** NOTIFY-001, GAME-005
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### LIFE-005 — End-to-end lifecycle smoke
 - **Deps:** LIFE-002, CHAT-005, RECIPIENT-002
-- **Статус:** TODO
+- **Статус:** DONE
+
 
 ---
 

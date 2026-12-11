@@ -156,6 +156,12 @@ export function GameHubPage() {
         {me?.hasRevealedRecipient ? (
           <p className="status-ok">Получатель уже открыт.</p>
         ) : null}
+        {game.status === 'EXCHANGE' ? (
+          <p className="status-ok">Идёт этап вручения подарков.</p>
+        ) : null}
+        {game.status === 'COMPLETED' ? (
+          <p className="status-ok">Игра завершена. Чаты доступны для чтения.</p>
+        ) : null}
       </div>
 
       {game.cta.canUpdateGift && me ? (

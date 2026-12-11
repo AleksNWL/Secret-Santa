@@ -1,9 +1,20 @@
+import { useQuery } from '@tanstack/react-query';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useMe } from '@/features/auth/use-me';
+import { getUnreadCount } from '@/features/notifications/api';
 
 export function AppShell() {
   const meQuery = useMe();
   const authed = meQuery.isSuccess && Boolean(meQuery.data);
+
+  const unreadQuery = useQuery({
+    queryKey: ['notifications', 'unread'],
+    queryFn: getUnreadCount,
+    enabled: authed,
+    refetchInterval: 30_000,
+  });
+
+  const unread = unreadQuery.data?.count ?? 0;
 
   return (
     <div className="app-shell">
@@ -16,6 +27,10 @@ export function AppShell() {
             <>
               <NavLink to="/games">Игры</NavLink>
               <NavLink to="/join">Присоединиться</NavLink>
+              <NavLink to="/notifications" className="nav-notify">
+                Уведомления
+                {unread > 0 ? <span className="nav-badge">{unread}</span> : null}
+              </NavLink>
               <NavLink to="/profile">Профиль</NavLink>
             </>
           ) : (
