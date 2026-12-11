@@ -1,0 +1,11 @@
+---
+description: Testing priorities for Secret Santa
+alwaysApply: false
+globs: "**/*.{ts,tsx}"
+---
+
+# Testing priority
+
+- Prioritize automated tests for draw integrity, authZ, invites, lifecycle, and anonymity leaks.
+- Do not require tests for every UI screen.
+- Strategy: `docs/development/testing-strategy.md`.

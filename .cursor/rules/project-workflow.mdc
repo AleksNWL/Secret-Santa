@@ -1,0 +1,14 @@
+---
+description: Core workflow for Secret Santa agents
+alwaysApply: true
+---
+
+# Secret Santa — workflow
+
+- Docs in `docs/` are the source of truth. Read `AGENTS.md` + `docs/development/progress.md` before work.
+- Work on **one** task from `docs/development/tasks.md`. Do not start the next task unprompted.
+- Do not expand scope beyond the task / MVP (`docs/product/scope.md`).
+- Do not change business rules without an explicit decision in `docs/product/` or `docs/decisions/`.
+- After a task: update `tasks.md`, `progress.md`, and touched docs; then stop.
+- Never mark DONE unless acceptance criteria and applicable checks actually passed.
+- Phase 1+ implementation requires explicit human approval after Phase 0.

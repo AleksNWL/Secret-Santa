@@ -1,0 +1,13 @@
+---
+description: Architecture and stack boundaries
+alwaysApply: true
+---
+
+# Architecture boundaries
+
+- Modular monolith only — no microservices, Kafka, K8s for MVP.
+- Prefer simple reliable solutions; no premature Redis/queues unless a concrete need is documented.
+- Backend owns authZ, draw, anonymity. UI hiding is not security.
+- Prisma models are not public API DTOs — map explicitly.
+- Follow module boundaries in `docs/architecture/backend.md`.
+- Significant architecture changes need an ADR in `docs/decisions/`.

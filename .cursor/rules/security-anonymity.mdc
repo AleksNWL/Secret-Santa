@@ -1,0 +1,14 @@
+---
+description: Security and Secret Santa anonymity rules
+alwaysApply: true
+---
+
+# Security & anonymity
+
+- Authorize every sensitive action on the server (membership, org role, conversation access).
+- Never expose draw assignments or recipient identity before `recipientViewedAt`.
+- Anonymous Santa side must not leak giver identity in REST/WS/notifications.
+- Mutual pair chats are two isolated conversations with no API linkage.
+- Do not log assignments, chat bodies, or OAuth tokens.
+- Validate input server-side; rate-limit auth, join, and messages.
+- Details: `docs/architecture/security.md`, `docs/architecture/chat.md`.
