@@ -30,6 +30,10 @@ pnpm-debug.log*
 apps/api/prisma/*.db
 apps/api/prisma/*.db-journal
 
+# Uploads (local avatars)
+uploads/
+apps/api/uploads/
+
 # Misc
 .turbo/
 tmp/

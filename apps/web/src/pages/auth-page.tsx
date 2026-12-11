@@ -53,17 +53,17 @@ export function AuthPage() {
         />
         <p className="brand-hero">Secret Santa</p>
       </div>
-      <h1 className="auth-title">Играйте по-честному</h1>
+      <h1 className="auth-title">Новый год ближе, чем кажется</h1>
       <p className="lede">
-        Создавайте игры, приглашайте друзей, открывайте конверт и готовьте подарки —
-        без утечек до жеребьёвки.
+        Соберите друзей, запустите жеребьёвку и откройте конверт — подарки без спойлеров до
+        самого праздника.
       </p>
 
       <div className="auth-visual" aria-hidden>
-        <div className="envelope envelope-idle">
+        <div className="envelope envelope-idle envelope-festive">
           <div className="envelope-flap" />
           <div className="envelope-body">
-            <span>Тайный Санта</span>
+            <span>С Новым годом</span>
           </div>
         </div>
       </div>

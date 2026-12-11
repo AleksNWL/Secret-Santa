@@ -58,6 +58,49 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
   return payload as T;
 }
 
+async function uploadFile<T>(path: string, file: File, fieldName = 'file'): Promise<T> {
+  const body = new FormData();
+  body.append(fieldName, file);
+
+  let response: Response;
+  try {
+    response = await fetch(`${API_BASE_URL}${path}`, {
+      method: 'POST',
+      credentials: 'include',
+      body,
+    });
+  } catch (error) {
+    throw new ApiError({
+      code: 'NETWORK_ERROR',
+      message:
+        error instanceof Error ? error.message : 'Network request failed',
+      status: 0,
+    });
+  }
+
+  const contentType = response.headers.get('content-type') ?? '';
+  const isJson = contentType.includes('application/json');
+  const payload = isJson
+    ? ((await response.json()) as ApiErrorBody | T)
+    : await response.text();
+
+  if (!response.ok) {
+    const errorBody = (isJson ? payload : {}) as ApiErrorBody;
+    throw new ApiError({
+      code: errorBody.code ?? 'UNKNOWN',
+      message:
+        errorBody.message ??
+        (typeof payload === 'string' && payload
+          ? payload
+          : `Request failed with status ${response.status}`),
+      status: response.status,
+      details: errorBody.details,
+    });
+  }
+
+  return payload as T;
+}
+
 export const api = {
   get: <T>(path: string, init?: RequestOptions) =>
     request<T>(path, { ...init, method: 'GET' }),
@@ -69,4 +112,6 @@ export const api = {
     request<T>(path, { ...init, method: 'PATCH', body }),
   delete: <T>(path: string, init?: RequestOptions) =>
     request<T>(path, { ...init, method: 'DELETE' }),
+  upload: <T>(path: string, file: File, fieldName?: string) =>
+    uploadFile<T>(path, file, fieldName),
 };

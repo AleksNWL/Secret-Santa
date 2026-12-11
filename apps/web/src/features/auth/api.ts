@@ -28,6 +28,14 @@ export function updateProfile(input: {
   return api.patch<PublicUser>('/users/me', input);
 }
 
+export function uploadAvatar(file: File) {
+  return api.upload<PublicUser>('/users/me/avatar', file);
+}
+
+export function deleteAvatar() {
+  return api.delete<PublicUser>('/users/me/avatar');
+}
+
 export function logout() {
   return api.post<{ ok: boolean }>('/auth/logout');
 }

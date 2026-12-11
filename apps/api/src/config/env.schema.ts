@@ -24,6 +24,10 @@ export const envSchema = z.object({
   YANDEX_CLIENT_ID: z.string().optional().default(''),
   YANDEX_CLIENT_SECRET: z.string().optional().default(''),
   YANDEX_REDIRECT_URI: z.string().optional().default(''),
+  /** Public origin of this API (for avatar absolute URLs). Defaults from Yandex redirect. */
+  PUBLIC_API_ORIGIN: z.string().optional().default(''),
+  /** Relative dir for uploaded files (avatars). */
+  UPLOADS_DIR: z.string().optional().default('uploads'),
   /** Local-only bypass. Ignored/forced off when NODE_ENV=production. */
   ENABLE_DEV_AUTH: z
     .enum(['true', 'false'])

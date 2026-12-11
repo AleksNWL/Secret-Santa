@@ -4,9 +4,14 @@ import {
   Delete,
   Get,
   Patch,
+  Post,
   Res,
+  UploadedFile,
   UseGuards,
+  UseInterceptors,
 } from '@nestjs/common';
+import { FileInterceptor } from '@nestjs/platform-express';
+import { memoryStorage } from 'multer';
 import { Response } from 'express';
 import { z } from 'zod';
 import { AppError } from '../common/errors/app-error';
@@ -88,6 +93,32 @@ export class UsersController {
     }
 
     const updated = await this.users.updateProfile(user.id, parsed.data);
+    return this.users.toPublicUser(updated);
+  }
+
+  @Post('me/avatar')
+  @UseGuards(SessionGuard)
+  @UseInterceptors(
+    FileInterceptor('file', {
+      storage: memoryStorage(),
+      limits: { fileSize: 2 * 1024 * 1024, files: 1 },
+    }),
+  )
+  async uploadAvatar(
+    @CurrentUser() user: SessionUser,
+    @UploadedFile() file: Express.Multer.File,
+  ) {
+    if (!file) {
+      throw new AppError('VALIDATION_ERROR', 'Прикрепите файл изображения', 400);
+    }
+    const updated = await this.users.uploadAvatar(user.id, file);
+    return this.users.toPublicUser(updated);
+  }
+
+  @Delete('me/avatar')
+  @UseGuards(SessionGuard)
+  async deleteAvatar(@CurrentUser() user: SessionUser) {
+    const updated = await this.users.clearAvatar(user.id);
     return this.users.toPublicUser(updated);
   }
 

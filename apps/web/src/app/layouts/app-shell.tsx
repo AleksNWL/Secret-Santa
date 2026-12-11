@@ -2,11 +2,14 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, NavLink, Outlet } from 'react-router-dom';
 import { useMe } from '@/features/auth/use-me';
 import { getUnreadCount } from '@/features/notifications/api';
+import { resolveAvatarUrl } from '@/shared/lib/avatar';
+import { Snowfall } from '@/shared/ui/snowfall';
 import { ThemeToggle } from '@/shared/ui/theme-toggle';
 
 export function AppShell() {
   const meQuery = useMe();
   const authed = meQuery.isSuccess && Boolean(meQuery.data);
+  const userAvatar = resolveAvatarUrl(meQuery.data?.avatarUrl);
 
   const unreadQuery = useQuery({
     queryKey: ['notifications', 'unread'],
@@ -18,14 +21,18 @@ export function AppShell() {
   const unread = unreadQuery.data?.count ?? 0;
 
   return (
-    <div className="app-shell">
+    <div className="app-shell festive">
+      <Snowfall />
       <a className="skip-link" href="#main">
         К содержимому
       </a>
       <header className="app-header">
         <Link to={authed ? '/games' : '/auth'} className="brand-link">
-          <img className="brand-mark" src="/logo.png" alt="" width={40} height={40} />
-          <p className="brand">Secret Santa</p>
+          <img className="brand-mark brand-mark-glow" src="/logo.png" alt="" width={40} height={40} />
+          <p className="brand">
+            Secret Santa
+            <span className="brand-season">Новый год</span>
+          </p>
         </Link>
         <div className="header-actions">
           <nav className="nav" aria-label="Основная навигация">
@@ -41,7 +48,18 @@ export function AppShell() {
                     </span>
                   ) : null}
                 </NavLink>
-                <NavLink to="/profile">Профиль</NavLink>
+                <NavLink to="/profile" className="nav-notify">
+                  {userAvatar ? (
+                    <img
+                      className="brand-mark-user"
+                      src={userAvatar}
+                      alt=""
+                      width={28}
+                      height={28}
+                    />
+                  ) : null}
+                  Профиль
+                </NavLink>
               </>
             ) : (
               <NavLink to="/auth">Вход</NavLink>
@@ -49,11 +67,23 @@ export function AppShell() {
           </nav>
           <ThemeToggle />
         </div>
+        <div className="festive-lights" aria-hidden>
+          {Array.from({ length: 18 }, (_, i) => (
+            <span
+              key={i}
+              className={`festive-bulb festive-bulb-${(i % 3) + 1}`}
+              style={{ animationDelay: `${(i % 6) * 0.35}s` }}
+            />
+          ))}
+        </div>
       </header>
       <main id="main" className="app-main page-enter" tabIndex={-1}>
         <Outlet />
       </main>
       <footer className="app-footer">
+        <p className="footer-season" aria-hidden>
+          Снег · подарки · секреты
+        </p>
         <Link to="/privacy">Конфиденциальность</Link>
         <Link to="/terms">Соглашение</Link>
       </footer>

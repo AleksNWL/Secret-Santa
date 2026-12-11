@@ -7,6 +7,7 @@ import {
   AUTH_PROVIDER_YANDEX,
 } from '../auth/auth.constants';
 import { YandexProfile, YandexOAuthService } from '../auth/yandex-oauth.service';
+import { AvatarStorageService } from './avatar-storage.service';
 
 @Injectable()
 export class UsersService {
@@ -14,6 +15,7 @@ export class UsersService {
     private readonly prisma: PrismaService,
     private readonly sessions: SessionService,
     private readonly yandex: YandexOAuthService,
+    private readonly avatars: AvatarStorageService,
   ) {}
 
   async findOrCreateFromYandex(profile: YandexProfile) {
@@ -150,9 +152,38 @@ export class UsersService {
       data.avatarUrl = input.avatarUrl?.trim() || null;
     }
 
+    if (data.avatarUrl !== undefined) {
+      const current = await this.getById(userId);
+      if (current.avatarUrl && current.avatarUrl !== data.avatarUrl) {
+        await this.avatars.deleteManagedAvatar(current.avatarUrl);
+      }
+    }
+
     return this.prisma.user.update({
       where: { id: userId },
       data,
+    });
+  }
+
+  async uploadAvatar(userId: string, file: Express.Multer.File) {
+    const current = await this.getById(userId);
+    const saved = await this.avatars.saveUserAvatar(userId, file);
+    const updated = await this.prisma.user.update({
+      where: { id: userId },
+      data: { avatarUrl: saved.publicUrl },
+    });
+    if (current.avatarUrl && current.avatarUrl !== saved.publicUrl) {
+      await this.avatars.deleteManagedAvatar(current.avatarUrl);
+    }
+    return updated;
+  }
+
+  async clearAvatar(userId: string) {
+    const current = await this.getById(userId);
+    await this.avatars.deleteManagedAvatar(current.avatarUrl);
+    return this.prisma.user.update({
+      where: { id: userId },
+      data: { avatarUrl: null },
     });
   }
 
@@ -165,6 +196,8 @@ export class UsersService {
    */
   async deleteAccount(userId: string) {
     await this.sessions.revokeAllForUser(userId);
+    const current = await this.getById(userId);
+    await this.avatars.deleteManagedAvatar(current.avatarUrl);
 
     await this.prisma.user.update({
       where: { id: userId },

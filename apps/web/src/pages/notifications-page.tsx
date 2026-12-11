@@ -59,10 +59,11 @@ export function NotificationsPage() {
 
   return (
     <section className="hero">
-      <p className="eyebrow">In-app</p>
+      <p className="eyebrow">Центр</p>
       <h1>Уведомления</h1>
       <p className="lede">
-        Только пока вы открываете приложение — отдельных push/email в MVP нет.
+        События по вашим играм. Чтобы не пропустить важное, заглядывайте сюда периодически —
+        отдельных push и писем пока нет.
       </p>
 
       <div className="actions">

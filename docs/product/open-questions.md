@@ -197,7 +197,7 @@ Cancel в RECRUITING и PREPARING; EXCHANGE — нет. Assignments сохран
 | B | Только провайдерский аватар в v1 |
 | C | Initials-only в v1 |
 
-**Статус:** PARTIAL — аватар из Яндекс + ручной URL в профиле; S3 upload отложен
+**Статус:** CLOSED (практический вариант A без S3) — аватар из Яндекс + загрузка файла на API (`POST /users/me/avatar`, диск `uploads/avatars`, volume). S3 можно подключить позже без смены UX.
 
 ---
 

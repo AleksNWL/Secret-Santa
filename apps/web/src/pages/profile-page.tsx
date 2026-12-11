@@ -3,17 +3,17 @@ import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import { updateProfile } from '@/features/auth/api';
+import {
+  deleteAvatar,
+  updateProfile,
+  uploadAvatar,
+} from '@/features/auth/api';
 import { meQueryKey, useMe } from '@/features/auth/use-me';
+import { AvatarEditor } from '@/shared/ui/avatar-editor';
 import { useToast } from '@/shared/ui/toast-context';
 
 const schema = z.object({
-  displayName: z.string().trim().min(1).max(80),
-  avatarUrl: z
-    .string()
-    .trim()
-    .refine((v) => v === '' || /^https?:\/\//.test(v), 'Нужен URL или пусто')
-    .optional(),
+  displayName: z.string().trim().min(1, 'Укажите имя').max(80),
 });
 
 type FormValues = z.infer<typeof schema>;
@@ -27,11 +27,10 @@ export function ProfilePage() {
     resolver: zodResolver(schema),
     values: {
       displayName: meQuery.data?.displayName ?? '',
-      avatarUrl: meQuery.data?.avatarUrl ?? '',
     },
   });
 
-  const mutation = useMutation({
+  const saveMutation = useMutation({
     mutationFn: updateProfile,
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: meQueryKey });
@@ -46,55 +45,95 @@ export function ProfilePage() {
     },
   });
 
+  const avatarMutation = useMutation({
+    mutationFn: async (file: File) => uploadAvatar(file),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: meQueryKey });
+      pushToast({ title: 'Фото обновлено' });
+    },
+    onError: (error) => {
+      pushToast({
+        tone: 'error',
+        title: 'Не удалось загрузить фото',
+        description: error instanceof Error ? error.message : 'Unknown error',
+      });
+    },
+  });
+
+  const removeMutation = useMutation({
+    mutationFn: deleteAvatar,
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: meQueryKey });
+      pushToast({ title: 'Фото убрано' });
+    },
+    onError: (error) => {
+      pushToast({
+        tone: 'error',
+        title: 'Не удалось убрать фото',
+        description: error instanceof Error ? error.message : 'Unknown error',
+      });
+    },
+  });
+
   if (meQuery.isLoading || !meQuery.data) {
     return <p className="lede">Загружаем профиль…</p>;
   }
 
+  const avatarBusy = avatarMutation.isPending || removeMutation.isPending;
+
   return (
     <section className="hero">
+      <p className="eyebrow">Аккаунт</p>
       <h1>Профиль</h1>
-      <p className="lede">Имя и аватар в приложении. Загрузка файлов — позже.</p>
+      <p className="lede">Имя и фото, которые видят другие участники в игре.</p>
 
-      {meQuery.data.avatarUrl ? (
-        <img
-          className="avatar-preview"
-          src={meQuery.data.avatarUrl}
-          alt=""
-          width={72}
-          height={72}
+      <div className="profile-panel">
+        <AvatarEditor
+          displayName={form.watch('displayName') || meQuery.data.displayName}
+          avatarUrl={meQuery.data.avatarUrl}
+          busy={avatarBusy}
+          onUpload={async (file) => {
+            await avatarMutation.mutateAsync(file);
+          }}
+          onRemove={async () => {
+            await removeMutation.mutateAsync();
+          }}
         />
-      ) : null}
 
-      <form
-        className="form"
-        onSubmit={form.handleSubmit((values) =>
-          mutation.mutate({
-            displayName: values.displayName,
-            avatarUrl: values.avatarUrl ? values.avatarUrl : null,
-          }),
-        )}
-      >
-        <label className="field">
-          <span>Имя</span>
-          <input type="text" {...form.register('displayName')} />
-        </label>
-        <label className="field">
-          <span>URL аватара</span>
-          <input type="url" placeholder="https://…" {...form.register('avatarUrl')} />
-        </label>
-        <div className="actions">
-          <button
-            type="submit"
-            className="btn btn-primary"
-            disabled={mutation.isPending}
-          >
-            Сохранить
-          </button>
-          <Link className="btn btn-secondary" to="/profile/settings">
-            Настройки аккаунта
-          </Link>
-        </div>
-      </form>
+        <form
+          className="form profile-form"
+          onSubmit={form.handleSubmit((values) =>
+            saveMutation.mutate({ displayName: values.displayName }),
+          )}
+        >
+          <label className="field">
+            <span>Имя</span>
+            <input
+              type="text"
+              autoComplete="nickname"
+              {...form.register('displayName')}
+            />
+            {form.formState.errors.displayName ? (
+              <span className="field-error">
+                {form.formState.errors.displayName.message}
+              </span>
+            ) : null}
+          </label>
+
+          <div className="actions">
+            <button
+              type="submit"
+              className="btn btn-primary"
+              disabled={saveMutation.isPending}
+            >
+              {saveMutation.isPending ? 'Сохраняем…' : 'Сохранить'}
+            </button>
+            <Link className="btn btn-secondary" to="/profile/settings">
+              Настройки аккаунта
+            </Link>
+          </div>
+        </form>
+      </div>
     </section>
   );
 }

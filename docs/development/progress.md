@@ -25,7 +25,8 @@
 - Auth brand-first с `logo.png`, motion (envelope/badge/page), a11y (skip/focus/responsive).
 - Security review note; prod compose + nginx; legal stubs; launch checklist + smoke script.
 - OQ-19 PARTIAL (stubs; юр. ревью до публичного запуска).
-- Prod на VPS поднят (`santa.visitly.org`); после UI-ревизии нужен rebuild web image.
+- Prod на VPS поднят (`santa.visitly.org`); после UI/avatar-ревизии нужен rebuild api+web.
+- Аватары: upload JPEG/PNG/WebP на API (OQ-16 closed без S3); профиль/онбординг с AvatarEditor.
 
 ## Проверки Phase 9
 

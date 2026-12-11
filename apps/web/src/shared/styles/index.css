@@ -77,15 +77,19 @@ body {
   color: var(--color-ink);
   background-color: var(--color-bg);
   background-image:
+    radial-gradient(ellipse 900px 420px at 12% -8%, color-mix(in srgb, var(--color-accent) 14%, transparent), transparent 60%),
+    radial-gradient(ellipse 800px 380px at 92% 0%, color-mix(in srgb, var(--color-secondary) 16%, transparent), transparent 55%),
     radial-gradient(circle at 1px 1px, var(--surface-pattern) 1px, transparent 0);
-  background-size: 22px 22px;
+  background-size: auto, auto, 22px 22px;
   background-attachment: fixed;
 }
 
 .app-shell {
+  position: relative;
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  isolation: isolate;
 }
 
 .skip-link {
@@ -110,10 +114,10 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-3) var(--space-6);
-  background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+  padding: var(--space-3) var(--space-6) calc(var(--space-3) + 10px);
+  background: color-mix(in srgb, var(--color-bg) 88%, transparent);
   border-bottom: 3px solid var(--color-accent);
-  backdrop-filter: blur(8px);
+  backdrop-filter: blur(10px);
   position: sticky;
   top: 0;
   z-index: 20;
@@ -136,13 +140,30 @@ body {
   box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-accent) 35%, transparent);
 }
 
+.brand-mark-glow {
+  animation: logo-float 4.5s var(--ease-out) infinite;
+}
+
 .brand {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.05rem;
   font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 700;
   letter-spacing: -0.02em;
   color: var(--color-accent);
+  line-height: 1.1;
+}
+
+.brand-season {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
 }
 
 .header-actions {
@@ -219,6 +240,8 @@ body {
 }
 
 .app-main {
+  position: relative;
+  z-index: 1;
   flex: 1;
   width: min(720px, 100%);
   margin: 0 auto;
@@ -231,23 +254,42 @@ body {
   flex-wrap: wrap;
   gap: var(--space-4);
   justify-content: center;
+  align-items: center;
   padding: var(--space-4) var(--space-6) var(--space-8);
   border-top: 2px solid var(--color-secondary-soft);
+  position: relative;
+  z-index: 1;
 }
 
 .app-footer a {
   color: var(--color-ink-muted);
   font-size: 0.9rem;
+  transition: color 180ms ease;
+}
+
+.app-footer a:hover {
+  color: var(--color-accent);
+}
+
+.footer-season {
+  margin: 0;
+  width: 100%;
+  text-align: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
 }
 
 .page-enter {
-  animation: page-enter 420ms var(--ease-out) both;
+  animation: page-enter 560ms var(--ease-out) both;
 }
 
 @keyframes page-enter {
   from {
     opacity: 0;
-    transform: translateY(6px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -269,6 +311,17 @@ body {
   border-radius: 22px;
   box-shadow: 0 12px 0 color-mix(in srgb, var(--color-secondary) 55%, transparent);
   transform: rotate(-2deg);
+  animation: logo-bob 5s var(--ease-out) infinite;
+}
+
+@keyframes logo-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
 }
 
 .brand-hero {
@@ -458,11 +511,15 @@ body {
   font-weight: 600;
   cursor: pointer;
   text-decoration: none;
-  transition: transform 120ms var(--ease-out), background-color 120ms ease;
+  transition:
+    transform 180ms var(--ease-out),
+    background-color 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
 }
 
 .btn:hover:not(:disabled) {
-  transform: translateY(-1px);
+  transform: translateY(-2px);
 }
 
 a:focus-visible,
@@ -543,11 +600,119 @@ select:focus-visible {
   font-size: 0.85rem;
 }
 
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.profile-panel {
+  display: grid;
+  gap: var(--space-6);
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border);
+  border-top: 4px solid var(--color-accent);
+  background: var(--color-bg);
+  box-shadow: 0 4px 0 var(--color-shadow);
+}
+
+.profile-form {
+  max-width: none;
+}
+
+.avatar-editor {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.avatar-editor-frame {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--color-accent) 18%, var(--color-bg-elevated)),
+    color-mix(in srgb, var(--color-secondary) 22%, var(--color-bg-elevated))
+  );
+  border: 2px solid var(--color-border);
+  box-shadow: 0 6px 0 color-mix(in srgb, var(--color-secondary) 35%, transparent);
+}
+
+.avatar-editor-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar-editor-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: -0.03em;
+}
+
+.avatar-editor-camera {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border: none;
+  border-radius: 10px;
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+  cursor: pointer;
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--color-accent) 55%, #000);
+}
+
+.avatar-editor-camera:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.avatar-editor-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.avatar-editor-hint {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
 .avatar-preview {
   border-radius: 999px;
   object-fit: cover;
   margin-bottom: var(--space-4);
   border: 2px solid var(--color-border);
+}
+
+.brand-mark-user {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1.5px solid var(--color-border);
 }
 
 .mono {
@@ -621,12 +786,16 @@ select:focus-visible {
   color: inherit;
   text-decoration: none;
   box-shadow: 0 2px 0 var(--color-shadow);
-  transition: border-color 120ms ease, transform 120ms var(--ease-out);
+  transition:
+    border-color 200ms ease,
+    transform 220ms var(--ease-out),
+    box-shadow 220ms ease;
 }
 
 .game-card:hover {
   border-left-color: var(--color-secondary);
-  transform: translateY(-1px);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px var(--color-shadow);
 }
 
 .game-card-top {
@@ -682,6 +851,16 @@ select:focus-visible {
   font-weight: 700;
   letter-spacing: 0.02em;
   color: var(--envelope-ink);
+}
+
+.envelope-festive .envelope-body {
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--color-secondary) 12%, var(--envelope-fill)) 0%,
+      var(--envelope-fill) 45%,
+      color-mix(in srgb, var(--color-accent) 10%, var(--envelope-fill)) 100%
+    );
 }
 
 .envelope-flap {
@@ -788,12 +967,109 @@ select:focus-visible {
   }
 }
 
+/* --- Festive layer: snow + lights --- */
+.snowfall {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-ink) 8%, #ffffff);
+  box-shadow: 0 0 0 1px color-mix(in srgb, #fff 35%, transparent);
+  animation-name: snowfall-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+html[data-theme='dark'] .snowflake {
+  background: color-mix(in srgb, #ffffff 75%, transparent);
+  box-shadow: none;
+}
+
+@keyframes snowfall-fall {
+  0% {
+    transform: translate3d(0, -4vh, 0);
+  }
+  100% {
+    transform: translate3d(var(--flake-drift, 12px), 108vh, 0);
+  }
+}
+
+@keyframes logo-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(1deg);
+  }
+}
+
+.festive-lights {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  display: flex;
+  justify-content: space-between;
+  gap: 2px;
+  padding: 0 0.75rem;
+  pointer-events: none;
+}
+
+.festive-bulb {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex: 0 0 auto;
+  opacity: 0.85;
+  animation: bulb-twinkle 2.4s ease-in-out infinite;
+}
+
+.festive-bulb-1 {
+  background: var(--color-accent);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+
+.festive-bulb-2 {
+  background: var(--color-secondary);
+  box-shadow: 0 0 8px color-mix(in srgb, var(--color-secondary) 50%, transparent);
+}
+
+.festive-bulb-3 {
+  background: #f6e27a;
+  box-shadow: 0 0 8px color-mix(in srgb, #f6e27a 55%, transparent);
+}
+
+@keyframes bulb-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  .snowfall,
+  .festive-lights {
+    display: none !important;
   }
 
   .envelope-opening .envelope-flap {
@@ -803,6 +1079,11 @@ select:focus-visible {
 
   .page-enter {
     opacity: 1;
+    transform: none;
+  }
+
+  .brand-hero-logo,
+  .brand-mark-glow {
     transform: none;
   }
 }

@@ -1,6 +1,7 @@
 import { config as loadEnv } from 'dotenv';
 import { resolve } from 'node:path';
 import { NestFactory } from '@nestjs/core';
+import { NestExpressApplication } from '@nestjs/platform-express';
 import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
 import { AppConfigService } from './config/app-config.service';
@@ -11,11 +12,18 @@ loadEnv({ path: resolve(process.cwd(), '../../.env') });
 loadEnv({ path: resolve(process.cwd(), '.env') });
 
 async function bootstrap() {
-  const app = await NestFactory.create(AppModule, {
+  const app = await NestFactory.create<NestExpressApplication>(AppModule, {
     logger: ['error', 'warn', 'log'],
   });
 
   const config = app.get(AppConfigService);
+  const uploadsRoot = resolve(process.cwd(), config.uploadsDir);
+
+  app.useStaticAssets(uploadsRoot, {
+    prefix: '/uploads/',
+    index: false,
+    fallthrough: true,
+  });
 
   app.use(cookieParser());
   app.enableCors({

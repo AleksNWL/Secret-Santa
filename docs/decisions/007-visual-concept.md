@@ -26,7 +26,7 @@ Phase 9 зафиксировал визуальную концепцию. Пос
 | `--font-body` | DM Sans | DM Sans |
 | `--radius-md` / `--radius-sm` | `10px` / `6px` | same |
 | Theme | `data-theme=light\|dark` + localStorage `ss-theme` | |
-| Motif | Logo mark + flat envelope; без glow / emoji-коллажа | |
+| Motif | Logo + flat envelope; festive snowfall/lights (respect `prefers-reduced-motion`); без emoji-коллажа | |
 
 Asset: `apps/web/public/logo.png`.
 

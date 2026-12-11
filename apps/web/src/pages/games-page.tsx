@@ -1,25 +1,32 @@
 import { useQuery } from '@tanstack/react-query';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useMe } from '@/features/auth/use-me';
 import { listGames } from '@/features/games/api';
 import { formatBudget, formatDateTime } from '@/shared/lib/dates';
 
 export function GamesPage() {
+  const [searchParams] = useSearchParams();
+  const filter = searchParams.get('filter') === 'archived' ? 'archived' : 'active';
   const meQuery = useMe();
   const gamesQuery = useQuery({
-    queryKey: ['games', 'active'],
-    queryFn: () => listGames('active'),
+    queryKey: ['games', filter],
+    queryFn: () => listGames(filter),
   });
 
   const name = meQuery.data?.displayName ?? 'друг';
   const games = gamesQuery.data ?? [];
+  const showingArchived = filter === 'archived';
 
   return (
     <section className="hero">
       <div className="page-heading">
         <div>
           <h1>Привет, {name}</h1>
-          <p className="lede">Ваши активные игры Тайного Санты.</p>
+          <p className="lede">
+            {showingArchived
+              ? 'Завершённые и отменённые игры.'
+              : 'Ваши активные игры Тайного Санты.'}
+          </p>
         </div>
         <div className="actions" style={{ marginTop: 0 }}>
           <Link className="btn btn-primary" to="/games/create">
@@ -31,6 +38,18 @@ export function GamesPage() {
         </div>
       </div>
 
+      <p className="nav" style={{ marginBottom: '1.5rem' }}>
+        <Link to="/games" className={!showingArchived ? 'active' : undefined}>
+          Активные
+        </Link>
+        <Link
+          to="/games?filter=archived"
+          className={showingArchived ? 'active' : undefined}
+        >
+          Завершённые
+        </Link>
+      </p>
+
       {gamesQuery.isLoading ? <p className="lede">Загружаем игры…</p> : null}
 
       {gamesQuery.isError ? (
@@ -40,7 +59,9 @@ export function GamesPage() {
       {!gamesQuery.isLoading && games.length === 0 ? (
         <div className="status-block">
           <p>
-            Пока нет активных игр. Создайте свою или вступите по коду/ссылке.
+            {showingArchived
+              ? 'Пока нет завершённых игр.'
+              : 'Пока нет активных игр. Создайте свою или вступите по коду/ссылке.'}
           </p>
         </div>
       ) : null}
@@ -64,11 +85,6 @@ export function GamesPage() {
           </li>
         ))}
       </ul>
-
-      <p className="muted">
-        <Link to="/games?filter=archived">Завершённые игры</Link> появятся здесь
-        позже как отдельный фильтр — API уже поддерживает `archived`.
-      </p>
     </section>
   );
 }

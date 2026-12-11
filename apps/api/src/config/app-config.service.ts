@@ -60,6 +60,24 @@ export class AppConfigService {
     return this.env.YANDEX_REDIRECT_URI;
   }
 
+  get publicApiOrigin() {
+    if (this.env.PUBLIC_API_ORIGIN) {
+      return this.env.PUBLIC_API_ORIGIN.replace(/\/$/, '');
+    }
+    try {
+      if (this.env.YANDEX_REDIRECT_URI) {
+        return new URL(this.env.YANDEX_REDIRECT_URI).origin;
+      }
+    } catch {
+      /* ignore */
+    }
+    return `http://${this.host === '0.0.0.0' ? 'localhost' : this.host}:${this.port}`;
+  }
+
+  get uploadsDir() {
+    return this.env.UPLOADS_DIR || 'uploads';
+  }
+
   get enableDevAuth() {
     return !this.isProduction && this.env.ENABLE_DEV_AUTH;
   }
