@@ -88,43 +88,43 @@
 - **Deps:** FOUNDATION-008
 - **Scope:** по актуальной доке Яндекс ID; без утечки tokens на FE
 - **Acceptance:** round-trip создаёт/находит пользователя
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### AUTH-002 — AuthIdentity + User provisioning
 - **Deps:** AUTH-001
 - **Acceptance:** provider+providerUserId unique; internal UUID
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### AUTH-003 — Session cookies
 - **Deps:** AUTH-002
 - **Scope:** httpOnly Secure session; hash at rest; expiry; logout
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### AUTH-004 — Auth guards + /users/me
 - **Deps:** AUTH-003
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### AUTH-005 — Onboarding API + UI
 - **Deps:** AUTH-004
 - **Acceptance:** без onboarding нельзя на /games
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### AUTH-006 — Profile view/edit + avatar policy
 - **Deps:** AUTH-005; OQ-16
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### AUTH-007 — Protected routes + auth pages
 - **Deps:** AUTH-005
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### AUTH-008 — Invite return_to continuity
 - **Deps:** AUTH-001, AUTH-007
 - **Acceptance:** после OAuth возврат на /join/:token без повторного кода
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### AUTH-009 — Logout + account deletion skeleton
 - **Deps:** AUTH-003; OQ-13 partial OK with documented limits
-- **Статус:** TODO
+- **Статус:** DONE
 
 ---
 

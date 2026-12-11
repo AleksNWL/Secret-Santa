@@ -36,4 +36,31 @@ export class AppConfigService {
   get sessionSecret() {
     return this.env.SESSION_SECRET;
   }
+
+  get sessionTtlDays() {
+    return this.env.SESSION_TTL_DAYS;
+  }
+
+  get cookieSecure() {
+    if (this.env.COOKIE_SECURE !== undefined) {
+      return this.env.COOKIE_SECURE;
+    }
+    return this.isProduction;
+  }
+
+  get yandexClientId() {
+    return this.env.YANDEX_CLIENT_ID;
+  }
+
+  get yandexClientSecret() {
+    return this.env.YANDEX_CLIENT_SECRET;
+  }
+
+  get yandexRedirectUri() {
+    return this.env.YANDEX_REDIRECT_URI;
+  }
+
+  get enableDevAuth() {
+    return !this.isProduction && this.env.ENABLE_DEV_AUTH;
+  }
 }

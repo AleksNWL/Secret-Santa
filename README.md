@@ -4,7 +4,7 @@
 
 ## Статус
 
-**Phase 1 — Project Foundation** завершена. Далее — Phase 2 (Auth & Profile).
+**Phase 2 — Auth & Profile** завершена. Далее — Phase 3 (Games & Invitations).
 
 ## Документация
 
@@ -28,6 +28,10 @@ pnpm docker:db          # PostgreSQL на localhost:55432
 pnpm db:migrate         # Prisma migrate
 pnpm dev                # API :3100 + Web :5173
 ```
+
+Для локального входа без Яндекс-приложения: `ENABLE_DEV_AUTH=true` и `VITE_ENABLE_DEV_AUTH=true` (см. `.env.example`).
+
+Для реального Яндекс ID: заполните `YANDEX_CLIENT_ID/SECRET` и Redirect URI `http://localhost:3100/auth/yandex/callback`.
 
 Проверка API:
 

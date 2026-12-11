@@ -1,7 +1,7 @@
 # Progress
 
 **Обновлено:** 2026-12-11  
-**Текущая фаза:** Phase 1 — Project Foundation  
+**Текущая фаза:** Phase 2 — Auth & Profile  
 **Статус фазы:** DONE
 
 ## Сводка
@@ -10,7 +10,7 @@
 |-------|--------|---------------------|
 | 0 Product & Architecture | DONE | 1 / 1 |
 | 1 Foundation | DONE | 8 / 8 |
-| 2 Auth & Profile | TODO | 0 / 9 |
+| 2 Auth & Profile | DONE | 9 / 9 |
 | 3 Games & Invitations | TODO | 0 / 11 |
 | 4 Wishes | TODO | 0 / 6 |
 | 5 Draw | TODO | 0 / 8 |
@@ -21,29 +21,28 @@
 
 ## Сейчас
 
-- Monorepo `apps/api` + `apps/web` на pnpm.
-- NestJS `/health` (с проверкой Postgres), Zod env fail-fast, global exception filter.
-- React/Vite/Router/TanStack Query/Tailwind skeleton + API client + toast baseline.
-- Prisma core schema + migration `init_core` (User, AuthIdentity, Session, Game, GameMember, Invitation, WishlistItem, Notification, GameEvent).
-- Docker Compose: `docker:db` (Postgres :55432) и полный `docker:up`.
-- ESLint / Prettier / GitHub Actions CI skeleton.
-- Draw/Chat tables отложены до Phase 5/7.
+- Яндекс ID OAuth: authorize + callback, `state`, PKCE S256, tokens только на backend.
+- `AuthIdentity` + внутренний `User`, session cookie `ss_session` (hash in DB).
+- Guards: session + onboarded; `/users/me`, onboarding, profile, logout, logout-all, delete.
+- Web: `/auth`, `/onboarding`, `/games`, `/profile`, `/profile/settings`, `/join`, `/join/:token`.
+- Invite continuity: `return_to` + sessionStorage; OAuth `return_to` query.
+- Local `ENABLE_DEV_AUTH` bypass (ADR-006).
 
-## Проверки Phase 1
+## Проверки Phase 2
 
-- `pnpm typecheck` — OK
-- `pnpm lint` — OK
-- `pnpm build` — OK
-- `GET /health` — OK (`{"status":"ok",...}`)
-- `prisma migrate` — OK
+- `pnpm typecheck` / `lint` / `build` — OK
+- Dev login → me → onboarding → profile patch → logout → 401 — OK
+- Delete account → 401 — OK
+- Yandex start without credentials → controlled 500 «not configured»
 
 ## Известные ограничения
 
-- Порты по умолчанию: API **3100**, Postgres **55432**, Web **5173** (чтобы реже конфликтовать с другими локальными сервисами).
-- Полный `docker compose up --build` не прогонялся end-to-end в этой сессии (проверены db + host API); Dockerfiles добавлены.
-- OQ из Phase 0 всё ещё OPEN; для Phase 2 критичны ответы ближе к AUTH/GAME задачам.
-- Визуал главной — временный каркас, не финальный UI.
+- Для реального Яндекс-логина нужно заполнить `YANDEX_*` в `.env` и зарегистрировать Redirect URI.
+- OQ-13: удаление аккаунта — skeleton (анонимизация + revoke sessions), без блокировки/передачи org-игр.
+- OQ-16: аватар из Яндекс + ручной URL; S3 upload ещё нет.
+- OQ-14: принят default A (мультисессии + logout-all).
+- Invite preview/join API — Phase 3; сейчас только сохранение `return_to`.
 
 ## Следующая задача
 
-**`AUTH-001` — Yandex OAuth start + callback** (старт Phase 2) после явного подтверждения.
+**`GAME-001` — Create game API** (старт Phase 3) после подтверждения.

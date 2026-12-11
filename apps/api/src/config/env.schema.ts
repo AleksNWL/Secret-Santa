@@ -16,9 +16,20 @@ export const envSchema = z.object({
   WEB_ORIGIN: z.string().url(),
   DATABASE_URL: z.string().min(1),
   SESSION_SECRET: z.string().min(16),
+  SESSION_TTL_DAYS: z.coerce.number().int().positive().default(30),
+  COOKIE_SECURE: z
+    .enum(['true', 'false'])
+    .optional()
+    .transform((v) => v === 'true'),
   YANDEX_CLIENT_ID: z.string().optional().default(''),
   YANDEX_CLIENT_SECRET: z.string().optional().default(''),
   YANDEX_REDIRECT_URI: z.string().optional().default(''),
+  /** Local-only bypass. Ignored/forced off when NODE_ENV=production. */
+  ENABLE_DEV_AUTH: z
+    .enum(['true', 'false'])
+    .optional()
+    .default('false')
+    .transform((v) => v === 'true'),
 });
 
 export type Env = z.infer<typeof envSchema>;

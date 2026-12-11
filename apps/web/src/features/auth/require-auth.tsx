@@ -1,0 +1,38 @@
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
+import { ApiError } from '@/shared/api/types';
+import { saveReturnTo } from '@/shared/lib/return-to';
+import { useMe } from './use-me';
+
+export function RequireAuth({ requireOnboarding = true }: { requireOnboarding?: boolean }) {
+  const location = useLocation();
+  const meQuery = useMe();
+
+  if (meQuery.isLoading) {
+    return <p className="lede">Загружаем профиль…</p>;
+  }
+
+  if (meQuery.isError) {
+    const unauthorized =
+      meQuery.error instanceof ApiError && meQuery.error.status === 401;
+    if (unauthorized) {
+      saveReturnTo(`${location.pathname}${location.search}`);
+      return <Navigate to="/auth" replace />;
+    }
+    return (
+      <p className="status-error">
+        Не удалось загрузить профиль: {meQuery.error.message}
+      </p>
+    );
+  }
+
+  const user = meQuery.data;
+  if (!user) {
+    return <Navigate to="/auth" replace />;
+  }
+
+  if (requireOnboarding && !user.onboardingCompleted) {
+    return <Navigate to="/onboarding" replace />;
+  }
+
+  return <Outlet />;
+}

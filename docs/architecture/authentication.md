@@ -4,6 +4,14 @@
 
 Только **Яндекс ID**. Реализация по актуальной официальной документации на момент Phase 2.
 
+### Реализовано (Phase 2)
+
+- `GET /auth/yandex` → redirect на `oauth.yandex.com/authorize` с `state` + PKCE (`S256`)
+- OAuth pending state в httpOnly cookie `ss_oauth` (HMAC)
+- `GET /auth/yandex/callback` → exchange code → `login.yandex.ru/info` → User/AuthIdentity → session cookie `ss_session`
+- Yandex access token **не** сохраняется и **не** отдаётся на frontend
+- Local-only `POST /auth/dev/login` при `ENABLE_DEV_AUTH` ([ADR-006](../decisions/006-dev-auth-bypass.md))
+
 ## Модель
 
 ```text

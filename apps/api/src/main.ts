@@ -1,6 +1,7 @@
 import { config as loadEnv } from 'dotenv';
 import { resolve } from 'node:path';
 import { NestFactory } from '@nestjs/core';
+import cookieParser from 'cookie-parser';
 import { AppModule } from './app.module';
 import { AppConfigService } from './config/app-config.service';
 import { GlobalExceptionFilter } from './common/filters/global-exception.filter';
@@ -16,6 +17,7 @@ async function bootstrap() {
 
   const config = app.get(AppConfigService);
 
+  app.use(cookieParser());
   app.enableCors({
     origin: config.webOrigin,
     credentials: true,

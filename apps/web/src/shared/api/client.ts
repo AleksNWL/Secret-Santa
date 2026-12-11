@@ -1,8 +1,7 @@
+import { API_BASE_URL } from '@/shared/config/env';
 import { ApiError, type ApiErrorBody } from './types';
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL?.replace(/\/$/, '') ??
-  'http://localhost:3100';
+export { API_BASE_URL };
 
 type RequestOptions = Omit<RequestInit, 'body'> & {
   body?: unknown;
@@ -71,5 +70,3 @@ export const api = {
   delete: <T>(path: string, init?: RequestOptions) =>
     request<T>(path, { ...init, method: 'DELETE' }),
 };
-
-export { API_BASE_URL };

@@ -22,6 +22,8 @@
 
 ## Phase 2 — Authentication & Profile
 
+Статус: **DONE**.
+
 Yandex ID, AuthIdentity, sessions, onboarding, profile, protected routes, logout/delete skeleton.
 
 **E2E:** войти → onboarding → увидеть пустую главную.
