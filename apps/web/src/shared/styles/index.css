@@ -387,6 +387,54 @@ body {
   animation: recipient-reveal 700ms ease both;
 }
 
+.chat-thread .chat-log {
+  max-height: min(50vh, 420px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.chat-bubble {
+  align-self: flex-start;
+  max-width: min(92%, 420px);
+  padding: var(--space-3) var(--space-4);
+  border-radius: 14px 14px 14px 4px;
+  background: color-mix(in srgb, var(--color-bg-elevated) 92%, black);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+}
+
+.chat-bubble-mine {
+  align-self: flex-end;
+  border-radius: 14px 14px 4px 14px;
+  background: color-mix(in srgb, var(--color-accent) 22%, var(--color-bg-elevated));
+  border-color: color-mix(in srgb, var(--color-accent-soft) 35%, transparent);
+}
+
+.chat-bubble p {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.chat-meta {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+  margin-top: var(--space-2);
+  font-size: 0.8rem;
+}
+
+.linkish {
+  background: none;
+  border: none;
+  color: var(--color-accent-soft);
+  cursor: pointer;
+  padding: 0;
+  font: inherit;
+  text-decoration: underline;
+}
+
 @keyframes recipient-reveal {
   from {
     opacity: 0;

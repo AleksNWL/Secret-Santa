@@ -1,7 +1,7 @@
 # Progress
 
 **Обновлено:** 2026-12-11  
-**Текущая фаза:** Phase 6 — Recipient & Gifts  
+**Текущая фаза:** Phase 7 — Chat  
 **Статус фазы:** DONE
 
 ## Сводка
@@ -15,30 +15,30 @@
 | 4 Wishes | DONE | 6 / 6 |
 | 5 Draw | DONE | 8 / 8 |
 | 6 Recipient & Gifts | DONE | 7 / 7 |
-| 7 Chat | TODO | 0 / 9 |
+| 7 Chat | DONE | 9 / 9 |
 | 8 Notifications & Lifecycle | TODO | 0 / 8 |
 | 9 Polish & Release | TODO | 0 / 8 |
 
 ## Сейчас
 
-- `GET/POST /games/:id/recipient` — sealed `{ revealed: false }` до `recipientViewedAt`.
-- Envelope UI + reduced-motion; профиль/wishes/wishlist получателя.
-- `PATCH /games/:id/members/me/gift` — независимые timestamps (OQ-07A).
-- Hub gift progress CTA; manage overview aggregates без assignment graph.
-- Withdraw после draw через `withdrawnAt` (OQ-06).
+- Conversations на draw; list с `my_recipient` / `my_santa` без linkage.
+- Messages REST + Idempotency-Key; unread/read; report; rate limit.
+- Socket.IO `/chat` (OQ-17A); UI list + thread.
+- `CHAT_MESSAGE` notifications без giver identity.
+- Isolation tests для mutual pair.
 
-## Проверки Phase 6
+## Проверки Phase 7
 
-- `pnpm --filter @secret-santa/api test` — OK (10: draw + recipient secrecy)
+- `pnpm --filter @secret-santa/api test` — OK (12)
 - `pnpm typecheck` / `lint` / `build` — OK
 
 ## Известные ограничения
 
-- Org clear для giftGiven/received (короткое окно) — не в MVP UI.
-- Chat / WS — Phase 7.
 - Notification center UI — Phase 8.
+- Org lifecycle EXCHANGE/COMPLETED — Phase 8.
+- Attachments/reactions — out of MVP.
 
 ## Следующая задача
 
-**`CHAT-001` — Conversation model + create on draw** (старт Phase 7) после подтверждения.
-  _(Conversation shell уже создаётся на draw — Phase 7: messages/list/WS.)_
+**`NOTIFY-001` — Notifications schema + CRUD API** (старт Phase 8) после подтверждения.
+  _(Notification rows уже пишутся; Phase 8 — list/read/badge UI + reminders/lifecycle.)_

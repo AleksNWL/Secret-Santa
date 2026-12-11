@@ -4,6 +4,8 @@ import { GuestOnly } from '@/features/auth/guest-only';
 import { RequireAuth } from '@/features/auth/require-auth';
 import { AuthPage } from '@/pages/auth-page';
 import { CreateGamePage } from '@/pages/create-game-page';
+import { GameChatThreadPage } from '@/pages/game-chat-thread-page';
+import { GameChatsPage } from '@/pages/game-chats-page';
 import { GameHubPage } from '@/pages/game-hub-page';
 import { GameManagePage } from '@/pages/game-manage-page';
 import { GameRecipientPage } from '@/pages/game-recipient-page';
@@ -35,8 +37,14 @@ export function AppRouter() {
           <Route path="games/:id" element={<GameHubPage />} />
           <Route path="games/:id/wishes" element={<GameWishesPage />} />
           <Route path="games/:id/recipient" element={<GameRecipientPage />} />
+          <Route path="games/:id/chats" element={<GameChatsPage />} />
+          <Route
+            path="games/:id/chats/:conversationId"
+            element={<GameChatThreadPage />}
+          />
           <Route path="games/:id/manage" element={<GameManagePage />} />
           <Route path="games/:id/settings" element={<GameSettingsPage />} />
+
 
           <Route path="profile" element={<ProfilePage />} />
           <Route path="profile/settings" element={<ProfileSettingsPage />} />

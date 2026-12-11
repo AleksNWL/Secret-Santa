@@ -176,6 +176,12 @@ export function mapGameHub(input: {
         Boolean(membership.recipientViewedAt) &&
         (game.status === GameStatus.PREPARING ||
           game.status === GameStatus.EXCHANGE),
+      canOpenChats:
+        Boolean(membership.isPlaying) &&
+        !membership.leftAt &&
+        (game.status === GameStatus.PREPARING ||
+          game.status === GameStatus.EXCHANGE ||
+          game.status === GameStatus.COMPLETED),
     },
   };
 }

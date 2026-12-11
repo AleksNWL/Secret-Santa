@@ -137,6 +137,9 @@ model GameMember {
   wishlistItems WishlistItem[]
   giftsGiven    DrawAssignment[] @relation("AssignmentGiver")
   giftsReceived DrawAssignment[] @relation("AssignmentReceiver")
+  messages      Message[]
+  readStates    ConversationReadState[]
+  messageReports MessageReport[]
 
   @@unique([gameId, userId])
   @@index([gameId])
@@ -197,18 +200,69 @@ model DrawAssignment {
   @@map("draw_assignments")
 }
 
-/// One conversation per assignment direction. Messages arrive in Phase 7.
+/// One conversation per assignment direction (giver → receiver). No pair linkage.
 model Conversation {
   id           String   @id @default(uuid()) @db.Uuid
   gameId       String   @db.Uuid
   assignmentId String   @unique @db.Uuid
   createdAt    DateTime @default(now()) @db.Timestamptz(3)
 
-  game       Game           @relation(fields: [gameId], references: [id], onDelete: Cascade)
-  assignment DrawAssignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  game       Game                   @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  assignment DrawAssignment         @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+  messages   Message[]
+  readStates ConversationReadState[]
 
   @@index([gameId])
   @@map("conversations")
+}
+
+model Message {
+  id                   String    @id @default(uuid()) @db.Uuid
+  conversationId       String    @db.Uuid
+  senderMemberId       String    @db.Uuid
+  body                 String
+  clientIdempotencyKey String?
+  createdAt            DateTime  @default(now()) @db.Timestamptz(3)
+  deletedAt            DateTime? @db.Timestamptz(3)
+
+  conversation Conversation    @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  sender       GameMember      @relation(fields: [senderMemberId], references: [id], onDelete: Cascade)
+  reports      MessageReport[]
+
+  @@unique([conversationId, senderMemberId, clientIdempotencyKey])
+  @@index([conversationId, createdAt])
+  @@map("messages")
+}
+
+model ConversationReadState {
+  id                String    @id @default(uuid()) @db.Uuid
+  conversationId    String    @db.Uuid
+  memberId          String    @db.Uuid
+  lastReadMessageId String?   @db.Uuid
+  lastReadAt        DateTime? @db.Timestamptz(3)
+  updatedAt         DateTime  @updatedAt @db.Timestamptz(3)
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  member       GameMember   @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([conversationId, memberId])
+  @@index([memberId])
+  @@map("conversation_read_states")
+}
+
+model MessageReport {
+  id               String   @id @default(uuid()) @db.Uuid
+  messageId        String   @db.Uuid
+  reporterMemberId String   @db.Uuid
+  reason           String?
+  createdAt        DateTime @default(now()) @db.Timestamptz(3)
+
+  message  Message    @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  reporter GameMember @relation(fields: [reporterMemberId], references: [id], onDelete: Cascade)
+
+  @@unique([messageId, reporterMemberId])
+  @@index([messageId])
+  @@map("message_reports")
 }
 
 model Notification {

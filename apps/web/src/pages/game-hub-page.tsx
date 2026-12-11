@@ -258,6 +258,11 @@ export function GameHubPage() {
             Мой получатель
           </Link>
         ) : null}
+        {game.cta.canOpenChats ? (
+          <Link className="btn btn-secondary" to={`/games/${id}/chats`}>
+            Чаты
+          </Link>
+        ) : null}
         {game.cta.canStartDraw ? (
           <Link className="btn btn-primary" to={`/games/${id}/manage`}>
             Запустить жеребьёвку

@@ -8,6 +8,7 @@ import { GamesModule } from './games/games.module';
 import { WishesModule } from './wishes/wishes.module';
 import { DrawModule } from './draw/draw.module';
 import { RecipientModule } from './recipient/recipient.module';
+import { ChatModule } from './chat/chat.module';
 
 @Module({
   imports: [
@@ -20,6 +21,7 @@ import { RecipientModule } from './recipient/recipient.module';
     WishesModule,
     DrawModule,
     RecipientModule,
+    ChatModule,
   ],
 })
 export class AppModule {}

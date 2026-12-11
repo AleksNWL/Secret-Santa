@@ -74,6 +74,7 @@ export type GameHub = {
     canRevealRecipient: boolean;
     canViewRecipient: boolean;
     canUpdateGift: boolean;
+    canOpenChats: boolean;
   };
 };
 

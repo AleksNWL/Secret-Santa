@@ -287,39 +287,42 @@
 
 ### CHAT-001 — Conversation model + create on draw
 - **Deps:** DRAW-003
-- **Статус:** TODO
+- **Статус:** DONE
+- **Note:** Conversation shell создаётся в draw tx (Phase 5); Phase 7 добавил Message / ReadState / Report
 
 ### CHAT-002 — List conversations with anonymity rules
 - **Deps:** CHAT-001, RECIPIENT-001
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### CHAT-003 — Messages REST + idempotency
 - **Deps:** CHAT-002
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### CHAT-004 — Unread + read receipts state
 - **Deps:** CHAT-003
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### CHAT-005 — Chat UI (list + thread)
 - **Deps:** CHAT-004
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### CHAT-006 — Realtime gateway
 - **Deps:** CHAT-003; OQ-17
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### CHAT-007 — Mutual pair isolation tests
 - **Deps:** CHAT-002
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### CHAT-008 — Rate limit + report message
 - **Deps:** CHAT-003
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### CHAT-009 — New message notifications
 - **Deps:** CHAT-003, NOTIFY-001
-- **Статус:** TODO
+- **Статус:** DONE
+- **Note:** in-app `CHAT_MESSAGE` rows без identity дарителя; UI center — Phase 8
+
 
 ---
 

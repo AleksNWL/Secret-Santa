@@ -204,7 +204,9 @@ Member может снять `giftSelected`/`giftReady` до `giftGiven`; `giftG
 | A (рекомендация) | Socket.IO (или WS) для chat + ключевые game events; REST как source of truth |
 | B | Только polling в v1 |
 
-**Статус:** OPEN (техническая рекомендация в architecture)
+**Статус:** CLOSED — **A**  
+Socket.IO namespace `/chat`, rooms `conversation:{id}`; REST — source of truth.
+
 
 ---
 
