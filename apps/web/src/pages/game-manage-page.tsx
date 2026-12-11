@@ -6,6 +6,7 @@ import {
   getInvitation,
   listMembers,
   removeMember,
+  startDraw,
 } from '@/features/games/api';
 import { useToast } from '@/shared/ui/toast-context';
 
@@ -51,6 +52,22 @@ export function GameManagePage() {
       pushToast({
         tone: 'error',
         title: 'Не удалось удалить',
+        description: error instanceof Error ? error.message : 'Unknown error',
+      });
+    },
+  });
+
+  const drawMutation = useMutation({
+    mutationFn: () => startDraw(id),
+    onSuccess: async () => {
+      await invalidate();
+      pushToast({ title: 'Жеребьёвка завершена' });
+      navigate(`/games/${id}`);
+    },
+    onError: (error) => {
+      pushToast({
+        tone: 'error',
+        title: 'Не удалось запустить жеребьёвку',
         description: error instanceof Error ? error.message : 'Unknown error',
       });
     },
@@ -134,6 +151,24 @@ export function GameManagePage() {
       </ul>
 
       <div className="actions">
+        {game.cta.canStartDraw ? (
+          <button
+            type="button"
+            className="btn btn-primary"
+            disabled={drawMutation.isPending}
+            onClick={() => {
+              if (
+                window.confirm(
+                  `Запустить жеребьёвку для ${game.counts.playing} участников? После этого приглашения закроются.`,
+                )
+              ) {
+                drawMutation.mutate();
+              }
+            }}
+          >
+            {drawMutation.isPending ? 'Жеребьёвка…' : 'Запустить жеребьёвку'}
+          </button>
+        ) : null}
         <Link className="btn btn-secondary" to={`/games/${id}/settings`}>
           Настройки
         </Link>

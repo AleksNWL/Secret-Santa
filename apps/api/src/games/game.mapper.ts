@@ -140,6 +140,10 @@ export function mapGameHub(input: {
         membership.role !== MemberRole.ORGANIZER &&
         !membership.leftAt &&
         game.status === GameStatus.RECRUITING,
+      canStartDraw:
+        isOrganizer &&
+        game.status === GameStatus.RECRUITING &&
+        playingCount >= 3,
     },
   };
 }

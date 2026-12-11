@@ -67,3 +67,18 @@ export function removeMember(gameId: string, memberId: string) {
 export function leaveGame(gameId: string) {
   return api.post<{ ok: boolean }>(`/games/${gameId}/leave`);
 }
+
+export function startDraw(gameId: string) {
+  return api.post<{ status: string; playingCount: number }>(
+    `/games/${gameId}/draw/start`,
+  );
+}
+
+export function getDrawStatus(gameId: string) {
+  return api.get<{
+    status: string;
+    hasAssignments: boolean;
+    assignmentCount: number;
+    lastFailure: { type: string; createdAt: string } | null;
+  }>(`/games/${gameId}/draw/status`);
+}

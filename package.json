@@ -12,6 +12,7 @@
     "build": "pnpm -r --filter @secret-santa/api --filter @secret-santa/web run build",
     "typecheck": "pnpm -r --filter @secret-santa/api --filter @secret-santa/web run typecheck",
     "lint": "pnpm -r --filter @secret-santa/api --filter @secret-santa/web run lint",
+    "test": "pnpm --filter @secret-santa/api test",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "db:generate": "pnpm --filter @secret-santa/api prisma:generate",

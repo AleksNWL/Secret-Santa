@@ -106,6 +106,14 @@ export function GameHubPage() {
         {game.myMembership?.profileCompleted ? (
           <p className="status-ok">Ваша анкета сохранена.</p>
         ) : null}
+        {game.status === 'DRAWING' ? (
+          <p className="status-ok">Идёт жеребьёвка — подождите немного.</p>
+        ) : null}
+        {game.status === 'PREPARING' ? (
+          <p className="status-ok">
+            Жеребьёвка завершена. Получателя можно будет открыть на следующем шаге.
+          </p>
+        ) : null}
       </div>
 
       {game.isOrganizer && invite ? (
@@ -138,6 +146,11 @@ export function GameHubPage() {
       ) : null}
 
       <div className="actions">
+        {game.cta.canStartDraw ? (
+          <Link className="btn btn-primary" to={`/games/${id}/manage`}>
+            Запустить жеребьёвку
+          </Link>
+        ) : null}
         {game.cta.canFillWishes ? (
           <Link className="btn btn-primary" to={`/games/${id}/wishes`}>
             {game.cta.needsWishes ? 'Заполнить пожелания' : 'Мои пожелания'}

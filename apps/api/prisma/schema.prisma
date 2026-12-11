@@ -103,6 +103,7 @@ model Game {
   members       GameMember[]
   invitations   GameInvitation[]
   assignments   DrawAssignment[]
+  conversations Conversation[]
   events        GameEvent[]
   notifications Notification[]
 
@@ -185,14 +186,29 @@ model DrawAssignment {
   version          Int      @default(1)
   createdAt        DateTime @default(now()) @db.Timestamptz(3)
 
-  game     Game       @relation(fields: [gameId], references: [id], onDelete: Cascade)
-  giver    GameMember @relation("AssignmentGiver", fields: [giverMemberId], references: [id], onDelete: Cascade)
-  receiver GameMember @relation("AssignmentReceiver", fields: [receiverMemberId], references: [id], onDelete: Cascade)
+  game         Game          @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  giver        GameMember    @relation("AssignmentGiver", fields: [giverMemberId], references: [id], onDelete: Cascade)
+  receiver     GameMember    @relation("AssignmentReceiver", fields: [receiverMemberId], references: [id], onDelete: Cascade)
+  conversation Conversation?
 
   @@unique([gameId, giverMemberId, version])
   @@unique([gameId, receiverMemberId, version])
   @@index([gameId])
   @@map("draw_assignments")
+}
+
+/// One conversation per assignment direction. Messages arrive in Phase 7.
+model Conversation {
+  id           String   @id @default(uuid()) @db.Uuid
+  gameId       String   @db.Uuid
+  assignmentId String   @unique @db.Uuid
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+
+  game       Game           @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  assignment DrawAssignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+
+  @@index([gameId])
+  @@map("conversations")
 }
 
 model Notification {

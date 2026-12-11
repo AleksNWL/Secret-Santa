@@ -54,7 +54,8 @@
 | A (рекомендация) | Персистить DRAWING |
 | B | Только транзакционный RECRUITING → PREPARING |
 
-**Статус:** OPEN (архитектурная рекомендация зафиксирована в game-lifecycle.md)
+**Статус:** CLOSED — **A**  
+Реализация Phase 5: `RECRUITING → DRAWING → PREPARING` в одной транзакции с `FOR UPDATE`; recovery для stuck `DRAWING` без assignments.
 
 ---
 

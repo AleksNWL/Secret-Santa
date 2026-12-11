@@ -39,7 +39,11 @@ export type GameHub = {
   exchangeAt: string;
   budget: BudgetDto;
   rulesText: string | null;
-  counts: { members: number; playing: number; wishesFilled: number };
+  counts: {
+    members: number;
+    playing: number;
+    wishesFilled: number;
+  };
   myMembership: {
     id: string;
     role: 'ORGANIZER' | 'PARTICIPANT';
@@ -61,6 +65,7 @@ export type GameHub = {
     canFillWishes: boolean;
     needsWishes: boolean;
     canLeave: boolean;
+    canStartDraw: boolean;
   };
 };
 

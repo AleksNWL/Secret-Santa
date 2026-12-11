@@ -214,37 +214,38 @@
 ### DRAW-001 — Derangement pure function + unit tests
 - **Deps:** FOUNDATION-002
 - **Acceptance:** crypto RNG; properties tested
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### DRAW-002 — Draw schema (assignments) + constraints
 - **Deps:** FOUNDATION-008
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### DRAW-003 — startDraw transaction service
 - **Deps:** DRAW-001, DRAW-002; OQ-04
 - **Acceptance:** atomic; parallel-safe; invites off; status PREPARING
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### DRAW-004 — Manual start API + org UI confirm
 - **Deps:** DRAW-003, GAME-005
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### DRAW-005 — Scheduler auto draw + n<3 handling
 - **Deps:** DRAW-003
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### DRAW-006 — Hub state DRAWING/PREPARING without leaks
 - **Deps:** DRAW-003
 - **Acceptance:** API hub не отдаёт recipient
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### DRAW-007 — Draw integration tests (concurrency/idempotency)
 - **Deps:** DRAW-003
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### DRAW-008 — Draw result notifications
 - **Deps:** DRAW-003, NOTIFY-001
-- **Статус:** TODO
+- **Статус:** DONE
+- **Note:** in-app `Notification` rows (`DRAW_COMPLETED` / `DRAW_FAILED_NOT_ENOUGH_MEMBERS`); UI center — Phase 8
 
 ---
 
