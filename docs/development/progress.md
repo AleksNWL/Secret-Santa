@@ -1,7 +1,7 @@
 # Progress
 
 **Обновлено:** 2026-12-11  
-**Текущая фаза:** Phase 8 — Notifications & Lifecycle  
+**Текущая фаза:** Phase 9 — Polish & Release  
 **Статус фазы:** DONE
 
 ## Сводка
@@ -17,26 +17,26 @@
 | 6 Recipient & Gifts | DONE | 7 / 7 |
 | 7 Chat | DONE | 9 / 9 |
 | 8 Notifications & Lifecycle | DONE | 8 / 8 |
-| 9 Polish & Release | TODO | 0 / 8 |
+| 9 Polish & Release | DONE | 8 / 8 |
 
 ## Сейчас
 
-- Notifications CRUD + unread badge + center UI.
-- Reminder cron: draw/gift/reveal; auto EXCHANGE по `exchangeAt`.
-- Lifecycle: exchange start, complete, cancel (RECRUITING/PREPARING), org reminders.
-- OQ-08/09/10 → A.
-- Chat write только PREPARING/EXCHANGE; COMPLETED — read-only.
+- ADR-007 Ember Editorial + design-system tokens.
+- Auth brand-first, motion (envelope/badge/page), a11y (skip/focus/responsive).
+- Security review note; prod compose + nginx; legal stubs; launch checklist + smoke script.
+- OQ-19 PARTIAL (stubs; юр. ревью до публичного запуска).
 
-## Проверки Phase 8
+## Проверки Phase 9
 
-- `pnpm --filter @secret-santa/api test` — OK (14)
-- `pnpm typecheck` / `lint` / `build` — OK
+- `pnpm typecheck` / `lint` / `build` / `test` — OK (14 tests)
+- Docs: launch-checklist, security-review-phase9, deploy/nginx.santa.conf
 
 ## Известные ограничения
 
-- In-app only (нет email/push).
-- Visual polish / a11y / prod deploy — Phase 9.
+- Legal stubs не заменяют юриста.
+- TLS/DNS/Yandex prod credentials — на стороне деплоя.
+- Invite code rate-limit — усилить при нагрузке.
 
-## Следующая задача
+## Следующий шаг
 
-**`RELEASE-001` — Visual concept ADR + tokens** (старт Phase 9) после подтверждения.
+Деплой по [launch-checklist.md](./launch-checklist.md) на `santa.visitly.org`.

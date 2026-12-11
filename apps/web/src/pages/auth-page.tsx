@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { getYandexAuthUrl, devLogin } from '@/features/auth/api';
 import { ENABLE_DEV_AUTH } from '@/shared/config/env';
 import { consumeReturnTo, peekReturnTo, saveReturnTo } from '@/shared/lib/return-to';
 import { useToast } from '@/shared/ui/toast-context';
-import { useSearchParams } from 'react-router-dom';
 
 export function AuthPage() {
   const [searchParams] = useSearchParams();
@@ -42,11 +42,22 @@ export function AuthPage() {
   };
 
   return (
-    <section className="hero">
-      <h1>Вход</h1>
+    <section className="hero auth-hero page-enter">
+      <p className="brand-hero">Secret Santa</p>
+      <h1 className="auth-title">Играйте по-честному</h1>
       <p className="lede">
-        Войдите через Яндекс ID, чтобы создавать игры и присоединяться к друзьям.
+        Создавайте игры, приглашайте друзей, открывайте конверт и готовьте подарки —
+        без утечек до жеребьёвки.
       </p>
+
+      <div className="auth-visual" aria-hidden>
+        <div className="envelope envelope-idle">
+          <div className="envelope-flap" />
+          <div className="envelope-body">
+            <span>Тайный Санта</span>
+          </div>
+        </div>
+      </div>
 
       <div className="actions">
         <button type="button" className="btn btn-primary" onClick={startYandex}>
@@ -56,13 +67,19 @@ export function AuthPage() {
           <button
             type="button"
             className="btn btn-secondary"
-            onClick={startDev}
+            onClick={() => void startDev()}
             disabled={devBusy}
           >
             {devBusy ? 'Входим…' : 'Dev login (local)'}
           </button>
         ) : null}
       </div>
+
+      <p className="muted legal-inline">
+        Продолжая, вы принимаете{' '}
+        <Link to="/terms">условия</Link> и{' '}
+        <Link to="/privacy">политику конфиденциальности</Link>.
+      </p>
     </section>
   );
 }

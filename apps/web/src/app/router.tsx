@@ -13,6 +13,8 @@ import { GameSettingsPage } from '@/pages/game-settings-page';
 import { GameWishesPage } from '@/pages/game-wishes-page';
 import { GamesPage } from '@/pages/games-page';
 import { JoinByCodePage, JoinByTokenPage } from '@/pages/join-page';
+import { LegalPrivacyPage } from '@/pages/legal-privacy-page';
+import { LegalTermsPage } from '@/pages/legal-terms-page';
 import { NotificationsPage } from '@/pages/notifications-page';
 import { OnboardingPage } from '@/pages/onboarding-page';
 import { ProfilePage } from '@/pages/profile-page';
@@ -31,6 +33,8 @@ export function AppRouter() {
         <Route path="onboarding" element={<OnboardingPage />} />
         <Route path="join" element={<JoinByCodePage />} />
         <Route path="join/:token" element={<JoinByTokenPage />} />
+        <Route path="privacy" element={<LegalPrivacyPage />} />
+        <Route path="terms" element={<LegalTermsPage />} />
 
         <Route element={<RequireAuth />}>
           <Route path="games" element={<GamesPage />} />

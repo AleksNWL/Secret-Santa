@@ -19,9 +19,11 @@
     "db:migrate": "pnpm --filter @secret-santa/api prisma:migrate",
     "db:migrate:deploy": "pnpm --filter @secret-santa/api prisma:migrate:deploy",
     "docker:up": "docker compose up -d --build",
+    "docker:prod": "docker compose -f docker-compose.prod.yml up -d --build",
     "docker:db": "docker compose -f docker-compose.dev.yml up -d",
     "docker:down": "docker compose down",
-    "docker:logs": "docker compose logs -f"
+    "docker:logs": "docker compose logs -f",
+    "smoke:prod-like": "bash scripts/smoke-prod-like.sh"
   },
   "devDependencies": {
     "prettier": "^3.4.2",

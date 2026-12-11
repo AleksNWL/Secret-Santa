@@ -230,4 +230,4 @@ Socket.IO namespace `/chat`, rooms `conversation:{id}`; REST — source of truth
 
 **Рекомендация:** черновики-страницы с дисклеймером «не юр. консультация»; согласовать с юристом до публичного запуска.
 
-**Статус:** OPEN
+**Статус:** PARTIAL — stubs `/privacy` и `/terms` в Phase 9; юр. ревью до публичного запуска обязательно

@@ -18,18 +18,25 @@ export function AppShell() {
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main">
+        К содержимому
+      </a>
       <header className="app-header">
         <Link to={authed ? '/games' : '/auth'} className="brand-link">
           <p className="brand">Secret Santa</p>
         </Link>
-        <nav className="nav">
+        <nav className="nav" aria-label="Основная навигация">
           {authed ? (
             <>
               <NavLink to="/games">Игры</NavLink>
               <NavLink to="/join">Присоединиться</NavLink>
               <NavLink to="/notifications" className="nav-notify">
                 Уведомления
-                {unread > 0 ? <span className="nav-badge">{unread}</span> : null}
+                {unread > 0 ? (
+                  <span className="nav-badge badge-pulse" aria-label={`${unread} непрочитанных`}>
+                    {unread}
+                  </span>
+                ) : null}
               </NavLink>
               <NavLink to="/profile">Профиль</NavLink>
             </>
@@ -38,9 +45,13 @@ export function AppShell() {
           )}
         </nav>
       </header>
-      <main className="app-main">
+      <main id="main" className="app-main page-enter" tabIndex={-1}>
         <Outlet />
       </main>
+      <footer className="app-footer">
+        <Link to="/privacy">Конфиденциальность</Link>
+        <Link to="/terms">Соглашение</Link>
+      </footer>
     </div>
   );
 }

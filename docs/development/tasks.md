@@ -367,32 +367,33 @@
 
 ### RELEASE-001 — Visual concept ADR + tokens
 - **Deps:** design approval
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RELEASE-002 — UI polish critical screens
 - **Deps:** RELEASE-001
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RELEASE-003 — Motion pass (envelope, badges)
 - **Deps:** RELEASE-001
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RELEASE-004 — A11y + responsive audit
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RELEASE-005 — Security review pass
 - **Deps:** testing-strategy checklist
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RELEASE-006 — Production compose / nginx / env
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RELEASE-007 — Legal pages stub (if OQ-19)
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RELEASE-008 — Launch checklist + smoke on prod-like
 - **Deps:** RELEASE-006
-- **Статус:** TODO
+- **Статус:** DONE
+
 
 ---
 
