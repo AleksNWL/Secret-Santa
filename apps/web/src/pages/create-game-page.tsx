@@ -134,7 +134,13 @@ export function CreateGamePage() {
 
       <form
         className="form flow-panel"
-        onSubmit={form.handleSubmit((values) => {
+        onSubmit={(event) => {
+          if (step !== 2) {
+            event.preventDefault();
+            void next();
+            return;
+          }
+          void form.handleSubmit((values) => {
           mutation.mutate({
             title: values.title,
             description: values.description || null,
@@ -149,7 +155,8 @@ export function CreateGamePage() {
             rulesText: values.rulesText || null,
             organizerPlays: values.organizerPlays,
           });
-        })}
+          })(event);
+        }}
       >
         {step === 0 ? (
           <>
@@ -230,11 +237,11 @@ export function CreateGamePage() {
             </Link>
           )}
           {step < 2 ? (
-            <button type="button" className="btn btn-primary" onClick={() => void next()}>
+            <button key="next" type="button" className="btn btn-primary" onClick={() => void next()}>
               Далее
             </button>
           ) : (
-            <button type="submit" className="btn btn-hero" disabled={mutation.isPending}>
+            <button key="submit" type="submit" className="btn btn-hero" disabled={mutation.isPending}>
               {mutation.isPending ? 'Создаём…' : 'Создать игру'}
             </button>
           )}

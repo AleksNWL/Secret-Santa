@@ -149,7 +149,8 @@ export function JoinByCodePage() {
     },
     onError: (error) => {
       if (error instanceof ApiError && error.status === 401) {
-        const path = `/join/${encodeURIComponent(code.trim().toUpperCase())}`;
+        const token = previewMutation.data?.token;
+        const path = token ? `/join/${encodeURIComponent(token)}` : '/join';
         saveReturnTo(path);
         navigate(`/auth?return_to=${encodeURIComponent(path)}`);
         return;
