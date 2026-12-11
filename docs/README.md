@@ -8,7 +8,7 @@
 |--------|------------|
 | [product/](./product/) | Продукт, требования, бизнес-правила, сценарии |
 | [architecture/](./architecture/) | Архитектура, стек, API, БД, безопасность |
-| [design/](./design/) | UX, карта экранов, дизайн-система |
+| [design/](./design/) | UX, redesign, art direction, design-system, motion, ToV |
 | [development/](./development/) | Roadmap, задачи, прогресс, DoD, тесты |
 | [decisions/](./decisions/) | Зафиксированные архитектурные и продуктовые решения (ADR) |
 
@@ -29,6 +29,8 @@
 | Задачи | [development/tasks.md](./development/tasks.md) |
 | Roadmap | [development/roadmap.md](./development/roadmap.md) |
 | Порядок работы агента | [../AGENTS.md](../AGENTS.md) |
+| Редизайн (прогресс) | [design/redesign-progress.md](./design/redesign-progress.md) |
+| Art direction | [design/art-direction.md](./design/art-direction.md) |
 
 ## Принципы сопровождения
 

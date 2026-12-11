@@ -1,8 +1,8 @@
 # Progress
 
 **Обновлено:** 2026-12-11  
-**Текущая фаза:** Phase 9 — Polish & Release  
-**Статус фазы:** DONE
+**Текущая фаза:** Phase 10 — Full Product Redesign  
+**Статус фазы:** Phase 0–1 docs DONE — **ожидает approve art direction**
 
 ## Сводка
 
@@ -18,22 +18,15 @@
 | 7 Chat | DONE | 9 / 9 |
 | 8 Notifications & Lifecycle | DONE | 8 / 8 |
 | 9 Polish & Release | DONE | 8 / 8 |
+| 10 Full Redesign | IN PROGRESS | 2 / ~22 |
 
 ## Сейчас
 
-- ADR-007 **Masked Holly** (white/crimson/pine + dark) — лого + theme toggle; Ember Editorial снят как «AI default».
-- Auth brand-first с `logo.png`, motion (envelope/badge/page), a11y (skip/focus/responsive).
-- Security review note; prod compose + nginx; legal stubs; launch checklist + smoke script.
-- OQ-19 PARTIAL (stubs; юр. ревью до публичного запуска).
-- Prod на VPS поднят (`santa.visitly.org`); после UI/avatar-ревизии нужен rebuild api+web.
-- Аватары: upload JPEG/PNG/WebP на API (OQ-16 closed без S3); профиль/онбординг с AvatarEditor.
+- Phase 10 / RD-AUDIT-001 + RD-ART-001: audit + 3 концепции + recommendation **Cheeky Editorial Ops**.
+- Документы: `docs/design/art-direction.md`, `design-system.md`, `screen-map.md`, `motion-system.md`, `tone-of-voice.md`, `redesign-roadmap.md`, `redesign-progress.md`; ADR-008 Proposed.
+- **Production UI не менялся** — ждём подтверждения концепции.
 
-## Проверки Phase 9
-
-- `pnpm typecheck` / `lint` / `build` / `test` — OK (14 tests)
-- Docs: launch-checklist, security-review-phase9, deploy/nginx.santa.conf
-
-## Известные ограничения
+## Известные ограничения (MVP)
 
 - Legal stubs не заменяют юриста.
 - TLS/DNS/Yandex prod credentials — на стороне деплоя.
@@ -41,4 +34,5 @@
 
 ## Следующий шаг
 
-Деплой по [launch-checklist.md](./launch-checklist.md) на `santa.visitly.org`.
+1. Человек: approve / скорректировать [art-direction.md](../design/art-direction.md).  
+2. После approve: ADR-008 → Accepted, задача **RD-DS-001** (токены light/dark).

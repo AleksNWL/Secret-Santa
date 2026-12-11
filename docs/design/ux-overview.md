@@ -1,29 +1,40 @@
 # UX Overview
 
-## Направление (черновик, не финальный UI)
+## Направление
 
-Рабочее направление: **Christmas Editorial × Playful Holiday** — эмоционально, современно, без шаблонного «AI Christmas landing».
+**Утверждение ожидается:** Hybrid **Cheeky Editorial Ops**  
+(Christmas Editorial × Santa Undercover × дозированный Playful)
 
-Избегать: бесконечный glassmorphism, снег на каждом экране, эмодзи-спам, однообразные карточки, перегруз, гигантские заголовки, default Inter/purple SaaS look.
+Источник: [art-direction.md](./art-direction.md) · Roadmap: [redesign-roadmap.md](./redesign-roadmap.md)
+
+Текущий код всё ещё на ADR-007 Masked Holly до Phase 2.
+
+Избегать: glassmorphism-спам, вечный снег, emoji-коллаж, одинаковые карточки, Inter/purple SaaS, детский cartoon Christmas, dashboard-метрики без смысла.
 
 ## Принципы
 
 1. Один главный акцент на экран.
-2. Эмоциональные пики усиливаем motion (конверт, draw wait, new message) — остальное спокойно.
-3. Mobile-first; desktop — не «раздутый mobile».
-4. Честность копирайта про анонимность и in-app уведомления.
-5. `prefers-reduced-motion`: конверт без обязательной анимации.
+2. Эмоциональные пики — motion (конверт, invite, draw wait); остальное спокойно.
+3. Mobile-first; desktop — отдельная композиция.
+4. Честный копирайт про анонимность и in-app уведомления.
+5. `prefers-reduced-motion`: reveal без обязательной анимации.
+6. Frontend не доверенный: anonymity на backend.
 
-## Навигация
+## Навигация (целевая)
 
-- Главный hub: список игр.
-- Внутри игры: bottom nav / tabs — Обзор · Пожелания · Чаты · (Управление для org).
-- Глобально: уведомления, профиль.
+- Global: home / notifications / profile (+ create/join access).
+- Mobile: bottom nav; Desktop: rail + wide stage.
+- In-game: contextual tabs — Обзор · Пожелания · Чаты · (Управление).
 
-## Ключевые сценарии UX
+Детали: art-direction § Навигация.
+
+## Ключевые сценарии
 
 См. [../product/user-flows.md](../product/user-flows.md).
 
 ## Дизайн-система
 
-План: [design-system.md](./design-system.md). Финальный UI — после согласования визуальной концепции.
+Proposal: [design-system.md](./design-system.md).  
+Motion: [motion-system.md](./motion-system.md).  
+ToV: [tone-of-voice.md](./tone-of-voice.md).  
+Экраны: [screen-map.md](./screen-map.md).

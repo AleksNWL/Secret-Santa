@@ -1,26 +1,34 @@
 # Карта экранов
 
-| ID | Экран | Route / контейнер | Цель |
-|----|-------|-------------------|------|
-| S-AUTH | Вход | `/auth` | Старт Яндекс ID |
-| S-ONB | Onboarding | `/onboarding` | Имя, аватар |
-| S-HOME-EMPTY | Главная пустая | `/games` | Создать / присоединиться |
-| S-HOME | Главная со списком | `/games` | Активные игры, CTA, archive link |
-| S-CREATE | Wizard создания | `/games/create` | Пошаговое создание |
-| S-CREATE-DONE | Invite share | sheet на create/hub | Ссылка и код |
-| S-JOIN-CODE | Ввод кода | `/join` | Присоединение |
-| S-JOIN-PREVIEW | Превью приглашения | `/join/:token` | Confirm join |
-| S-GAME-HUB | Хаб игры | `/games/:id` | Этап, countdown, primary CTA |
-| S-WISHES | Анкета + wishlist | `/games/:id/wishes` | Заполнение пожеланий |
-| S-ENVELOPE | Секретный конверт | `/games/:id/recipient` | Reveal |
-| S-RECIPIENT | Получатель | тот же route | Wishes получателя + CTA чат |
-| S-CHATS | Список чатов | `/games/:id/chats` | Два направления |
-| S-CHAT | Диалог | `/games/:id/chats/:chatId` | Переписка |
-| S-MANAGE | Панель org | `/games/:id/manage` | Участники, прогресс, draw |
-| S-SETTINGS | Настройки игры | `/games/:id/settings` | Org settings |
-| S-NOTIF | Уведомления | `/notifications` | Центр |
-| S-PROFILE | Профиль | `/profile` | Данные |
-| S-PROFILE-SET | Настройки аккаунта | `/profile/settings` | Logout, delete |
-| S-ARCHIVE | Архив | `/games?filter=archived` | Завершённые |
+Актуальные маршруты + направление редизайна. **Маршруты не меняем** без необходимости.
 
-Не обязательны отдельные pages: draw confirm, gift status pickers, share invite — modal / bottom sheet.
+| ID | Экран | Route | Цель UX | Redesign direction | Статус UI |
+|----|-------|-------|---------|--------------------|-----------|
+| S-AUTH | Вход | `/auth` | Яндекс ID | Postcard / brand-first, 1 CTA, без снега | Exists — redesign |
+| S-ONB | Onboarding | `/onboarding` | Имя + аватар | Короткая «операция началась», не форма-анкета | Exists |
+| S-HOME-EMPTY | Главная пустая | `/games` | Создать / join | Emotional welcome, не dashboard zeros | Exists |
+| S-HOME | Главная список | `/games` | Активные игры | Invitation cards + attention + countdown | Exists |
+| S-ARCHIVE | Архив | `/games?filter=archived` | Завершённые | Спокойный список / «история миссий» | Exists |
+| S-CREATE | Wizard | `/games/create` | Создание | Формирующееся приглашение по шагам | Exists |
+| S-CREATE-DONE | Invite share | hub / sheet | Шаринг | Ticket / letter screenshot-ready | Partial (в hub) |
+| S-JOIN-CODE | Код | `/join` | Ввод кода | Не «техническая форма» | Exists |
+| S-JOIN-PREVIEW | Превью | `/join/:token` | Confirm | Персональное приглашение | Exists |
+| S-GAME-HUB | Хаб | `/games/:id` | Stage hub | **Stage-aware** layouts | Exists — priority |
+| S-WISHES | Пожелания | `/games/:id/wishes` | Анкета | Письмо Санте + compact wishlist | Exists |
+| S-ENVELOPE | Конверт | `/games/:id/recipient` | Reveal | Фирменная multi-step анимация | Exists — priority |
+| S-RECIPIENT | Получатель | same | Досье | Secret festive dossier | Exists |
+| S-CHATS | Список чатов | `/games/:id/chats` | 2 направления | Visual split Santa / Recipient | Exists |
+| S-CHAT | Диалог | `/games/:id/chats/:id` | Переписка | Secret thread, readable bubbles | Exists |
+| S-MANAGE | Org panel | `/games/:id/manage` | Draw / members | Functional + brand, не CRM | Exists |
+| S-SETTINGS | Настройки игры | `/games/:id/settings` | Org edit | Спокойнее, тот же язык | Exists |
+| S-NOTIF | Уведомления | `/notifications` | Inbox | Иерархия важности событий | Exists |
+| S-PROFILE | Профиль | `/profile` | Данные | Спокойный festive | Exists |
+| S-PROFILE-SET | Аккаунт | `/profile/settings` | Logout / delete | Утилитарно + ясность | Exists |
+| S-LEGAL-P | Privacy | `/privacy` | Legal | Typography-led, без декора-шума | Exists |
+| S-LEGAL-T | Terms | `/terms` | Legal | Same | Exists |
+| S-DS-PREVIEW | Design system | `/dev/design-system` | Dev only | Phase 2 | Planned |
+
+Необязательные отдельные pages: draw confirm, gift pickers, share invite — modal / bottom sheet.
+
+Состояния: [screen-states.md](./screen-states.md).  
+UX principles: [ux-overview.md](./ux-overview.md).

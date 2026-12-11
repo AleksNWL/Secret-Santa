@@ -397,6 +397,70 @@
 
 ---
 
+## Phase 10 — Full Product Redesign
+
+Детали, acceptance и зависимости: [../design/redesign-roadmap.md](../design/redesign-roadmap.md).  
+Прогресс: [../design/redesign-progress.md](../design/redesign-progress.md).
+
+### RD-AUDIT-001 — Design audit
+- **Статус:** DONE
+
+### RD-ART-001 — Art direction (3 concepts + recommendation)
+- **Статус:** DONE (ожидает approve человека)
+
+### RD-DS-001 — ADR-008 + semantic tokens
+- **Deps:** approve RD-ART-001
+- **Статус:** TODO
+
+### RD-DS-002 — Typography + spacing
+- **Deps:** RD-DS-001
+- **Статус:** TODO
+
+### RD-DS-003 — Core primitives
+- **Deps:** RD-DS-002
+- **Статус:** TODO
+
+### RD-DS-004 — Navigation shell
+- **Deps:** RD-DS-003
+- **Статус:** TODO
+
+### RD-DS-005 — Brand SVG kit
+- **Deps:** RD-DS-001
+- **Статус:** TODO
+
+### RD-DS-006 — Dev design-system preview
+- **Deps:** RD-DS-003
+- **Статус:** TODO
+
+### RD-KEY-001 — Auth redesign
+- **Deps:** RD-DS-004
+- **Статус:** TODO
+
+### RD-KEY-002 — Home empty + list
+- **Deps:** RD-DS-004
+- **Статус:** TODO
+
+### RD-KEY-003 — Game hub stage-aware
+- **Deps:** RD-KEY-002
+- **Статус:** TODO
+
+### RD-KEY-004 — Recipient reveal
+- **Deps:** RD-DS-005, RD-KEY-003
+- **Статус:** TODO
+
+### RD-ALL-001 … RD-ALL-007 — Remaining screens (groups)
+- **Deps:** approve key screens
+- **Статус:** TODO
+
+### RD-MOTION-001 … RD-MOTION-003 — Motion & polish
+- **Статус:** TODO
+
+### RD-QA-001 … RD-QA-003 — Final audit
+- **Статус:** TODO
+
+
+---
+
 ## Сводка количества
 
 | Phase | Prefix | Count |
@@ -411,4 +475,6 @@
 | 7 | CHAT | 9 |
 | 8 | NOTIFY/LIFE | 8 |
 | 9 | RELEASE | 8 |
-| **Total** | | **75** |
+| 10 | RD-* | 22 (см. redesign-roadmap) |
+| **Total MVP** | | **75** |
+| **+ Redesign** | | **~97** |

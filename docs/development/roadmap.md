@@ -70,14 +70,28 @@ In-app center, reminders, exchange/complete/cancel transitions, archive.
 
 ## Phase 9 — Product Polish & Release
 
+Статус: **DONE**.
+
 Visual polish, motion, a11y, security pass, prod config, deploy.
 
 **Exit:** production-ready MVP.
 
+## Phase 10 — Full Product Redesign (Cheeky Santa)
+
+Статус: **IN PROGRESS** (Phase 0–1 docs; gate на approve).
+
+Полный редизайн frontend без смены API/бизнес-логики.  
+Источник задач: [../design/redesign-roadmap.md](../design/redesign-roadmap.md).
+
+```text
+Audit → Art Direction → [APPROVE] → Design System → Key Screens → [APPROVE]
+  → Remaining screens → Motion → Final QA
+```
+
 ## Зависимости фаз
 
 ```text
-0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9
+0 → 1 → 2 → 3 → 4 → 5 → 6 → 7 → 8 → 9 → 10 (redesign)
                  ↘︎ (wishes можно частично параллелить с org UI внутри 3–4)
 ```
 
