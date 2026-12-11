@@ -1,34 +1,37 @@
 # ADR-007 — Visual concept & tokens (MVP)
 
-- **Status:** Accepted
+- **Status:** Accepted (revised)
 - **Date:** 2026-12-11
+- **Supersedes mood:** «Ember Editorial» (warm amber / dark cream) — слишком «AI default»
 
 ## Context
 
-Phase 9 требует зафиксировать визуальную концепцию до полировки. Ограничения из UX: не Inter/Roboto; не purple-on-white; не cream+terracotta broadsheet; brand-first на auth; атмосфера без декоративного шума.
+Phase 9 зафиксировал визуальную концепцию. После появления брендового логотипа (ninja-Santa) и фидбека на «ИИ-дизайн» палитра сменилась на светлую **белый / красный / зелёный** с опциональной тёмной темой. Ограничения UX: не Inter/Roboto; не purple-on-white; не cream+terracotta broadsheet; brand-first на auth; плоский bold стиль как у лого.
 
 ## Decision
 
-**Mood:** «Ember Editorial» — тёплый вечерний фон, янтарный акцент, serif display + humanist sans.
+**Mood:** «Masked Holly» — белый холст, crimson accent из лого, pine green как второй акцент; тёмная тема — глубокий красно-чёрный фон.
 
-| Token | Value |
-|-------|-------|
-| `--color-bg` | `#1a1410` |
-| `--color-bg-elevated` | `#261c16` |
-| `--color-ink` | `#f6efe6` |
-| `--color-ink-muted` | `#cbbba8` |
-| `--color-accent` | `#c45c26` |
-| `--color-accent-soft` | `#e8a47a` |
-| `--color-ok` | `#6f9e6b` |
-| `--color-error` | `#d4655a` |
-| `--font-display` | Fraunces / Iowan Old Style / Palatino / Georgia |
-| `--font-body` | Source Sans 3 / Avenir Next / Segoe UI |
-| `--radius-md` | `12px` |
-| Motion | envelope flap, badge soft-pulse, page enter fade; all respect `prefers-reduced-motion` |
+| Token | Light | Dark |
+|-------|-------|------|
+| `--color-bg` | `#ffffff` | `#140a0a` |
+| `--color-bg-elevated` | `#f4f6f3` | `#1f1010` |
+| `--color-ink` | `#1a1212` | `#f7f1ee` |
+| `--color-ink-muted` | `#5a5550` | `#c2b0a8` |
+| `--color-accent` | `#c62828` | `#ef5350` |
+| `--color-secondary` | `#2e7d32` | `#66bb6a` |
+| `--color-ok` | `#2e7d32` | `#81c784` |
+| `--color-error` | `#b71c1c` | `#ef9a9a` |
+| `--font-display` | Outfit | Outfit |
+| `--font-body` | DM Sans | DM Sans |
+| `--radius-md` / `--radius-sm` | `10px` / `6px` | same |
+| Theme | `data-theme=light\|dark` + localStorage `ss-theme` | |
+| Motif | Logo mark + flat envelope; без glow / emoji-коллажа | |
 
-Motif: закрытый конверт / тлеющий свет — один сильный visual, без emoji-коллажа.
+Asset: `apps/web/public/logo.png`.
 
 ## Consequences
 
-+ Единый язык на всех экранах MVP.  
-− Смена палитры потребует правки CSS variables, не компонентной библиотеки.
++ Бренд читается с первого экрана; светлая тема по умолчанию ближе к лого.  
+− Нужен toggle и smoke на обеих темах.  
+− Redeploy web image после смены токенов/лого.

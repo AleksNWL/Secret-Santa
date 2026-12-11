@@ -43,7 +43,16 @@ export function AuthPage() {
 
   return (
     <section className="hero auth-hero page-enter">
-      <p className="brand-hero">Secret Santa</p>
+      <div className="brand-hero-block">
+        <img
+          className="brand-hero-logo"
+          src="/logo.png"
+          alt="Secret Santa"
+          width={132}
+          height={132}
+        />
+        <p className="brand-hero">Secret Santa</p>
+      </div>
       <h1 className="auth-title">Играйте по-честному</h1>
       <p className="lede">
         Создавайте игры, приглашайте друзей, открывайте конверт и готовьте подарки —

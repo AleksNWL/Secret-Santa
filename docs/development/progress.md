@@ -21,10 +21,11 @@
 
 ## Сейчас
 
-- ADR-007 Ember Editorial + design-system tokens.
-- Auth brand-first, motion (envelope/badge/page), a11y (skip/focus/responsive).
+- ADR-007 **Masked Holly** (white/crimson/pine + dark) — лого + theme toggle; Ember Editorial снят как «AI default».
+- Auth brand-first с `logo.png`, motion (envelope/badge/page), a11y (skip/focus/responsive).
 - Security review note; prod compose + nginx; legal stubs; launch checklist + smoke script.
 - OQ-19 PARTIAL (stubs; юр. ревью до публичного запуска).
+- Prod на VPS поднят (`santa.visitly.org`); после UI-ревизии нужен rebuild web image.
 
 ## Проверки Phase 9
 
