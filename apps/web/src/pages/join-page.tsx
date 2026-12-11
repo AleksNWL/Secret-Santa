@@ -1,3 +1,4 @@
+import { GiftLoader } from '@/shared/ui/gift-loader';
 import { FormEvent, useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
@@ -54,7 +55,7 @@ export function JoinByTokenPage() {
   });
 
   if (previewQuery.isLoading) {
-    return <p className="lede">Загружаем приглашение…</p>;
+    return <GiftLoader label="Загружаем приглашение…" />;
   }
 
   if (previewQuery.isError || !previewQuery.data) {
@@ -64,7 +65,8 @@ export function JoinByTokenPage() {
           <BrandIcon name="envelope" size={48} />
           <h1 className="hub-title">Приглашение недоступно</h1>
           <p className="status-error">
-            {previewQuery.error?.message ?? 'Ссылка недействительна или устарела'}
+            {previewQuery.error?.message ??
+              'Ссылка недействительна или устарела'}
           </p>
           <Link className="btn btn-secondary" to="/join">
             Ввести код
@@ -173,10 +175,12 @@ export function JoinByCodePage() {
   return (
     <section className="flow-page page-enter">
       <div className="flow-hero">
-        <BrandIcon name="seal" size={40} />
+        <BrandIcon name="tree" size={40} />
         <p className="eyebrow">Есть код от друга?</p>
         <h1 className="hub-title">Присоединиться</h1>
-        <p className="hub-desc">Введи код приглашения — покажем билет до входа.</p>
+        <p className="hub-desc">
+          Введи код приглашения — покажем билет до входа.
+        </p>
       </div>
 
       <form className="form flow-panel" onSubmit={onSubmit}>

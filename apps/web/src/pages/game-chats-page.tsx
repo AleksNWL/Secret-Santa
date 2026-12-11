@@ -1,3 +1,4 @@
+import { GiftLoader } from '@/shared/ui/gift-loader';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { listConversations } from '@/features/chat/api';
@@ -15,7 +16,7 @@ export function GameChatsPage() {
   });
 
   if (query.isLoading) {
-    return <p className="lede">Загружаем чаты…</p>;
+    return <GiftLoader label="Загружаем чаты…" />;
   }
 
   if (query.isError) {
@@ -46,8 +47,8 @@ export function GameChatsPage() {
         <p className="eyebrow">Тихие переговоры</p>
         <h1 className="hub-title">Чаты</h1>
         <p className="hub-desc">
-          До двух диалогов: с получателем (после открытия конверта) и с твоим Тайным
-          Сантой. Личности Санты здесь нет.
+          До двух диалогов: с получателем (после открытия конверта) и с твоим
+          Тайным Сантой. Личности Санты здесь нет.
         </p>
       </div>
 
@@ -56,8 +57,8 @@ export function GameChatsPage() {
           <BrandIcon name="envelope" size={40} />
           <h2 className="empty-state-title">Пока тишина</h2>
           <p>
-            Открой конверт, чтобы писать получателю. Чат с Сантой появится, когда он
-            сможет отвечать по правилам игры.
+            Открой конверт, чтобы писать получателю. Чат с Сантой появится,
+            когда он сможет отвечать по правилам игры.
           </p>
         </div>
       ) : (
@@ -74,7 +75,9 @@ export function GameChatsPage() {
                     <strong>{item.title}</strong>
                   </div>
                   {item.unreadCount > 0 ? (
-                    <span className="badge badge-accent">{item.unreadCount}</span>
+                    <span className="badge badge-accent">
+                      {item.unreadCount}
+                    </span>
                   ) : (
                     <span className="badge">
                       {item.direction === 'my_santa' ? 'Санта' : 'Получатель'}

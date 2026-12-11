@@ -5,6 +5,7 @@ import { deleteAccount, logout, logoutAll } from '@/features/auth/api';
 import { meQueryKey } from '@/features/auth/use-me';
 import { BrandIcon } from '@/shared/ui/brand-icons';
 import { useToast } from '@/shared/ui/toast-context';
+import { SnowSettings } from '@/shared/ui/snow-settings';
 
 export function ProfileSettingsPage() {
   const navigate = useNavigate();
@@ -37,13 +38,15 @@ export function ProfileSettingsPage() {
     <section className="flow-page page-enter">
       <div className="flow-hero">
         <BrandIcon name="ribbon" size={40} />
-        <p className="eyebrow">Безопасность</p>
+        <p className="eyebrow">Оформление и безопасность</p>
         <h1 className="hub-title">Настройки аккаунта</h1>
         <p className="hub-desc">
           Выход с устройства или со всех сразу. Удаление обезличивает профиль и
           отзывает сессии.
         </p>
       </div>
+
+      <SnowSettings />
 
       <div className="flow-panel account-actions">
         <button

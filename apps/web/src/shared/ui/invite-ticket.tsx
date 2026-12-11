@@ -34,7 +34,7 @@ export function InviteTicket({ invite, actions, compact = false }: InviteTicketP
     <article className={`invite-ticket${compact ? ' is-compact' : ''}`}>
       <div className="invite-ticket-perforation" aria-hidden />
       <div className="invite-ticket-stamp" aria-hidden>
-        <BrandIcon name="seal" size={compact ? 36 : 44} />
+        <BrandIcon name="tree" size={compact ? 36 : 44} />
       </div>
 
       <p className="invite-card-kicker">Секретное приглашение</p>

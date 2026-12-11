@@ -1,8 +1,13 @@
 import { useEffect, useState } from 'react';
+import { HolidayOrnaments } from '@/shared/ui/holiday-ornaments';
 import { Link, useSearchParams } from 'react-router-dom';
 import { getYandexAuthUrl, devLogin } from '@/features/auth/api';
 import { ENABLE_DEV_AUTH } from '@/shared/config/env';
-import { consumeReturnTo, peekReturnTo, saveReturnTo } from '@/shared/lib/return-to';
+import {
+  consumeReturnTo,
+  peekReturnTo,
+  saveReturnTo,
+} from '@/shared/lib/return-to';
 import { BrandIcon } from '@/shared/ui/brand-icons';
 import { useToast } from '@/shared/ui/toast-context';
 
@@ -45,10 +50,11 @@ export function AuthPage() {
   return (
     <section className="auth-stage page-enter">
       <article className="auth-postcard">
+        <HolidayOrnaments />
         <div className="auth-postcard-perforation" aria-hidden />
 
         <div className="auth-postcard-stamp" aria-hidden>
-          <BrandIcon name="seal" size={52} />
+          <BrandIcon name="tree" size={52} />
         </div>
 
         <img
@@ -59,9 +65,12 @@ export function AuthPage() {
           height={120}
         />
 
+        <p className="auth-postcard-season">Сезон маленьких чудес</p>
         <p className="auth-postcard-brand">Тайный Санта</p>
-        <h1 className="auth-postcard-title">Псс… секретная операция начинается</h1>
-        <p className="auth-postcard-line">Никому ни слова.</p>
+        <h1 className="auth-postcard-title">Кто-то ждёт твоего подарка</h1>
+        <p className="auth-postcard-line">
+          Собери друзей. Остальное — новогодняя магия.
+        </p>
 
         <div className="auth-postcard-actions">
           <button type="button" className="btn btn-hero" onClick={startYandex}>
@@ -80,8 +89,7 @@ export function AuthPage() {
         </div>
 
         <p className="auth-postcard-legal">
-          Продолжая, принимаешь{' '}
-          <Link to="/terms">условия</Link> и{' '}
+          Продолжая, принимаешь <Link to="/terms">условия</Link> и{' '}
           <Link to="/privacy">конфиденциальность</Link>.
         </p>
 

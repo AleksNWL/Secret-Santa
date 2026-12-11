@@ -5,14 +5,14 @@ import {
   IconGift,
   IconMask,
   IconRibbon,
-  IconSeal,
+  IconTree,
   IconStar,
   IconTag,
 } from './icons';
 
 export const BRAND_ICON_NAMES = [
   'envelope',
-  'seal',
+  'tree',
   'gift',
   'tag',
   'star',
@@ -25,7 +25,7 @@ export type BrandIconName = (typeof BRAND_ICON_NAMES)[number];
 
 const ICONS: Record<BrandIconName, (props: { className?: string }) => ReactNode> = {
   envelope: IconEnvelope,
-  seal: IconSeal,
+  tree: IconTree,
   gift: IconGift,
   tag: IconTag,
   star: IconStar,

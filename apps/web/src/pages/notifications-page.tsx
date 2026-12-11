@@ -1,3 +1,4 @@
+import { GiftLoader } from '@/shared/ui/gift-loader';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
 import {
@@ -43,7 +44,7 @@ export function NotificationsPage() {
   });
 
   if (listQuery.isLoading) {
-    return <p className="lede">Загружаем уведомления…</p>;
+    return <GiftLoader label="Загружаем уведомления…" />;
   }
 
   if (listQuery.isError) {

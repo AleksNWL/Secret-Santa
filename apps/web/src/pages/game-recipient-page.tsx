@@ -1,3 +1,4 @@
+import { GiftLoader } from '@/shared/ui/gift-loader';
 import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
@@ -125,7 +126,7 @@ export function GameRecipientPage() {
   });
 
   if (recipientQuery.isLoading) {
-    return <p className="lede">Загружаем конверт…</p>;
+    return <GiftLoader label="Загружаем конверт…" />;
   }
 
   if (recipientQuery.isError || !recipientQuery.data) {
@@ -152,13 +153,19 @@ export function GameRecipientPage() {
         <p className="eyebrow">Секретное письмо</p>
         <h1 className="hub-title">Закрытый конверт</h1>
         <p className="hub-desc">
-          Имя и пожелания появятся только после открытия — сервер подтвердит, потом праздник.
+          Имя и пожелания появятся только после открытия — сервер подтвердит,
+          потом праздник.
         </p>
 
         <button
           type="button"
           className={`reveal-letter reveal-letter-${ceremony === 'idle' ? 'sealed' : ceremony}${busy ? ' is-busy' : ''}`}
-          disabled={busy || ceremony === 'seal' || ceremony === 'ribbon' || ceremony === 'flap'}
+          disabled={
+            busy ||
+            ceremony === 'seal' ||
+            ceremony === 'ribbon' ||
+            ceremony === 'flap'
+          }
           onClick={() => {
             if (ceremony === 'idle') revealMutation.mutate();
           }}
@@ -166,7 +173,7 @@ export function GameRecipientPage() {
         >
           <span className="reveal-ribbon" aria-hidden />
           <span className="reveal-seal" aria-hidden>
-            <BrandIcon name="seal" size={56} />
+            <BrandIcon name="tree" size={56} />
           </span>
           <span className="reveal-flap" aria-hidden />
           <span className="reveal-body" aria-hidden>
@@ -179,7 +186,12 @@ export function GameRecipientPage() {
           <button
             type="button"
             className="btn btn-hero"
-            disabled={busy || ceremony === 'seal' || ceremony === 'ribbon' || ceremony === 'flap'}
+            disabled={
+              busy ||
+              ceremony === 'seal' ||
+              ceremony === 'ribbon' ||
+              ceremony === 'flap'
+            }
             onClick={() => {
               if (ceremony === 'idle') revealMutation.mutate();
             }}
@@ -200,7 +212,9 @@ export function GameRecipientPage() {
   const justOpened = ceremony === 'card' && Boolean(freshReveal);
 
   return (
-    <section className={`reveal-dossier page-enter${justOpened ? ' reveal-dossier-enter' : ''}`}>
+    <section
+      className={`reveal-dossier page-enter${justOpened ? ' reveal-dossier-enter' : ''}`}
+    >
       {justOpened ? (
         <p className="reveal-fanfare">Кажется, у тебя есть секретное письмо.</p>
       ) : (
@@ -217,7 +231,9 @@ export function GameRecipientPage() {
             </span>
           )}
           <div>
-            <h1 className="recipient-name hub-title">{recipient.displayName}</h1>
+            <h1 className="recipient-name hub-title">
+              {recipient.displayName}
+            </h1>
             <p className="muted">Секретное праздничное досье</p>
           </div>
         </div>
@@ -248,7 +264,9 @@ export function GameRecipientPage() {
                     {item.approximatePrice != null ? (
                       <p className="muted">{item.approximatePrice} ₽</p>
                     ) : null}
-                    {item.comment ? <p className="muted">{item.comment}</p> : null}
+                    {item.comment ? (
+                      <p className="muted">{item.comment}</p>
+                    ) : null}
                   </div>
                   {item.url ? (
                     <a

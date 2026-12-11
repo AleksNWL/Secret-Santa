@@ -1,3 +1,4 @@
+import { GiftLoader } from '@/shared/ui/gift-loader';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
@@ -7,7 +8,11 @@ import {
   updateGift,
 } from '@/features/games/api';
 import type { GameHub } from '@/features/games/types';
-import { formatBudget, formatCountdown, formatDateTime } from '@/shared/lib/dates';
+import {
+  formatBudget,
+  formatCountdown,
+  formatDateTime,
+} from '@/shared/lib/dates';
 import { BrandIcon } from '@/shared/ui/brand-icons';
 import { InviteTicket } from '@/shared/ui/invite-ticket';
 import { useToast } from '@/shared/ui/toast-context';
@@ -80,7 +85,7 @@ export function GameHubPage() {
   });
 
   if (gameQuery.isLoading) {
-    return <p className="lede">Загружаем игру…</p>;
+    return <GiftLoader label="Загружаем игру…" />;
   }
 
   if (gameQuery.isError || !gameQuery.data) {
@@ -127,7 +132,9 @@ export function GameHubPage() {
       <header className="hub-header">
         <p className="eyebrow">{statusLabel(game.status)}</p>
         <h1 className="hub-title">{game.title}</h1>
-        {game.description ? <p className="hub-desc">{game.description}</p> : null}
+        {game.description ? (
+          <p className="hub-desc">{game.description}</p>
+        ) : null}
       </header>
 
       {me?.withdrawnAt ? (
@@ -146,11 +153,19 @@ export function GameHubPage() {
       ) : null}
 
       {stage === 'preparing' ? (
-        <PreparingStage game={game} giftPending={giftMutation.isPending} onGift={giftMutation.mutate} />
+        <PreparingStage
+          game={game}
+          giftPending={giftMutation.isPending}
+          onGift={giftMutation.mutate}
+        />
       ) : null}
 
       {stage === 'exchange' ? (
-        <ExchangeStage game={game} giftPending={giftMutation.isPending} onGift={giftMutation.mutate} />
+        <ExchangeStage
+          game={game}
+          giftPending={giftMutation.isPending}
+          onGift={giftMutation.mutate}
+        />
       ) : null}
 
       {stage === 'done' ? <DoneStage game={game} /> : null}
@@ -197,7 +212,7 @@ function PreDrawStage({
   return (
     <div className="hub-stack">
       <div className="hub-countdown-panel">
-        <BrandIcon name={drawing ? 'seal' : 'star'} size={36} />
+        <BrandIcon name={drawing ? 'tree' : 'star'} size={36} />
         <p className="hub-countdown-label">
           {drawing ? 'Жеребьёвка прямо сейчас' : 'До жеребьёвки'}
         </p>
@@ -212,11 +227,15 @@ function PreDrawStage({
 
       <div className="hub-company">
         <div className="hub-stat">
-          <span className="type-numeric hub-stat-value">{game.counts.members}</span>
+          <span className="type-numeric hub-stat-value">
+            {game.counts.members}
+          </span>
           <span className="hub-stat-label">в компании</span>
         </div>
         <div className="hub-stat">
-          <span className="type-numeric hub-stat-value">{game.counts.playing}</span>
+          <span className="type-numeric hub-stat-value">
+            {game.counts.playing}
+          </span>
           <span className="hub-stat-label">играют</span>
         </div>
         <div className="hub-stat">
@@ -233,10 +252,15 @@ function PreDrawStage({
           <span>{wishesPct}%</span>
         </div>
         <div className="hub-progress-track" aria-hidden>
-          <div className="hub-progress-fill" style={{ width: `${wishesPct}%` }} />
+          <div
+            className="hub-progress-fill"
+            style={{ width: `${wishesPct}%` }}
+          />
         </div>
         {game.cta.needsWishes ? (
-          <p className="hub-progress-hint">Твоя анкета ещё пустая — Санте будет проще с подсказками.</p>
+          <p className="hub-progress-hint">
+            Твоя анкета ещё пустая — Санте будет проще с подсказками.
+          </p>
         ) : game.myMembership?.profileCompleted ? (
           <p className="hub-progress-hint status-ok">Твоя анкета на месте.</p>
         ) : null}
@@ -274,7 +298,11 @@ function PreDrawStage({
               >
                 Код
               </button>
-              <button type="button" className="btn btn-primary" onClick={onShare}>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={onShare}
+              >
                 Поделиться
               </button>
             </>
@@ -305,14 +333,16 @@ function PreparingStage({
 }) {
   const me = game.myMembership;
   const sealed = Boolean(game.cta.canRevealRecipient);
-  const revealed = Boolean(me?.hasRevealedRecipient || game.cta.canViewRecipient);
+  const revealed = Boolean(
+    me?.hasRevealedRecipient || game.cta.canViewRecipient,
+  );
 
   return (
     <div className="hub-stack">
       {sealed ? (
         <div className="hub-envelope-hero">
           <BrandIcon name="envelope" size={88} />
-          <BrandIcon name="seal" size={40} className="hub-envelope-seal" />
+          <BrandIcon name="tree" size={40} className="hub-envelope-seal" />
           <h2 className="hub-envelope-title">Секретное письмо ждёт</h2>
           <p className="hub-desc">Никому ни слова — сначала открой конверт.</p>
           <Link className="btn btn-hero" to={`/games/${game.id}/recipient`}>
@@ -325,13 +355,21 @@ function PreparingStage({
         <div className="hub-envelope-hero hub-envelope-open">
           <BrandIcon name="mask" size={56} />
           <h2 className="hub-envelope-title">Получатель уже открыт</h2>
-          <p className="hub-desc">Можно свериться с пожеланиями и написать в чат.</p>
+          <p className="hub-desc">
+            Можно свериться с пожеланиями и написать в чат.
+          </p>
           <div className="actions" style={{ marginTop: 0 }}>
-            <Link className="btn btn-primary" to={`/games/${game.id}/recipient`}>
+            <Link
+              className="btn btn-primary"
+              to={`/games/${game.id}/recipient`}
+            >
               К получателю
             </Link>
             {game.cta.canOpenChats ? (
-              <Link className="btn btn-secondary" to={`/games/${game.id}/chats`}>
+              <Link
+                className="btn btn-secondary"
+                to={`/games/${game.id}/chats`}
+              >
                 Чаты
               </Link>
             ) : null}
@@ -378,7 +416,9 @@ function ExchangeStage({
         <p className="type-numeric hub-countdown-value">
           {formatCountdown(game.exchangeAt)}
         </p>
-        <p className="muted">{formatDateTime(game.exchangeAt, game.timezone)}</p>
+        <p className="muted">
+          {formatDateTime(game.exchangeAt, game.timezone)}
+        </p>
       </div>
 
       {game.cta.canUpdateGift && me ? (
@@ -449,7 +489,9 @@ function GiftProgress({
   return (
     <div className="hub-gift">
       <p className="invite-card-kicker">Мой подарок</p>
-      <p className="muted">{steps.length ? steps.join(' · ') : 'ещё без отметок'}</p>
+      <p className="muted">
+        {steps.length ? steps.join(' · ') : 'ещё без отметок'}
+      </p>
       <div className="actions" style={{ marginTop: 0 }}>
         {!me.giftSelectedAt ? (
           <button
@@ -525,18 +567,25 @@ function HubActions({
       ) : null}
       {game.cta.canFillWishes ? (
         <Link
-          className={game.cta.needsWishes ? 'btn btn-primary' : 'btn btn-secondary'}
+          className={
+            game.cta.needsWishes ? 'btn btn-primary' : 'btn btn-secondary'
+          }
           to={`/games/${id}/wishes`}
         >
           {game.cta.needsWishes ? 'Заполнить пожелания' : 'Мои пожелания'}
         </Link>
       ) : null}
-      {game.cta.canViewRecipient && stage !== 'preparing' && stage !== 'exchange' ? (
+      {game.cta.canViewRecipient &&
+      stage !== 'preparing' &&
+      stage !== 'exchange' ? (
         <Link className="btn btn-primary" to={`/games/${id}/recipient`}>
           Мой получатель
         </Link>
       ) : null}
-      {game.cta.canOpenChats && stage !== 'preparing' && stage !== 'exchange' && stage !== 'done' ? (
+      {game.cta.canOpenChats &&
+      stage !== 'preparing' &&
+      stage !== 'exchange' &&
+      stage !== 'done' ? (
         <Link className="btn btn-secondary" to={`/games/${id}/chats`}>
           Чаты
         </Link>

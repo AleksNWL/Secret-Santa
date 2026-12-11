@@ -1,10 +1,15 @@
+import { GiftLoader } from '@/shared/ui/gift-loader';
 import { useEffect, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
-import { completeOnboarding, deleteAvatar, uploadAvatar } from '@/features/auth/api';
+import {
+  completeOnboarding,
+  deleteAvatar,
+  uploadAvatar,
+} from '@/features/auth/api';
 import { meQueryKey, useMe } from '@/features/auth/use-me';
 import { ApiError } from '@/shared/api/types';
 import { consumeReturnTo, saveReturnTo } from '@/shared/lib/return-to';
@@ -56,7 +61,7 @@ export function OnboardingPage() {
   });
 
   if (meQuery.isLoading) {
-    return <p className="lede">Загружаем профиль…</p>;
+    return <GiftLoader label="Загружаем профиль…" />;
   }
 
   if (meQuery.isError) {
@@ -87,7 +92,9 @@ export function OnboardingPage() {
 
       <div className="flow-panel">
         <AvatarEditor
-          displayName={form.watch('displayName') || meQuery.data?.displayName || ''}
+          displayName={
+            form.watch('displayName') || meQuery.data?.displayName || ''
+          }
           avatarUrl={meQuery.data?.avatarUrl}
           busy={avatarBusy}
           onUpload={async (file) => {
@@ -99,7 +106,8 @@ export function OnboardingPage() {
               pushToast({
                 tone: 'error',
                 title: 'Не удалось загрузить фото',
-                description: error instanceof Error ? error.message : 'Unknown error',
+                description:
+                  error instanceof Error ? error.message : 'Unknown error',
               });
             } finally {
               setAvatarBusy(false);
@@ -114,7 +122,8 @@ export function OnboardingPage() {
               pushToast({
                 tone: 'error',
                 title: 'Не удалось убрать фото',
-                description: error instanceof Error ? error.message : 'Unknown error',
+                description:
+                  error instanceof Error ? error.message : 'Unknown error',
               });
             } finally {
               setAvatarBusy(false);
@@ -133,13 +142,23 @@ export function OnboardingPage() {
         >
           <label className="field">
             <span>Имя в игре</span>
-            <input type="text" autoComplete="nickname" {...form.register('displayName')} />
+            <input
+              type="text"
+              autoComplete="nickname"
+              {...form.register('displayName')}
+            />
             {form.formState.errors.displayName ? (
-              <span className="field-error">{form.formState.errors.displayName.message}</span>
+              <span className="field-error">
+                {form.formState.errors.displayName.message}
+              </span>
             ) : null}
           </label>
 
-          <button type="submit" className="btn btn-hero" disabled={mutation.isPending}>
+          <button
+            type="submit"
+            className="btn btn-hero"
+            disabled={mutation.isPending}
+          >
             {mutation.isPending ? 'Сохраняем…' : 'Вступить в операцию'}
           </button>
         </form>

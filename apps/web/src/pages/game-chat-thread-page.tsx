@@ -1,3 +1,4 @@
+import { GiftLoader } from '@/shared/ui/gift-loader';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { FormEvent, useEffect, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
@@ -84,13 +85,7 @@ export function GameChatThreadPage() {
         queryKey: ['games', id, 'conversations'],
       });
     });
-  }, [
-    conversationId,
-    messageCount,
-    messagesQuery.isSuccess,
-    id,
-    queryClient,
-  ]);
+  }, [conversationId, messageCount, messagesQuery.isSuccess, id, queryClient]);
 
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -108,10 +103,7 @@ export function GameChatThreadPage() {
           if (prev.items.some((m) => m.id === message.id)) return prev;
           return {
             ...prev,
-            items: [
-              ...prev.items,
-              { ...message, fromMe: true },
-            ],
+            items: [...prev.items, { ...message, fromMe: true }],
           };
         },
       );
@@ -148,7 +140,7 @@ export function GameChatThreadPage() {
   };
 
   if (messagesQuery.isLoading) {
-    return <p className="lede">Загружаем переписку…</p>;
+    return <GiftLoader label="Загружаем переписку…" />;
   }
 
   if (messagesQuery.isError || !messagesQuery.data) {

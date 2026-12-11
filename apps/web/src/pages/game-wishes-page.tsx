@@ -1,3 +1,4 @@
+import { GiftLoader } from '@/shared/ui/gift-loader';
 import { FormEvent, useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
@@ -48,7 +49,9 @@ export function GameWishesPage() {
 
   const invalidate = async () => {
     await Promise.all([
-      queryClient.invalidateQueries({ queryKey: ['games', id, 'wishes', 'me'] }),
+      queryClient.invalidateQueries({
+        queryKey: ['games', id, 'wishes', 'me'],
+      }),
       queryClient.invalidateQueries({ queryKey: ['games', id] }),
       queryClient.invalidateQueries({ queryKey: ['games', id, 'members'] }),
     ]);
@@ -106,7 +109,7 @@ export function GameWishesPage() {
   });
 
   if (wishesQuery.isLoading) {
-    return <p className="lede">Загружаем анкету…</p>;
+    return <GiftLoader label="Загружаем анкету…" />;
   }
 
   if (wishesQuery.isError || !wishesQuery.data) {
@@ -141,14 +144,17 @@ export function GameWishesPage() {
         <p className="eyebrow">Подсказки для Санты</p>
         <h1 className="hub-title">Пожелания</h1>
         <p className="hub-desc">
-          Необязательно, но очень помогает. Можно оставить только имя и пару идей.
+          Необязательно, но очень помогает. Можно оставить только имя и пару
+          идей.
         </p>
       </div>
 
       {data.meta.notifySantaOnEdit ? (
         <div className="callout-note">
           <BrandIcon name="flake" size={22} />
-          <p>После сохранения твой Тайный Санта получит сигнал об изменениях.</p>
+          <p>
+            После сохранения твой Тайный Санта получит сигнал об изменениях.
+          </p>
         </div>
       ) : null}
 
@@ -162,11 +168,19 @@ export function GameWishesPage() {
         </label>
         <label className="field">
           <span>Что хотелось бы получить</span>
-          <textarea rows={3} {...form.register('wishes')} placeholder="Идеи, размеры, вкусы…" />
+          <textarea
+            rows={3}
+            {...form.register('wishes')}
+            placeholder="Идеи, размеры, вкусы…"
+          />
         </label>
         <label className="field">
           <span>Чего точно не хотелось бы</span>
-          <textarea rows={3} {...form.register('antiWishes')} placeholder="Аллергии, анти-подарки…" />
+          <textarea
+            rows={3}
+            {...form.register('antiWishes')}
+            placeholder="Аллергии, анти-подарки…"
+          />
         </label>
         <button
           type="submit"
@@ -181,7 +195,9 @@ export function GameWishesPage() {
         <div className="flow-hero flow-hero-compact">
           <BrandIcon name="gift" size={32} />
           <h2 className="hub-title">Вишлист</h2>
-          <p className="hub-desc">Конкретные позиции со ссылками — опционально.</p>
+          <p className="hub-desc">
+            Конкретные позиции со ссылками — опционально.
+          </p>
         </div>
 
         {data.wishlist.length === 0 ? (
@@ -204,7 +220,9 @@ export function GameWishesPage() {
                       </a>
                     </p>
                   ) : null}
-                  {item.comment ? <p className="muted">{item.comment}</p> : null}
+                  {item.comment ? (
+                    <p className="muted">{item.comment}</p>
+                  ) : null}
                 </div>
                 <button
                   type="button"

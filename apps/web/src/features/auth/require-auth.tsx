@@ -1,14 +1,19 @@
+import { GiftLoader } from '@/shared/ui/gift-loader';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { ApiError } from '@/shared/api/types';
 import { saveReturnTo } from '@/shared/lib/return-to';
 import { useMe } from './use-me';
 
-export function RequireAuth({ requireOnboarding = true }: { requireOnboarding?: boolean }) {
+export function RequireAuth({
+  requireOnboarding = true,
+}: {
+  requireOnboarding?: boolean;
+}) {
   const location = useLocation();
   const meQuery = useMe();
 
   if (meQuery.isLoading) {
-    return <p className="lede">Загружаем профиль…</p>;
+    return <GiftLoader label="Загружаем профиль…" />;
   }
 
   if (meQuery.isError) {

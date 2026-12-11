@@ -1,3 +1,4 @@
+import { GiftLoader } from '@/shared/ui/gift-loader';
 import { Navigate, Outlet } from 'react-router-dom';
 import { ApiError } from '@/shared/api/types';
 import { useMe } from './use-me';
@@ -6,7 +7,7 @@ export function GuestOnly() {
   const meQuery = useMe();
 
   if (meQuery.isLoading) {
-    return <p className="lede">Проверяем сессию…</p>;
+    return <GiftLoader label="Проверяем сессию…" />;
   }
 
   if (meQuery.isSuccess && meQuery.data) {

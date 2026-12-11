@@ -1,5 +1,18 @@
 import { BrandIcon, BRAND_ICON_NAMES } from '@/shared/ui/brand-icons';
+import { GiftLoader } from '@/shared/ui/gift-loader';
 import { ThemeToggle } from '@/shared/ui/theme-toggle';
+import { SnowSettings } from '@/shared/ui/snow-settings';
+
+const ICON_DESCRIPTIONS = {
+  envelope: ['Конверт', 'Письмо с закрытым клапаном'],
+  tree: ['Ёлка', 'Звезда, хвоя и игрушки'],
+  gift: ['Подарок', 'Коробка с лентой и бантом'],
+  tag: ['Бирка', 'Ярлык с отверстием'],
+  star: ['Звезда', 'Пять лучей'],
+  flake: ['Снежинка', 'Шесть симметричных лучей'],
+  mask: ['Маска', 'Маска с прорезями для глаз'],
+  ribbon: ['Бант', 'Две петли, узел и концы ленты'],
+} as const;
 
 const COLOR_SWATCHES = [
   ['bg', 'var(--color-bg)'],
@@ -26,10 +39,17 @@ export function DesignSystemPage() {
         <div>
           <p className="eyebrow">Dev only</p>
           <h1>Design system</h1>
-          <p className="lede">Cheeky Editorial Ops — токены, тип, primitives, иконки.</p>
+          <p className="lede">
+            Cheeky Editorial Ops — токены, тип, primitives, иконки.
+          </p>
         </div>
         <ThemeToggle />
       </div>
+
+      <section className="ds-section">
+        <h2 className="type-section">Подарок в пути</h2>
+        <GiftLoader label="Санта уже в пути…" />
+      </section>
 
       <section className="ds-section">
         <h2 className="type-section">Colors</h2>
@@ -49,7 +69,9 @@ export function DesignSystemPage() {
           <p className="type-display">Display — интрига праздника</p>
           <p className="type-page">Page heading — Тайный Санта</p>
           <p className="type-section">Section — подготовка подарка</p>
-          <p className="type-body">Body — основной текст интерфейса, кириллица Manrope.</p>
+          <p className="type-body">
+            Body — основной текст интерфейса, кириллица Manrope.
+          </p>
           <p className="type-body-sm">Body small — вторичные пояснения.</p>
           <p className="type-caption">Caption — мета и подписи</p>
           <p className="type-label">Label — поле формы</p>
@@ -158,14 +180,30 @@ export function DesignSystemPage() {
 
       <section className="ds-section">
         <h2 className="type-section">Brand icons</h2>
+        <p className="muted">Цветная 40px · ink 24px · muted 16px</p>
         <div className="ds-icon-grid">
           {BRAND_ICON_NAMES.map((name) => (
             <div key={name} className="ds-icon-card">
-              <BrandIcon name={name} size={40} />
+              <div className="ds-inline">
+                <BrandIcon
+                  name={name}
+                  size={40}
+                  title={ICON_DESCRIPTIONS[name][0]}
+                />
+                <BrandIcon name={name} size={24} tone="ink" />
+                <BrandIcon name={name} size={16} tone="muted" />
+              </div>
+              <strong>{ICON_DESCRIPTIONS[name][0]}</strong>
               <span className="type-caption">{name}</span>
+              <span className="type-caption">{ICON_DESCRIPTIONS[name][1]}</span>
             </div>
           ))}
         </div>
+      </section>
+
+      <section className="ds-section">
+        <h2 className="type-section">Настройка снега — компонент профиля</h2>
+        <SnowSettings />
       </section>
 
       <section className="ds-section">

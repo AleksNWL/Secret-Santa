@@ -5,6 +5,7 @@ import { useMe } from '@/features/auth/use-me';
 import { getUnreadCount } from '@/features/notifications/api';
 import { resolveAvatarUrl } from '@/shared/lib/avatar';
 import { ThemeToggle } from '@/shared/ui/theme-toggle';
+import { Snowfall } from '@/shared/ui/snowfall';
 
 function useGameRouteId(pathname: string): string | null {
   const match = pathname.match(/^\/games\/(?!create(?:\/|$))([^/]+)/);
@@ -33,6 +34,7 @@ export function AppShell() {
     <div
       className={`app-shell${authed ? ' app-shell-authed' : ''}${inGame ? ' app-shell-game' : ''}${isAuthPage ? ' app-shell-auth' : ''}`}
     >
+      <Snowfall />
       <a className="skip-link" href="#main">
         К содержимому
       </a>
@@ -40,7 +42,13 @@ export function AppShell() {
       {authed ? (
         <aside className="app-rail" aria-label="Основная навигация">
           <Link to="/games" className="rail-brand" title="Тайный Санта">
-            <img className="brand-mark" src="/logo.png" alt="" width={40} height={40} />
+            <img
+              className="brand-mark"
+              src="/logo.png"
+              alt=""
+              width={40}
+              height={40}
+            />
             <span className="rail-brand-text">
               Тайный Санта
               <span className="brand-season">Никому ни слова</span>
@@ -60,14 +68,23 @@ export function AppShell() {
             <NavLink to="/notifications" className="rail-link rail-link-notify">
               Уведомления
               {unread > 0 ? (
-                <span className="nav-badge badge-pulse" aria-label={`${unread} непрочитанных`}>
+                <span
+                  className="nav-badge badge-pulse"
+                  aria-label={`${unread} непрочитанных`}
+                >
                   {unread}
                 </span>
               ) : null}
             </NavLink>
             <NavLink to="/profile" className="rail-link rail-link-profile">
               {userAvatar ? (
-                <img className="brand-mark-user" src={userAvatar} alt="" width={28} height={28} />
+                <img
+                  className="brand-mark-user"
+                  src={userAvatar}
+                  alt=""
+                  width={28}
+                  height={28}
+                />
               ) : null}
               Профиль
             </NavLink>
@@ -85,8 +102,17 @@ export function AppShell() {
 
       <div className="app-frame">
         <header className="app-topbar">
-          <Link to={authed ? '/games' : '/auth'} className="brand-link topbar-brand">
-            <img className="brand-mark" src="/logo.png" alt="" width={40} height={40} />
+          <Link
+            to={authed ? '/games' : '/auth'}
+            className="brand-link topbar-brand"
+          >
+            <img
+              className="brand-mark"
+              src="/logo.png"
+              alt=""
+              width={40}
+              height={40}
+            />
             <p className="brand">
               Тайный Санта
               <span className="brand-season">Никому ни слова</span>
@@ -127,17 +153,29 @@ export function AppShell() {
           <NavLink to="/games/create" className="bottom-nav-link">
             <span className="bottom-nav-label">Создать</span>
           </NavLink>
-          <NavLink to="/notifications" className="bottom-nav-link bottom-nav-notify">
+          <NavLink
+            to="/notifications"
+            className="bottom-nav-link bottom-nav-notify"
+          >
             <span className="bottom-nav-label">События</span>
             {unread > 0 ? (
-              <span className="nav-badge badge-pulse" aria-label={`${unread} непрочитанных`}>
+              <span
+                className="nav-badge badge-pulse"
+                aria-label={`${unread} непрочитанных`}
+              >
                 {unread}
               </span>
             ) : null}
           </NavLink>
           <NavLink to="/profile" className="bottom-nav-link">
             {userAvatar ? (
-              <img className="bottom-nav-avatar" src={userAvatar} alt="" width={22} height={22} />
+              <img
+                className="bottom-nav-avatar"
+                src={userAvatar}
+                alt=""
+                width={22}
+                height={22}
+              />
             ) : null}
             <span className="bottom-nav-label">Профиль</span>
           </NavLink>

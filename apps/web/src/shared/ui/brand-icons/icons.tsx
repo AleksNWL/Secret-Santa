@@ -7,25 +7,33 @@ type SvgProps = {
 export function IconEnvelope({ className }: SvgProps) {
   return (
     <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden>
-      <rect className="bi-fill" x="4" y="12" width="40" height="28" rx="3" />
-      <path className="bi-accent" d="M4 14.5 24 28 44 14.5V12H4v2.5Z" />
-      <path className="bi-ink" d="M4 40 18.5 26.5M44 40 29.5 26.5" strokeWidth="2.5" strokeLinecap="round" />
+      <path
+        className="bi-fill"
+        d="M4 15v22l14-11L4 15Zm40 0v22L30 26l14-11ZM7 40h34L27.5 28.5 24 31l-3.5-2.5L7 40Z"
+      />
+      <path className="bi-accent" d="M5 12h38L24 27 5 12Z" />
     </svg>
   );
 }
 
-export function IconSeal({ className }: SvgProps) {
+export function IconTree({ className }: SvgProps) {
   return (
     <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden>
-      <circle className="bi-fill" cx="24" cy="22" r="14" />
-      <circle className="bi-accent" cx="24" cy="22" r="8" />
+      <rect className="bi-accent" x="21" y="36" width="6" height="8" rx="1.5" />
+      <path d="m24 9 10 13h-5l10 15H9l10-15h-5L24 9Z" className="bi-pine" />
       <path
-        className="bi-ink"
-        d="M16 34.5c2.2 4 5.2 7.5 8 9.5 2.8-2 5.8-5.5 8-9.5"
-        strokeWidth="3"
+        className="bi-accent"
+        d="m24 2 2.1 4.3 4.8.7-3.5 3.4.8 4.8-4.2-2.3-4.2 2.3.8-4.8L17.1 7l4.8-.7L24 2Z"
+      />
+      <path
+        className="bi-accent"
+        d="M18 23c3 3 7 5 13 6"
+        strokeWidth="1.8"
         strokeLinecap="round"
       />
-      <circle className="bi-cream" cx="24" cy="22" r="3.2" />
+      <circle className="bi-fill" cx="22" cy="19" r="2" />
+      <circle className="bi-fill" cx="17" cy="31" r="2" />
+      <circle className="bi-cream" cx="29" cy="33" r="2" />
     </svg>
   );
 }
@@ -36,8 +44,11 @@ export function IconGift({ className }: SvgProps) {
       <rect className="bi-fill" x="8" y="18" width="32" height="24" rx="3" />
       <rect className="bi-accent" x="8" y="18" width="32" height="7" rx="2" />
       <rect className="bi-cream" x="21.5" y="18" width="5" height="24" />
-      <path className="bi-ink" d="M24 18c-3.5-6-9-7-11-4.5C10.5 16.5 14 20 24 18Z" />
-      <path className="bi-ink" d="M24 18c3.5-6 9-7 11-4.5C37.5 16.5 34 20 24 18Z" />
+      <path
+        className="bi-accent"
+        fillRule="evenodd"
+        d="M24 18C10 20 6 9 13 7c6-2 10 5 11 11Zm-4-3c-6-8-11-3 0 0ZM24 18C38 20 42 9 35 7c-6-2-10 5-11 11Zm4-3c6-8 11-3 0 0Z"
+      />
     </svg>
   );
 }
@@ -47,10 +58,15 @@ export function IconTag({ className }: SvgProps) {
     <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden>
       <path
         className="bi-fill"
-        d="M8 18.5V8h10.5L40 29.5 29.5 40 8 18.5Z"
+        fillRule="evenodd"
+        d="M8 18.5V8h10.5L40 29.5 29.5 40 8 18.5ZM18.5 15.5a3 3 0 1 0-6 0 3 3 0 0 0 6 0Z"
       />
-      <circle className="bi-cream" cx="15.5" cy="15.5" r="3" />
-      <path className="bi-accent" d="M22 20.5 34.5 33" strokeWidth="2.5" strokeLinecap="round" />
+      <path
+        className="bi-accent"
+        d="M22 20.5 34.5 33"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
     </svg>
   );
 }
@@ -70,19 +86,24 @@ export function IconStar({ className }: SvgProps) {
 export function IconFlake({ className }: SvgProps) {
   return (
     <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden>
-      <path
-        className="bi-ink"
-        d="M24 6v36M10.5 14.5 37.5 33.5M37.5 14.5 10.5 33.5"
-        strokeWidth="2.75"
-        strokeLinecap="round"
-      />
-      <path
-        className="bi-accent"
-        d="M24 12.5 20 9.5M24 12.5 28 9.5M24 35.5 20 38.5M24 35.5 28 38.5M14.5 17 11 18.5M14.5 17 15.5 13M33.5 31 37 29.5M33.5 31 32.5 35M33.5 17 37 18.5M33.5 17 32.5 13M14.5 31 11 29.5M14.5 31 15.5 35"
-        strokeWidth="2.25"
-        strokeLinecap="round"
-      />
-      <circle className="bi-fill" cx="24" cy="24" r="3.25" />
+      {[0, 60, 120].map((angle) => (
+        <g key={angle} transform={`rotate(${angle} 24 24)`}>
+          <path
+            className="bi-ink"
+            d="M24 5v38"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+          />
+          <path
+            className="bi-accent"
+            d="m19 9 5 5 5-5M19 39l5-5 5 5"
+            strokeWidth="2.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </g>
+      ))}
+      <circle className="bi-fill" cx="24" cy="24" r="3" />
     </svg>
   );
 }
@@ -92,10 +113,9 @@ export function IconMask({ className }: SvgProps) {
     <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden>
       <path
         className="bi-ink"
-        d="M6 22c0-2 1.5-5 5.5-7.5C15.5 12 19.5 11 24 11s8.5 1 12.5 3.5C40.5 17 42 20 42 22c0 3.5-2.2 6.2-5.5 7.2-2 .6-3.7.3-5.2-.8L28 31.5c-1.2 1.2-2.5 1.8-4 1.8s-2.8-.6-4-1.8L16.7 28.4c-1.5 1.1-3.2 1.4-5.2.8C8.2 28.2 6 25.5 6 22Z"
+        fillRule="evenodd"
+        d="M6 22c0-2 1.5-5 5.5-7.5C15.5 12 19.5 11 24 11s8.5 1 12.5 3.5C40.5 17 42 20 42 22c0 3.5-2.2 6.2-5.5 7.2-2 .6-3.7.3-5.2-.8L28 31.5c-1.2 1.2-2.5 1.8-4 1.8s-2.8-.6-4-1.8L16.7 28.4c-1.5 1.1-3.2 1.4-5.2.8C8.2 28.2 6 25.5 6 22ZM12 21.5a4.5 3.5 0 1 0 9 0 4.5 3.5 0 1 0-9 0ZM27 21.5a4.5 3.5 0 1 0 9 0 4.5 3.5 0 1 0-9 0Z"
       />
-      <ellipse className="bi-cream" cx="16.5" cy="21.5" rx="4.2" ry="3.2" />
-      <ellipse className="bi-cream" cx="31.5" cy="21.5" rx="4.2" ry="3.2" />
     </svg>
   );
 }
@@ -103,10 +123,16 @@ export function IconMask({ className }: SvgProps) {
 export function IconRibbon({ className }: SvgProps) {
   return (
     <svg className={className} viewBox="0 0 48 48" fill="none" aria-hidden>
-      <path className="bi-fill" d="M18 8h12v32H18z" />
-      <path className="bi-accent" d="M10 10c6 4 8 10 8 14H10c0-5 2-10 0-14Z" />
-      <path className="bi-accent" d="M38 10c-6 4-8 10-8 14h8c0-5-2-10 0-14Z" />
-      <circle className="bi-cream" cx="24" cy="24" r="4" />
+      <path
+        className="bi-fill"
+        d="m21 23-9 18 8-2 4 5 3-19-6-2Zm6 0 9 18-8-2-4 5-3-19 6-2Z"
+      />
+      <path
+        className="bi-fill"
+        fillRule="evenodd"
+        d="M22 20C10 6 4 8 4 19S16 31 24 25l2-5C34 6 44 8 44 19S32 31 24 25l-2-5Zm-4 0c-8-8-10-5-9 0 0 4 5 4 9 0Zm12 0c8-8 10-5 9 0 0 4-5 4-9 0Z"
+      />
+      <rect className="bi-accent" x="20" y="18" width="8" height="10" rx="3" />
     </svg>
   );
 }

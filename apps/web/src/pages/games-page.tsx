@@ -1,14 +1,21 @@
+import { GiftLoader } from '@/shared/ui/gift-loader';
 import { useQuery } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMe } from '@/features/auth/use-me';
 import { listGames } from '@/features/games/api';
 import type { GameListItem, GameStatus } from '@/features/games/types';
-import { formatBudget, formatCountdown, formatDateTime } from '@/shared/lib/dates';
+import {
+  formatBudget,
+  formatCountdown,
+  formatDateTime,
+} from '@/shared/lib/dates';
 import { BrandIcon } from '@/shared/ui/brand-icons';
+import { HolidayOrnaments } from '@/shared/ui/holiday-ornaments';
 
 export function GamesPage() {
   const [searchParams] = useSearchParams();
-  const filter = searchParams.get('filter') === 'archived' ? 'archived' : 'active';
+  const filter =
+    searchParams.get('filter') === 'archived' ? 'archived' : 'active';
   const meQuery = useMe();
   const gamesQuery = useQuery({
     queryKey: ['games', filter],
@@ -21,9 +28,14 @@ export function GamesPage() {
   const isEmpty = !gamesQuery.isLoading && games.length === 0;
 
   return (
-    <section className={`home-page${showingArchived ? ' home-page-archive' : ''}`}>
+    <section
+      className={`home-page${showingArchived ? ' home-page-archive' : ''}`}
+    >
       <header className="home-hero">
-        <p className="eyebrow">{showingArchived ? 'Архив миссий' : 'Твои игры'}</p>
+        <HolidayOrnaments />
+        <p className="eyebrow">
+          {showingArchived ? 'Архив миссий' : 'Твои игры'}
+        </p>
         <h1 className="home-title">
           {showingArchived ? 'Уже отгремело' : `Привет, ${name}`}
         </h1>
@@ -48,7 +60,10 @@ export function GamesPage() {
       </header>
 
       <nav className="home-tabs" aria-label="Фильтр игр">
-        <Link to="/games" className={!showingArchived ? 'home-tab active' : 'home-tab'}>
+        <Link
+          to="/games"
+          className={!showingArchived ? 'home-tab active' : 'home-tab'}
+        >
           Активные
         </Link>
         <Link
@@ -59,7 +74,7 @@ export function GamesPage() {
         </Link>
       </nav>
 
-      {gamesQuery.isLoading ? <p className="lede">Загружаем игры…</p> : null}
+      {gamesQuery.isLoading ? <GiftLoader label="Загружаем игры…" /> : null}
 
       {gamesQuery.isError ? (
         <p className="status-error">{gamesQuery.error.message}</p>
@@ -98,7 +113,8 @@ function HomeEmptyWelcome() {
         <BrandIcon name="mask" size={56} title="Нет активных игр" />
         <p className="empty-state-title">Операция ещё не началась</p>
         <p>
-          Создай игру для компании или вступи по коду — дальше Тайный Санта возьмёт интригу на себя.
+          Создай игру для компании или вступи по коду — дальше Тайный Санта
+          возьмёт интригу на себя.
         </p>
       </div>
 
@@ -118,7 +134,7 @@ function HomeEmptyWelcome() {
           </div>
         </li>
         <li>
-          <BrandIcon name="seal" size={28} />
+          <BrandIcon name="tree" size={28} />
           <div>
             <strong>Секрет до праздника</strong>
             <span>Пожелания, чаты и вручение в одном месте</span>
@@ -148,7 +164,9 @@ function GameInviteCard({
         <p className="invite-card-kicker">
           {game.isOrganizer ? 'Ты организатор' : 'Ты в игре'}
         </p>
-        <span className={`badge${attention ? ' badge-attention' : archived ? ' badge-muted' : ''}`}>
+        <span
+          className={`badge${attention ? ' badge-attention' : archived ? ' badge-muted' : ''}`}
+        >
           {statusLabel(game.status)}
         </span>
       </div>
@@ -157,7 +175,9 @@ function GameInviteCard({
 
       {!archived && event ? (
         <p className="invite-card-countdown">
-          <span className="type-numeric invite-card-count">{event.countdown}</span>
+          <span className="type-numeric invite-card-count">
+            {event.countdown}
+          </span>
           <span className="invite-card-count-label">{event.label}</span>
         </p>
       ) : null}
@@ -165,7 +185,9 @@ function GameInviteCard({
       <div className="invite-card-meta">
         <span>{game.memberCount} уч.</span>
         <span>{formatBudget(game.budget)}</span>
-        <span>{formatDateTime(event?.at ?? game.exchangeAt, game.timezone)}</span>
+        <span>
+          {formatDateTime(event?.at ?? game.exchangeAt, game.timezone)}
+        </span>
       </div>
 
       {attention ? <p className="invite-card-hint">{attention}</p> : null}
@@ -208,10 +230,16 @@ function attentionFor(status: GameStatus, archived: boolean): string | null {
   }
 }
 
-function nextEvent(game: GameListItem): { at: string; label: string; countdown: string } {
+function nextEvent(game: GameListItem): {
+  at: string;
+  label: string;
+  countdown: string;
+} {
   const now = Date.now();
   const pick =
-    game.status === 'EXCHANGE' || game.status === 'COMPLETED' || game.status === 'CANCELLED'
+    game.status === 'EXCHANGE' ||
+    game.status === 'COMPLETED' ||
+    game.status === 'CANCELLED'
       ? { at: game.exchangeAt, label: 'к вручению' }
       : game.status === 'PREPARING'
         ? { at: game.giftDeadlineAt, label: 'до дедлайна подарка' }

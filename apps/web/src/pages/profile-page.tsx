@@ -1,13 +1,10 @@
+import { GiftLoader } from '@/shared/ui/gift-loader';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Link } from 'react-router-dom';
-import {
-  deleteAvatar,
-  updateProfile,
-  uploadAvatar,
-} from '@/features/auth/api';
+import { deleteAvatar, updateProfile, uploadAvatar } from '@/features/auth/api';
 import { meQueryKey, useMe } from '@/features/auth/use-me';
 import { BrandIcon } from '@/shared/ui/brand-icons';
 import { AvatarEditor } from '@/shared/ui/avatar-editor';
@@ -77,7 +74,7 @@ export function ProfilePage() {
   });
 
   if (meQuery.isLoading || !meQuery.data) {
-    return <p className="lede">Загружаем профиль…</p>;
+    return <GiftLoader label="Загружаем профиль…" />;
   }
 
   const avatarBusy = avatarMutation.isPending || removeMutation.isPending;
@@ -88,7 +85,9 @@ export function ProfilePage() {
         <BrandIcon name="mask" size={40} />
         <p className="eyebrow">Личное дело</p>
         <h1 className="hub-title">Профиль</h1>
-        <p className="hub-desc">Имя и фото, которые видят другие участники в игре.</p>
+        <p className="hub-desc">
+          Имя и фото, которые видят другие участники в игре.
+        </p>
       </div>
 
       <div className="flow-panel profile-panel">

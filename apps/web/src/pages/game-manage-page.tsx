@@ -1,3 +1,4 @@
+import { GiftLoader } from '@/shared/ui/gift-loader';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
@@ -142,14 +143,14 @@ export function GameManagePage() {
   });
 
   if (gameQuery.isLoading || overviewQuery.isLoading) {
-    return <p className="lede">Загружаем панель…</p>;
+    return <GiftLoader label="Загружаем панель…" />;
   }
 
   if (!gameQuery.data?.isOrganizer) {
     return (
       <section className="flow-page page-enter">
         <div className="empty-state">
-          <BrandIcon name="seal" size={40} />
+          <BrandIcon name="tree" size={40} />
           <h1 className="empty-state-title">Только для организатора</h1>
           <p>Эта панель скрыта от участников — и правильно.</p>
           <Link className="btn btn-secondary" to={`/games/${id}`}>
@@ -169,7 +170,7 @@ export function GameManagePage() {
   return (
     <section className="flow-page page-enter">
       <div className="flow-hero">
-        <BrandIcon name="seal" size={40} />
+        <BrandIcon name="tree" size={40} />
         <p className="eyebrow">Штаб операции</p>
         <h1 className="hub-title">Управление</h1>
         <p className="hub-desc">{game.title}</p>
@@ -178,11 +179,15 @@ export function GameManagePage() {
       {agg ? (
         <div className="manage-stats">
           <div className="manage-stat">
-            <span className="type-numeric manage-stat-value">{agg.members}</span>
+            <span className="type-numeric manage-stat-value">
+              {agg.members}
+            </span>
             <span className="manage-stat-label">участники</span>
           </div>
           <div className="manage-stat">
-            <span className="type-numeric manage-stat-value">{agg.playing}</span>
+            <span className="type-numeric manage-stat-value">
+              {agg.playing}
+            </span>
             <span className="manage-stat-label">играют</span>
           </div>
           <div className="manage-stat">
@@ -192,15 +197,21 @@ export function GameManagePage() {
             <span className="manage-stat-label">анкеты</span>
           </div>
           <div className="manage-stat">
-            <span className="type-numeric manage-stat-value">{agg.revealed}</span>
+            <span className="type-numeric manage-stat-value">
+              {agg.revealed}
+            </span>
             <span className="manage-stat-label">открыли</span>
           </div>
           <div className="manage-stat">
-            <span className="type-numeric manage-stat-value">{agg.giftReady}</span>
+            <span className="type-numeric manage-stat-value">
+              {agg.giftReady}
+            </span>
             <span className="manage-stat-label">готово</span>
           </div>
           <div className="manage-stat">
-            <span className="type-numeric manage-stat-value">{agg.giftGiven}</span>
+            <span className="type-numeric manage-stat-value">
+              {agg.giftGiven}
+            </span>
             <span className="manage-stat-label">вручили</span>
           </div>
         </div>

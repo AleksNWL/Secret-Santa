@@ -1,3 +1,4 @@
+import { GiftLoader } from '@/shared/ui/gift-loader';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -83,14 +84,14 @@ export function GameSettingsPage() {
   });
 
   if (gameQuery.isLoading) {
-    return <p className="lede">Загружаем настройки…</p>;
+    return <GiftLoader label="Загружаем настройки…" />;
   }
 
   if (!gameQuery.data?.isOrganizer) {
     return (
       <section className="flow-page page-enter">
         <div className="empty-state">
-          <BrandIcon name="seal" size={40} />
+          <BrandIcon name="tree" size={40} />
           <h1 className="empty-state-title">Только для организатора</h1>
           <Link className="btn btn-secondary" to={`/games/${id}`}>
             К игре
@@ -104,10 +105,11 @@ export function GameSettingsPage() {
     return (
       <section className="flow-page page-enter">
         <div className="empty-state">
-          <BrandIcon name="seal" size={40} />
+          <BrandIcon name="tree" size={40} />
           <h1 className="empty-state-title">Настройки закрыты</h1>
           <p>
-            После начала жеребьёвки править даты и бюджет в этой версии уже нельзя.
+            После начала жеребьёвки править даты и бюджет в этой версии уже
+            нельзя.
           </p>
           <Link className="btn btn-secondary" to={`/games/${id}/manage`}>
             К управлению
