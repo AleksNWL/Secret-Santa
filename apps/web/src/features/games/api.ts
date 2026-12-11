@@ -1,0 +1,69 @@
+import { api } from '@/shared/api/client';
+import type {
+  CreateGamePayload,
+  GameHub,
+  GameListItem,
+  GameMemberItem,
+  InvitePreview,
+} from './types';
+
+export function listGames(filter: 'active' | 'archived' = 'active') {
+  return api.get<GameListItem[]>(`/games?filter=${filter}`);
+}
+
+export function createGame(payload: CreateGamePayload) {
+  return api.post<GameHub & { inviteUrl: string }>('/games', payload);
+}
+
+export function getGame(id: string) {
+  return api.get<GameHub>(`/games/${id}`);
+}
+
+export function updateGame(id: string, payload: Partial<CreateGamePayload>) {
+  return api.patch<GameHub>(`/games/${id}`, payload);
+}
+
+export function cancelGame(id: string) {
+  return api.post<GameHub>(`/games/${id}/cancel`);
+}
+
+export function getInvitation(gameId: string) {
+  return api.get<{ code: string; token: string; isActive: boolean; url: string }>(
+    `/games/${gameId}/invitation`,
+  );
+}
+
+export function previewInviteByToken(token: string) {
+  return api.get<InvitePreview>(`/invitations/${token}`);
+}
+
+export function previewInviteByCode(code: string) {
+  return api.post<InvitePreview>('/invitations/preview-by-code', { code });
+}
+
+export function joinByToken(token: string) {
+  return api.post<{ gameId: string; alreadyMember: boolean }>(
+    `/invitations/${token}/join`,
+  );
+}
+
+export function joinByCode(code: string) {
+  return api.post<{ gameId: string; alreadyMember: boolean }>(
+    '/invitations/join-by-code',
+    { code },
+  );
+}
+
+export function listMembers(gameId: string) {
+  return api.get<{ items: GameMemberItem[]; count: number }>(
+    `/games/${gameId}/members`,
+  );
+}
+
+export function removeMember(gameId: string, memberId: string) {
+  return api.delete<{ ok: boolean }>(`/games/${gameId}/members/${memberId}`);
+}
+
+export function leaveGame(gameId: string) {
+  return api.post<{ ok: boolean }>(`/games/${gameId}/leave`);
+}

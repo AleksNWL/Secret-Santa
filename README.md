@@ -4,7 +4,7 @@
 
 ## Статус
 
-**Phase 2 — Auth & Profile** завершена. Далее — Phase 3 (Games & Invitations).
+**Phase 3 — Games & Invitations** завершена. Далее — Phase 4 (Wishes & Wishlist).
 
 ## Документация
 

@@ -30,6 +30,8 @@ Yandex ID, AuthIdentity, sessions, onboarding, profile, protected routes, logout
 
 ## Phase 3 — Games & Invitations
 
+Статус: **DONE**.
+
 Create game wizard, list, invite link/code, join (+ invite continuity), members list, basic org panel, leave/remove before draw.
 
 **E2E:** создать игру → поделиться → второй пользователь вступает.

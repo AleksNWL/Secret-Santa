@@ -1,0 +1,156 @@
+import {
+  BudgetType,
+  Game,
+  GameInvitation,
+  GameMember,
+  GameStatus,
+  MemberRole,
+  User,
+} from '@prisma/client';
+import { kopecksToRubles } from './money.util';
+
+export type MemberWithUser = GameMember & {
+  user: Pick<User, 'id' | 'displayName' | 'avatarUrl'>;
+};
+
+export function mapBudget(game: Game) {
+  return {
+    type: game.budgetType,
+    currency: game.currency,
+    min: kopecksToRubles(game.budgetMin),
+    max: kopecksToRubles(game.budgetMax),
+  };
+}
+
+export function mapMemberPublic(member: MemberWithUser) {
+  return {
+    id: member.id,
+    userId: member.userId,
+    role: member.role,
+    isPlaying: member.isPlaying,
+    displayName: member.displayName,
+    avatarUrl: member.user.avatarUrl,
+    profileCompleted: Boolean(member.profileCompletedAt),
+    leftAt: member.leftAt,
+    createdAt: member.createdAt,
+  };
+}
+
+export function mapMyMembership(member: GameMember | null) {
+  if (!member || member.leftAt) {
+    return null;
+  }
+  return {
+    id: member.id,
+    role: member.role,
+    isPlaying: member.isPlaying,
+    displayName: member.displayName,
+    profileCompleted: Boolean(member.profileCompletedAt),
+    hasRevealedRecipient: Boolean(member.recipientViewedAt),
+    giftSelectedAt: member.giftSelectedAt,
+    giftReadyAt: member.giftReadyAt,
+    giftGivenAt: member.giftGivenAt,
+    giftReceivedAt: member.giftReceivedAt,
+  };
+}
+
+export function mapGameListItem(
+  game: Game,
+  membership: GameMember,
+  memberCount: number,
+) {
+  return {
+    id: game.id,
+    title: game.title,
+    status: game.status,
+    drawAt: game.drawAt,
+    giftDeadlineAt: game.giftDeadlineAt,
+    exchangeAt: game.exchangeAt,
+    timezone: game.timezone,
+    budget: mapBudget(game),
+    memberCount,
+    myRole: membership.role,
+    isOrganizer: membership.role === MemberRole.ORGANIZER,
+    isPlaying: membership.isPlaying && !membership.leftAt,
+  };
+}
+
+export function mapGameHub(input: {
+  game: Game;
+  membership: GameMember;
+  memberCount: number;
+  playingCount: number;
+  invitation: GameInvitation | null;
+  isOrganizer: boolean;
+}) {
+  const { game, membership, memberCount, playingCount, invitation, isOrganizer } =
+    input;
+
+  return {
+    id: game.id,
+    title: game.title,
+    description: game.description,
+    status: game.status,
+    timezone: game.timezone,
+    drawAt: game.drawAt,
+    giftDeadlineAt: game.giftDeadlineAt,
+    exchangeAt: game.exchangeAt,
+    budget: mapBudget(game),
+    rulesText: game.rulesText,
+    counts: {
+      members: memberCount,
+      playing: playingCount,
+    },
+    myMembership: mapMyMembership(membership),
+    isOrganizer,
+    // No secret assignments in hub DTO
+    invitation:
+      isOrganizer && invitation && game.status === GameStatus.RECRUITING
+        ? {
+            code: invitation.code,
+            token: invitation.token,
+            isActive: invitation.isActive,
+          }
+        : undefined,
+    cta: {
+      canInvite:
+        isOrganizer &&
+        game.status === GameStatus.RECRUITING &&
+        Boolean(invitation?.isActive),
+      canManage: isOrganizer,
+      canFillWishes:
+        Boolean(membership.isPlaying) &&
+        !membership.leftAt &&
+        game.status !== GameStatus.CANCELLED,
+      canLeave:
+        membership.role !== MemberRole.ORGANIZER &&
+        !membership.leftAt &&
+        game.status === GameStatus.RECRUITING,
+    },
+  };
+}
+
+export function mapInvitePreview(input: {
+  game: Game;
+  organizerName: string;
+  memberCount: number;
+  invitationActive: boolean;
+}) {
+  return {
+    title: input.game.title,
+    description: input.game.description,
+    organizerName: input.organizerName,
+    memberCount: input.memberCount,
+    budget: mapBudget(input.game),
+    drawAt: input.game.drawAt,
+    giftDeadlineAt: input.game.giftDeadlineAt,
+    exchangeAt: input.game.exchangeAt,
+    timezone: input.game.timezone,
+    rulesText: input.game.rulesText,
+    status: input.game.status,
+    canJoin:
+      input.invitationActive && input.game.status === GameStatus.RECRUITING,
+  };
+}
+
+export type { BudgetType, GameStatus, MemberRole };

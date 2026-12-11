@@ -22,6 +22,7 @@ import { AppError } from '../common/errors/app-error';
 
 const devLoginSchema = z.object({
   displayName: z.string().min(1).max(80).optional(),
+  loginKey: z.string().min(1).max(64).optional(),
   returnTo: z.string().max(512).optional(),
 });
 
@@ -71,6 +72,7 @@ export class AuthController {
 
     const result = await this.auth.loginDev({
       displayName: parsed.data.displayName,
+      loginKey: parsed.data.loginKey,
       returnTo: parsed.data.returnTo,
       userAgent: req.headers['user-agent'],
       ip: req.ip,

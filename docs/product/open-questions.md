@@ -18,7 +18,7 @@
 
 **Влияние:** GameMember для org, минимум участников, панель организатора.
 
-**Статус:** OPEN
+**Статус:** DECIDED — A (в Phase 3: чекбокс «Я тоже участвую», default true)
 
 ---
 
@@ -210,7 +210,7 @@
 
 **Рекомендация:** `drawAt < giftDeadlineAt ≤ exchangeAt` (дедлайн подготовки может совпасть с днём вручения).
 
-**Статус:** OPEN
+**Статус:** DECIDED — recommendation adopted in Phase 3 validation
 
 ---
 

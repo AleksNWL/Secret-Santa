@@ -57,8 +57,11 @@ export class UsersService {
     });
   }
 
-  async findOrCreateDevUser(input: { displayName: string }) {
-    const providerUserId = 'local-dev';
+  async findOrCreateDevUser(input: {
+    displayName: string;
+    loginKey?: string;
+  }) {
+    const providerUserId = `local-dev:${input.loginKey?.trim() || 'default'}`;
     const existing = await this.prisma.authIdentity.findUnique({
       where: {
         provider_providerUserId: {

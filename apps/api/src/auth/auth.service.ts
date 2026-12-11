@@ -82,6 +82,7 @@ export class AuthService {
 
   async loginDev(input: {
     displayName?: string;
+    loginKey?: string;
     returnTo?: string;
     userAgent?: string;
     ip?: string;
@@ -93,6 +94,7 @@ export class AuthService {
 
     const user = await this.users.findOrCreateDevUser({
       displayName: input.displayName?.trim() || 'Dev User',
+      loginKey: input.loginKey,
     });
 
     await this.issueSessionCookie(input.res, {

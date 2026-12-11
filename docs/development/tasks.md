@@ -133,51 +133,51 @@
 ### GAME-001 — Create game API
 - **Deps:** AUTH-004, FOUNDATION-008; OQ-01, OQ-18
 - **Scope:** validation dates/budget; org member rules
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### GAME-002 — Create game wizard UI
 - **Deps:** GAME-001
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### GAME-003 — Games list API + home UI
 - **Deps:** GAME-001
 - **Acceptance:** empty + list states
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### INVITE-001 — Invitation generate (code+token)
 - **Deps:** GAME-001
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### INVITE-002 — Preview + join by token/code API
 - **Deps:** INVITE-001
 - **Acceptance:** unique membership; inactive/cancelled/completed rejected
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### INVITE-003 — Join UI + share controls
 - **Deps:** INVITE-002, AUTH-008
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### GAME-004 — Game hub (RECRUITING)
 - **Deps:** GAME-003, INVITE-003
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### MEMBER-001 — Members list API/UI
 - **Deps:** INVITE-002
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### MEMBER-002 — Org remove member + leave before draw
 - **Deps:** MEMBER-001
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### GAME-005 — Org manage basic panel
 - **Deps:** MEMBER-001, INVITE-001
 - **Scope:** counts, invite copy, remove, link to settings
 - **Не входит:** draw start (Phase 5), full gift progress
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### GAME-006 — Game settings edit (RECRUITING)
 - **Deps:** GAME-001
-- **Статус:** TODO
+- **Статус:** DONE
 
 ---
 
