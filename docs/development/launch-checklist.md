@@ -25,7 +25,7 @@
 cp .env.example .env   # prod: NODE_ENV=production, WEB_ORIGIN, Yandex, VITE_*
 docker compose -f docker-compose.vps.yml up -d --build
 # drop-in: deploy/nginx.santa.visitly-dropin.conf → visitly_nginx conf.d/santa.conf
-# TLS: expand visitly.ru cert with santa.visitly.org + api.santa.visitly.org
+# TLS: dedicated cert santa.visitly.org (+ api.santa.visitly.org), webroot ACME
 ```
 
 **Standalone** (свободные 80/443):

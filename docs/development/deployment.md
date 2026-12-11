@@ -59,7 +59,7 @@ docker compose -f docker-compose.vps.yml up -d --build
 
 - Контейнеры `secret-santa-api` / `secret-santa-web` в сети `visitly_public`.
 - Drop-in: `deploy/nginx.santa.visitly-dropin.conf` → `/opt/visitly/nginx/santa.conf`, mount в Visitly compose как `smartcity.conf`.
-- TLS: расширить существующий cert `visitly.ru` доменами `santa.visitly.org` + `api.santa.visitly.org` (webroot ACME).
+- TLS: отдельный cert `santa.visitly.org` (+ `api.santa.visitly.org`) через webroot ACME — не `--expand` общий `visitly.ru`, если в SAN есть NXDOMAIN-хосты.
 
 См. [launch-checklist.md](./launch-checklist.md).
 
