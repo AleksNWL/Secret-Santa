@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react';
 
-export type ToastTone = 'default' | 'error';
+export type ToastTone = 'default' | 'error' | 'success';
 
 export type ToastItem = {
   id: string;

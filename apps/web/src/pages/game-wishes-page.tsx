@@ -10,6 +10,7 @@ import {
   getMyWishes,
   upsertMyWishes,
 } from '@/features/wishes/api';
+import { BrandIcon } from '@/shared/ui/brand-icons';
 import { useToast } from '@/shared/ui/toast-context';
 
 const wishesSchema = z.object({
@@ -110,9 +111,18 @@ export function GameWishesPage() {
 
   if (wishesQuery.isError || !wishesQuery.data) {
     return (
-      <p className="status-error">
-        {wishesQuery.error?.message ?? 'Анкета недоступна'}
-      </p>
+      <section className="flow-page page-enter">
+        <div className="empty-state">
+          <BrandIcon name="tag" size={40} />
+          <h1 className="empty-state-title">Анкета недоступна</h1>
+          <p className="status-error">
+            {wishesQuery.error?.message ?? 'Не удалось открыть пожелания'}
+          </p>
+          <Link className="btn btn-secondary" to={`/games/${id}`}>
+            К игре
+          </Link>
+        </div>
+      </section>
     );
   }
 
@@ -125,22 +135,25 @@ export function GameWishesPage() {
   };
 
   return (
-    <section className="hero">
-      <h1>Пожелания</h1>
-      <p className="lede">
-        Заполнение необязательно для участия, но помогает Санте.
-      </p>
+    <section className="flow-page page-enter">
+      <div className="flow-hero">
+        <BrandIcon name="tag" size={40} />
+        <p className="eyebrow">Подсказки для Санты</p>
+        <h1 className="hub-title">Пожелания</h1>
+        <p className="hub-desc">
+          Необязательно, но очень помогает. Можно оставить только имя и пару идей.
+        </p>
+      </div>
 
       {data.meta.notifySantaOnEdit ? (
-        <div className="status-block">
-          <p>
-            После сохранения ваш Тайный Санта получит уведомление об изменениях.
-          </p>
+        <div className="callout-note">
+          <BrandIcon name="flake" size={22} />
+          <p>После сохранения твой Тайный Санта получит сигнал об изменениях.</p>
         </div>
       ) : null}
 
       <form
-        className="form"
+        className="form flow-panel"
         onSubmit={form.handleSubmit((values) => saveMutation.mutate(values))}
       >
         <label className="field">
@@ -149,94 +162,103 @@ export function GameWishesPage() {
         </label>
         <label className="field">
           <span>Что хотелось бы получить</span>
-          <textarea rows={3} {...form.register('wishes')} />
+          <textarea rows={3} {...form.register('wishes')} placeholder="Идеи, размеры, вкусы…" />
         </label>
         <label className="field">
           <span>Чего точно не хотелось бы</span>
-          <textarea rows={3} {...form.register('antiWishes')} />
+          <textarea rows={3} {...form.register('antiWishes')} placeholder="Аллергии, анти-подарки…" />
         </label>
         <button
           type="submit"
-          className="btn btn-primary"
+          className="btn btn-hero"
           disabled={saveMutation.isPending || !data.meta.editable}
         >
-          Сохранить анкету
+          {saveMutation.isPending ? 'Сохраняем…' : 'Сохранить анкету'}
         </button>
       </form>
 
-      <h2>Вишлист</h2>
-      <ul className="member-list">
-        {data.wishlist.map((item) => (
-          <li key={item.id} className="member-row">
-            <div>
-              <strong>{item.title}</strong>
-              {item.approximatePrice !== null ? (
-                <p className="muted">~{item.approximatePrice} ₽</p>
-              ) : null}
-              {item.url ? (
-                <p>
-                  <a href={item.url} target="_blank" rel="noreferrer">
-                    Ссылка
-                  </a>
-                </p>
-              ) : null}
-              {item.comment ? <p className="muted">{item.comment}</p> : null}
-            </div>
-            <button
-              type="button"
-              className="btn btn-danger"
-              disabled={!data.meta.editable || deleteItemMutation.isPending}
-              onClick={() => deleteItemMutation.mutate(item.id)}
-            >
-              Удалить
-            </button>
-          </li>
-        ))}
-      </ul>
+      <div className="wishlist-section">
+        <div className="flow-hero flow-hero-compact">
+          <BrandIcon name="gift" size={32} />
+          <h2 className="hub-title">Вишлист</h2>
+          <p className="hub-desc">Конкретные позиции со ссылками — опционально.</p>
+        </div>
 
-      {data.wishlist.length === 0 ? (
-        <p className="muted">Пока нет позиций в вишлисте.</p>
-      ) : null}
+        {data.wishlist.length === 0 ? (
+          <div className="empty-state empty-state-inline">
+            <p>Пока пусто — добавь хотя бы одну подсказку, если есть идея.</p>
+          </div>
+        ) : (
+          <ul className="wishlist-list">
+            {data.wishlist.map((item) => (
+              <li key={item.id} className="wishlist-item">
+                <div>
+                  <strong>{item.title}</strong>
+                  {item.approximatePrice !== null ? (
+                    <p className="muted">~{item.approximatePrice} ₽</p>
+                  ) : null}
+                  {item.url ? (
+                    <p>
+                      <a href={item.url} target="_blank" rel="noreferrer">
+                        Ссылка
+                      </a>
+                    </p>
+                  ) : null}
+                  {item.comment ? <p className="muted">{item.comment}</p> : null}
+                </div>
+                <button
+                  type="button"
+                  className="btn btn-danger"
+                  disabled={!data.meta.editable || deleteItemMutation.isPending}
+                  onClick={() => deleteItemMutation.mutate(item.id)}
+                >
+                  Удалить
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
 
-      <form className="form" onSubmit={onAddItem}>
-        <label className="field">
-          <span>Название</span>
-          <input
-            value={itemTitle}
-            onChange={(e) => setItemTitle(e.target.value)}
-            disabled={!data.meta.editable}
-          />
-        </label>
-        <label className="field">
-          <span>Ссылка</span>
-          <input
-            value={itemUrl}
-            onChange={(e) => setItemUrl(e.target.value)}
-            disabled={!data.meta.editable}
-            placeholder="https://"
-          />
-        </label>
-        <label className="field">
-          <span>Примерная цена, ₽</span>
-          <input
-            type="number"
-            min={0}
-            value={itemPrice}
-            onChange={(e) => setItemPrice(e.target.value)}
-            disabled={!data.meta.editable}
-          />
-        </label>
-        <button
-          type="submit"
-          className="btn btn-secondary"
-          disabled={!data.meta.editable || addItemMutation.isPending}
-        >
-          Добавить в вишлист
-        </button>
-      </form>
+        <form className="form flow-panel" onSubmit={onAddItem}>
+          <label className="field">
+            <span>Название</span>
+            <input
+              value={itemTitle}
+              onChange={(e) => setItemTitle(e.target.value)}
+              disabled={!data.meta.editable}
+            />
+          </label>
+          <label className="field">
+            <span>Ссылка</span>
+            <input
+              value={itemUrl}
+              onChange={(e) => setItemUrl(e.target.value)}
+              disabled={!data.meta.editable}
+              placeholder="https://"
+            />
+          </label>
+          <label className="field">
+            <span>Примерная цена, ₽</span>
+            <input
+              type="number"
+              min={0}
+              value={itemPrice}
+              onChange={(e) => setItemPrice(e.target.value)}
+              disabled={!data.meta.editable}
+            />
+          </label>
+          <button
+            type="submit"
+            className="btn btn-secondary"
+            disabled={!data.meta.editable || addItemMutation.isPending}
+          >
+            {addItemMutation.isPending ? 'Добавляем…' : 'Добавить в вишлист'}
+          </button>
+        </form>
+      </div>
 
       <div className="actions">
-        <Link className="btn btn-secondary" to={`/games/${id}`}>
+        <Link className="btn btn-tertiary" to={`/games/${id}`}>
           К игре
         </Link>
       </div>

@@ -11,6 +11,8 @@ import {
   startDraw,
   startExchange,
 } from '@/features/games/api';
+import { BrandIcon } from '@/shared/ui/brand-icons';
+import { InviteTicket } from '@/shared/ui/invite-ticket';
 import { useToast } from '@/shared/ui/toast-context';
 
 export function GameManagePage() {
@@ -144,7 +146,18 @@ export function GameManagePage() {
   }
 
   if (!gameQuery.data?.isOrganizer) {
-    return <p className="status-error">Доступно только организатору</p>;
+    return (
+      <section className="flow-page page-enter">
+        <div className="empty-state">
+          <BrandIcon name="seal" size={40} />
+          <h1 className="empty-state-title">Только для организатора</h1>
+          <p>Эта панель скрыта от участников — и правильно.</p>
+          <Link className="btn btn-secondary" to={`/games/${id}`}>
+            К игре
+          </Link>
+        </div>
+      </section>
+    );
   }
 
   const game = gameQuery.data;
@@ -154,88 +167,111 @@ export function GameManagePage() {
   const invite = inviteQuery.data;
 
   return (
-    <section className="hero">
-      <h1>Управление</h1>
-      <p className="lede">{game.title}</p>
+    <section className="flow-page page-enter">
+      <div className="flow-hero">
+        <BrandIcon name="seal" size={40} />
+        <p className="eyebrow">Штаб операции</p>
+        <h1 className="hub-title">Управление</h1>
+        <p className="hub-desc">{game.title}</p>
+      </div>
 
       {agg ? (
-        <div className="status-block stack-gap">
-          <p>
-            Участники: <strong>{agg.members}</strong> · играют:{' '}
-            <strong>{agg.playing}</strong> · анкеты:{' '}
-            <strong>
+        <div className="manage-stats">
+          <div className="manage-stat">
+            <span className="type-numeric manage-stat-value">{agg.members}</span>
+            <span className="manage-stat-label">участники</span>
+          </div>
+          <div className="manage-stat">
+            <span className="type-numeric manage-stat-value">{agg.playing}</span>
+            <span className="manage-stat-label">играют</span>
+          </div>
+          <div className="manage-stat">
+            <span className="type-numeric manage-stat-value">
               {agg.wishesFilled}/{agg.playing}
-            </strong>
-          </p>
-          <p>
-            Открыли получателя: <strong>{agg.revealed}</strong> · выбрали подарок:{' '}
-            <strong>{agg.giftSelected}</strong> · готово:{' '}
-            <strong>{agg.giftReady}</strong>
-          </p>
-          <p>
-            Вручили: <strong>{agg.giftGiven}</strong> · получили:{' '}
-            <strong>{agg.giftReceived}</strong>
-            {agg.withdrawn ? (
-              <>
-                {' '}
-                · вышли после жеребьёвки: <strong>{agg.withdrawn}</strong>
-              </>
-            ) : null}
-          </p>
+            </span>
+            <span className="manage-stat-label">анкеты</span>
+          </div>
+          <div className="manage-stat">
+            <span className="type-numeric manage-stat-value">{agg.revealed}</span>
+            <span className="manage-stat-label">открыли</span>
+          </div>
+          <div className="manage-stat">
+            <span className="type-numeric manage-stat-value">{agg.giftReady}</span>
+            <span className="manage-stat-label">готово</span>
+          </div>
+          <div className="manage-stat">
+            <span className="type-numeric manage-stat-value">{agg.giftGiven}</span>
+            <span className="manage-stat-label">вручили</span>
+          </div>
         </div>
       ) : null}
 
       {invite ? (
-        <div className="status-block stack-gap">
-          <p>
-            Приглашение: <span className="mono">{invite.code}</span>
-          </p>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={() => void navigator.clipboard.writeText(invite.url)}
-          >
-            Копировать ссылку
-          </button>
-        </div>
+        <InviteTicket
+          compact
+          invite={{
+            title: game.title,
+            description: game.description,
+            memberCount: game.counts.members,
+            budget: game.budget,
+            drawAt: game.drawAt,
+            giftDeadlineAt: game.giftDeadlineAt,
+            exchangeAt: game.exchangeAt,
+            timezone: game.timezone,
+            code: invite.code,
+            url: invite.url,
+          }}
+          actions={
+            <button
+              type="button"
+              className="btn btn-secondary"
+              onClick={() => void navigator.clipboard.writeText(invite.url)}
+            >
+              Копировать ссылку
+            </button>
+          }
+        />
       ) : null}
 
-      <ul className="member-list">
-        {members.map((member) => (
-          <li key={member.id} className="member-row">
-            <div>
-              <strong>{member.displayName}</strong>
-              <p className="muted">
-                {member.role === 'ORGANIZER' ? 'Организатор' : 'Участник'}
-                {member.isPlaying ? '' : ' · не играет'}
-                {member.profileCompleted ? ' · анкета' : ' · без анкеты'}
-                {member.hasRevealedRecipient ? ' · открыл' : ''}
-                {member.giftSelected ? ' · выбрал' : ''}
-                {member.giftReady ? ' · готов' : ''}
-                {member.giftGiven ? ' · вручил' : ''}
-                {member.giftReceived ? ' · получил' : ''}
-                {member.withdrawn ? ' · вышел' : ''}
-              </p>
-            </div>
-            {member.role !== 'ORGANIZER' && game.status === 'RECRUITING' ? (
-              <button
-                type="button"
-                className="btn btn-danger"
-                disabled={removeMutation.isPending}
-                onClick={() => removeMutation.mutate(member.id)}
-              >
-                Удалить
-              </button>
-            ) : null}
-          </li>
-        ))}
-      </ul>
+      <div className="manage-roster">
+        <h2 className="section-title">Состав</h2>
+        <ul className="member-list">
+          {members.map((member) => (
+            <li key={member.id} className="member-row">
+              <div>
+                <strong>{member.displayName}</strong>
+                <p className="muted">
+                  {member.role === 'ORGANIZER' ? 'Организатор' : 'Участник'}
+                  {member.isPlaying ? '' : ' · не играет'}
+                  {member.profileCompleted ? ' · анкета' : ' · без анкеты'}
+                  {member.hasRevealedRecipient ? ' · открыл' : ''}
+                  {member.giftSelected ? ' · выбрал' : ''}
+                  {member.giftReady ? ' · готов' : ''}
+                  {member.giftGiven ? ' · вручил' : ''}
+                  {member.giftReceived ? ' · получил' : ''}
+                  {member.withdrawn ? ' · вышел' : ''}
+                </p>
+              </div>
+              {member.role !== 'ORGANIZER' && game.status === 'RECRUITING' ? (
+                <button
+                  type="button"
+                  className="btn btn-danger"
+                  disabled={removeMutation.isPending}
+                  onClick={() => removeMutation.mutate(member.id)}
+                >
+                  Удалить
+                </button>
+              ) : null}
+            </li>
+          ))}
+        </ul>
+      </div>
 
-      <div className="actions">
+      <div className="manage-actions actions">
         {game.cta.canStartDraw ? (
           <button
             type="button"
-            className="btn btn-primary"
+            className="btn btn-hero"
             disabled={drawMutation.isPending}
             onClick={() => {
               if (
@@ -295,7 +331,7 @@ export function GameManagePage() {
         <Link className="btn btn-secondary" to={`/games/${id}/settings`}>
           Настройки
         </Link>
-        <Link className="btn btn-secondary" to={`/games/${id}`}>
+        <Link className="btn btn-tertiary" to={`/games/${id}`}>
           К игре
         </Link>
         {game.cta.canCancelGame ? (

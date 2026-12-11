@@ -9,6 +9,7 @@ import {
   uploadAvatar,
 } from '@/features/auth/api';
 import { meQueryKey, useMe } from '@/features/auth/use-me';
+import { BrandIcon } from '@/shared/ui/brand-icons';
 import { AvatarEditor } from '@/shared/ui/avatar-editor';
 import { useToast } from '@/shared/ui/toast-context';
 
@@ -82,12 +83,15 @@ export function ProfilePage() {
   const avatarBusy = avatarMutation.isPending || removeMutation.isPending;
 
   return (
-    <section className="hero">
-      <p className="eyebrow">Аккаунт</p>
-      <h1>Профиль</h1>
-      <p className="lede">Имя и фото, которые видят другие участники в игре.</p>
+    <section className="flow-page page-enter">
+      <div className="flow-hero">
+        <BrandIcon name="mask" size={40} />
+        <p className="eyebrow">Личное дело</p>
+        <h1 className="hub-title">Профиль</h1>
+        <p className="hub-desc">Имя и фото, которые видят другие участники в игре.</p>
+      </div>
 
-      <div className="profile-panel">
+      <div className="flow-panel profile-panel">
         <AvatarEditor
           displayName={form.watch('displayName') || meQuery.data.displayName}
           avatarUrl={meQuery.data.avatarUrl}
@@ -123,7 +127,7 @@ export function ProfilePage() {
           <div className="actions">
             <button
               type="submit"
-              className="btn btn-primary"
+              className="btn btn-hero"
               disabled={saveMutation.isPending}
             >
               {saveMutation.isPending ? 'Сохраняем…' : 'Сохранить'}

@@ -1,9 +1,9 @@
 # Art Direction — Cheeky Santa Redesign
 
-**Статус:** Phase 1 — ожидает согласования  
+**Статус:** Implemented (Phases 2–6 DONE)  
 **Дата:** 2026-12-11  
 **Логотип-источник:** `apps/web/public/logo.png`  
-**Связано:** [redesign-roadmap.md](./redesign-roadmap.md), [design-system.md](./design-system.md), ADR-007 (текущий MVP)
+**Связано:** [redesign-roadmap.md](./redesign-roadmap.md), [design-system.md](./design-system.md), [ADR-008](../decisions/008-cheeky-editorial-ops.md) (current; supersedes ADR-007)
 
 ---
 
@@ -192,7 +192,7 @@ MVP UI после Phase 9 (ADR-007 **Masked Holly**):
 | Button | Manrope semi-bold | |
 | Numeric display | Tabular nums + Unbounded/Manrope | Countdown, budget, member counts |
 
-Альтернатива display: Playfair Display — красивее editorial, но Unbounded ближе к «молодёжный бренд» и лого flat-energy.
+**Выбрано (RD-DS-002):** Unbounded + Manrope. Playfair/Golos отклонены для MVP identity.
 
 **Не использовать:** рождественские decorative fonts, Inter/Roboto/Arial как основу.
 
@@ -215,10 +215,9 @@ MVP UI после Phase 9 (ADR-007 **Masked Holly**):
 
 ### Mobile
 
-- **Bottom nav (auth):** Главная · Создать/Join shortcut · Уведомления · Профиль  
-  (Join можно спрятать в home empty/actions — уточнить в Phase 2.)
-- **Внутри игры:** контекстный top bar (название + back) + **segment / bottom:** Обзор · Пожелания · Чаты · Ещё (manage для org).
-- Header глобальный ужимается: mark + theme; меньше текстовых ссылок.
+- **Bottom nav (auth):** Игры · Создать · События · Профиль (Join — в home CTA / desktop «Код»).
+- **Внутри игры:** sticky tabs — Обзор · Пожелания · Чаты · Конверт · Управление (org).
+- Topbar: mark + theme (на desktop у authed скрыт — есть rail).
 
 ### Desktop (≥1024)
 

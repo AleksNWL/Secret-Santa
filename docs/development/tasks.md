@@ -406,57 +406,57 @@
 - **Статус:** DONE
 
 ### RD-ART-001 — Art direction (3 concepts + recommendation)
-- **Статус:** DONE (ожидает approve человека)
+- **Статус:** DONE
 
 ### RD-DS-001 — ADR-008 + semantic tokens
 - **Deps:** approve RD-ART-001
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RD-DS-002 — Typography + spacing
 - **Deps:** RD-DS-001
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RD-DS-003 — Core primitives
 - **Deps:** RD-DS-002
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RD-DS-004 — Navigation shell
 - **Deps:** RD-DS-003
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RD-DS-005 — Brand SVG kit
 - **Deps:** RD-DS-001
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RD-DS-006 — Dev design-system preview
 - **Deps:** RD-DS-003
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RD-KEY-001 — Auth redesign
 - **Deps:** RD-DS-004
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RD-KEY-002 — Home empty + list
 - **Deps:** RD-DS-004
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RD-KEY-003 — Game hub stage-aware
 - **Deps:** RD-KEY-002
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RD-KEY-004 — Recipient reveal
 - **Deps:** RD-DS-005, RD-KEY-003
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RD-ALL-001 … RD-ALL-007 — Remaining screens (groups)
 - **Deps:** approve key screens
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RD-MOTION-001 … RD-MOTION-003 — Motion & polish
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RD-QA-001 … RD-QA-003 — Final audit
-- **Статус:** TODO
+- **Статус:** DONE
 
 
 ---

@@ -9,6 +9,7 @@ import {
 } from '@/features/chat/api';
 import type { ChatMessage } from '@/features/chat/types';
 import { joinConversationRoom } from '@/features/chat/socket';
+import { BrandIcon } from '@/shared/ui/brand-icons';
 import { useToast } from '@/shared/ui/toast-context';
 
 function newIdempotencyKey() {
@@ -152,26 +153,46 @@ export function GameChatThreadPage() {
 
   if (messagesQuery.isError || !messagesQuery.data) {
     return (
-      <p className="status-error">
-        {messagesQuery.error instanceof Error
-          ? messagesQuery.error.message
-          : 'Чат недоступен'}
-      </p>
+      <section className="flow-page page-enter">
+        <div className="empty-state">
+          <BrandIcon name="mask" size={40} />
+          <h1 className="empty-state-title">Чат недоступен</h1>
+          <p className="status-error">
+            {messagesQuery.error instanceof Error
+              ? messagesQuery.error.message
+              : 'Не удалось открыть переписку'}
+          </p>
+          <Link className="btn btn-secondary" to={`/games/${id}/chats`}>
+            К списку
+          </Link>
+        </div>
+      </section>
     );
   }
 
   const thread = messagesQuery.data;
+  const anonymous = thread.direction === 'my_santa';
 
   return (
-    <section className="hero chat-thread">
-      <p className="eyebrow">
-        {thread.direction === 'my_santa' ? 'Анонимный чат' : 'Чат с получателем'}
-      </p>
-      <h1>{thread.title}</h1>
+    <section className="flow-page page-enter chat-thread">
+      <div className="chat-thread-head">
+        <BrandIcon name={anonymous ? 'mask' : 'gift'} size={28} />
+        <div>
+          <p className="eyebrow">
+            {anonymous ? 'Анонимный чат' : 'Чат с получателем'}
+          </p>
+          <h1 className="hub-title">{thread.title}</h1>
+          {anonymous ? (
+            <p className="muted">Имя Санты скрыто — так и должно быть.</p>
+          ) : null}
+        </div>
+      </div>
 
-      <div className="chat-log status-block">
+      <div className="chat-log">
         {thread.items.length === 0 ? (
-          <p className="muted">Напишите первое сообщение.</p>
+          <div className="empty-state empty-state-inline">
+            <p>Напиши первое сообщение. Без вложений — только текст.</p>
+          </div>
         ) : (
           thread.items.map((message) => (
             <div
@@ -204,7 +225,7 @@ export function GameChatThreadPage() {
         <div ref={bottomRef} />
       </div>
 
-      <form className="stack-gap" onSubmit={onSubmit}>
+      <form className="chat-composer" onSubmit={onSubmit}>
         <label className="field">
           <span className="muted">Сообщение</span>
           <textarea
@@ -218,12 +239,12 @@ export function GameChatThreadPage() {
         <div className="actions">
           <button
             type="submit"
-            className="btn btn-primary"
+            className="btn btn-hero"
             disabled={sendMutation.isPending || !draft.trim()}
           >
             {sendMutation.isPending ? 'Отправка…' : 'Отправить'}
           </button>
-          <Link className="btn btn-secondary" to={`/games/${id}/chats`}>
+          <Link className="btn btn-tertiary" to={`/games/${id}/chats`}>
             К списку
           </Link>
         </div>

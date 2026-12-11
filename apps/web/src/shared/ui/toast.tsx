@@ -34,6 +34,7 @@ function ToastCard({ item }: { item: ToastItem }) {
   const toneClass: Record<ToastTone, string> = {
     default: '',
     error: ' toast-error',
+    success: ' toast-success',
   };
 
   return (

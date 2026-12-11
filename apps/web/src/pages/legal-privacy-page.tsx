@@ -2,16 +2,18 @@ import { Link } from 'react-router-dom';
 
 export function LegalPrivacyPage() {
   return (
-    <section className="hero page-enter legal-page">
-      <p className="eyebrow">Документы</p>
-      <h1>Политика конфиденциальности</h1>
-      <p className="lede">
-        Сервис «Тайный Санта» (сайт{' '}
-        <a href="https://santa.visitly.org">santa.visitly.org</a>
-        ). Дата публикации: 11.12.2026.
-      </p>
+    <section className="flow-page page-enter legal-page">
+      <div className="flow-hero">
+        <p className="eyebrow">Документы</p>
+        <h1 className="hub-title">Политика конфиденциальности</h1>
+        <p className="hub-desc">
+          Сервис «Тайный Санта» (сайт{' '}
+          <a href="https://santa.visitly.org">santa.visitly.org</a>
+          ). Дата публикации: 11.12.2026.
+        </p>
+      </div>
 
-      <div className="status-block stack-gap legal-prose">
+      <div className="legal-prose flow-panel">
         <h2>1. Оператор</h2>
         <p>
           Оператором обработки персональных данных является владелец сервиса Visitly /

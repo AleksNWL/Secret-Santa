@@ -6,13 +6,14 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
 import { completeOnboarding, deleteAvatar, uploadAvatar } from '@/features/auth/api';
 import { meQueryKey, useMe } from '@/features/auth/use-me';
+import { ApiError } from '@/shared/api/types';
 import { consumeReturnTo, saveReturnTo } from '@/shared/lib/return-to';
+import { BrandIcon } from '@/shared/ui/brand-icons';
 import { AvatarEditor } from '@/shared/ui/avatar-editor';
 import { useToast } from '@/shared/ui/toast-context';
-import { ApiError } from '@/shared/api/types';
 
 const schema = z.object({
-  displayName: z.string().trim().min(1, 'Укажите имя').max(80),
+  displayName: z.string().trim().min(1, 'Укажи имя').max(80),
 });
 
 type FormValues = z.infer<typeof schema>;
@@ -74,15 +75,17 @@ export function OnboardingPage() {
   };
 
   return (
-    <section className="hero">
-      <p className="eyebrow">Добро пожаловать</p>
-      <h1>Как вас представлять?</h1>
-      <p className="lede">
-        Имя и фото можно поменять позже в профиле. Если в Яндекс ID есть аватар — он уже
-        подставлен.
-      </p>
+    <section className="flow-page page-enter">
+      <div className="flow-hero">
+        <BrandIcon name="mask" size={40} />
+        <p className="eyebrow">Секретная операция началась</p>
+        <h1 className="hub-title">Как тебя представить друзьям?</h1>
+        <p className="hub-desc">
+          Коротко и по-человечески. Фото и имя можно поменять позже в профиле.
+        </p>
+      </div>
 
-      <div className="profile-panel">
+      <div className="flow-panel">
         <AvatarEditor
           displayName={form.watch('displayName') || meQuery.data?.displayName || ''}
           avatarUrl={meQuery.data?.avatarUrl}
@@ -96,8 +99,7 @@ export function OnboardingPage() {
               pushToast({
                 tone: 'error',
                 title: 'Не удалось загрузить фото',
-                description:
-                  error instanceof Error ? error.message : 'Unknown error',
+                description: error instanceof Error ? error.message : 'Unknown error',
               });
             } finally {
               setAvatarBusy(false);
@@ -112,8 +114,7 @@ export function OnboardingPage() {
               pushToast({
                 tone: 'error',
                 title: 'Не удалось убрать фото',
-                description:
-                  error instanceof Error ? error.message : 'Unknown error',
+                description: error instanceof Error ? error.message : 'Unknown error',
               });
             } finally {
               setAvatarBusy(false);
@@ -131,25 +132,15 @@ export function OnboardingPage() {
           )}
         >
           <label className="field">
-            <span>Имя</span>
-            <input
-              type="text"
-              autoComplete="nickname"
-              {...form.register('displayName')}
-            />
+            <span>Имя в игре</span>
+            <input type="text" autoComplete="nickname" {...form.register('displayName')} />
             {form.formState.errors.displayName ? (
-              <span className="field-error">
-                {form.formState.errors.displayName.message}
-              </span>
+              <span className="field-error">{form.formState.errors.displayName.message}</span>
             ) : null}
           </label>
 
-          <button
-            type="submit"
-            className="btn btn-primary"
-            disabled={mutation.isPending}
-          >
-            {mutation.isPending ? 'Сохраняем…' : 'Продолжить'}
+          <button type="submit" className="btn btn-hero" disabled={mutation.isPending}>
+            {mutation.isPending ? 'Сохраняем…' : 'Вступить в операцию'}
           </button>
         </form>
       </div>

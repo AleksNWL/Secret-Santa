@@ -3,14 +3,15 @@ import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation } from '@tanstack/react-query';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { createGame } from '@/features/games/api';
 import { localInputToIso } from '@/shared/lib/dates';
+import { BrandIcon } from '@/shared/ui/brand-icons';
 import { useToast } from '@/shared/ui/toast-context';
 
 const schema = z
   .object({
-    title: z.string().trim().min(1, 'Укажите название').max(120),
+    title: z.string().trim().min(1, 'Укажи название').max(120),
     description: z.string().max(2000).optional(),
     timezone: z.string().min(1),
     drawAt: z.string().min(1),
@@ -27,7 +28,7 @@ const schema = z
       if (value.budgetMax === undefined) {
         ctx.addIssue({
           code: 'custom',
-          message: 'Укажите максимум',
+          message: 'Укажи максимум',
           path: ['budgetMax'],
         });
       } else if (value.budgetMin > value.budgetMax) {
@@ -41,6 +42,12 @@ const schema = z
   });
 
 type FormValues = z.infer<typeof schema>;
+
+const STEPS = [
+  { title: 'Название праздника', hint: 'Как будет называться ваша операция' },
+  { title: 'Даты', hint: 'Жеребьёвка, подготовка и вручение' },
+  { title: 'Бюджет и правила', hint: 'Последний штрих перед приглашениями' },
+] as const;
 
 export function CreateGamePage() {
   const navigate = useNavigate();
@@ -69,11 +76,12 @@ export function CreateGamePage() {
   });
 
   const budgetType = form.watch('budgetType');
+  const titleWatch = form.watch('title');
 
   const mutation = useMutation({
     mutationFn: createGame,
     onSuccess: (game) => {
-      pushToast({ title: 'Игра создана' });
+      pushToast({ tone: 'success', title: 'Игра создана — зови друзей' });
       navigate(`/games/${game.id}`, { replace: true });
     },
     onError: (error) => {
@@ -96,12 +104,36 @@ export function CreateGamePage() {
   };
 
   return (
-    <section className="hero">
-      <h1>Новая игра</h1>
-      <p className="lede">Шаг {step + 1} из 3</p>
+    <section className="flow-page page-enter">
+      <div className="flow-hero">
+        <BrandIcon name="gift" size={40} />
+        <p className="eyebrow">Подготовка события</p>
+        <h1 className="hub-title">Новая игра</h1>
+        <p className="hub-desc">{STEPS[step].hint}</p>
+      </div>
+
+      <div className="wizard-steps" aria-label="Шаги создания">
+        {STEPS.map((item, index) => (
+          <div
+            key={item.title}
+            className={`wizard-step${index === step ? ' is-active' : ''}${index < step ? ' is-done' : ''}`}
+          >
+            <span className="wizard-step-num">{index + 1}</span>
+            <span className="wizard-step-label">{item.title}</span>
+          </div>
+        ))}
+      </div>
+
+      <div className="create-preview hub-ticket" aria-live="polite">
+        <p className="invite-card-kicker">Черновик приглашения</p>
+        <p className="hub-ticket-code create-preview-title">
+          {titleWatch.trim() || 'Без названия пока'}
+        </p>
+        <p className="muted">Шаг {step + 1} из 3 — приглашение собирается на глазах</p>
+      </div>
 
       <form
-        className="form"
+        className="form flow-panel"
         onSubmit={form.handleSubmit((values) => {
           mutation.mutate({
             title: values.title,
@@ -123,11 +155,11 @@ export function CreateGamePage() {
           <>
             <label className="field">
               <span>Название</span>
-              <input {...form.register('title')} />
+              <input {...form.register('title')} placeholder="Например: Офисный заговор" />
             </label>
             <label className="field">
               <span>Описание</span>
-              <textarea rows={3} {...form.register('description')} />
+              <textarea rows={3} {...form.register('description')} placeholder="По желанию" />
             </label>
             <label className="check">
               <input type="checkbox" {...form.register('organizerPlays')} />
@@ -192,17 +224,17 @@ export function CreateGamePage() {
             >
               Назад
             </button>
-          ) : null}
+          ) : (
+            <Link className="btn btn-tertiary" to="/games">
+              Отмена
+            </Link>
+          )}
           {step < 2 ? (
-            <button type="button" className="btn btn-primary" onClick={next}>
+            <button type="button" className="btn btn-primary" onClick={() => void next()}>
               Далее
             </button>
           ) : (
-            <button
-              type="submit"
-              className="btn btn-primary"
-              disabled={mutation.isPending}
-            >
+            <button type="submit" className="btn btn-hero" disabled={mutation.isPending}>
               {mutation.isPending ? 'Создаём…' : 'Создать игру'}
             </button>
           )}

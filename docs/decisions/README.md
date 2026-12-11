@@ -10,8 +10,8 @@
 | [004](./004-session-auth.md) | Session cookie auth | Proposed |
 | [005](./005-money-minor-units.md) | Деньги в минорных единицах | Accepted |
 | [006](./006-dev-auth-bypass.md) | Local-only Dev Auth | Accepted |
-| [007](./007-visual-concept.md) | Visual concept Masked Holly (white/red/green) | Accepted (current code; to be superseded) |
-| [008](./008-cheeky-editorial-ops.md) | Cheeky Editorial Ops redesign | Proposed |
+| [007](./007-visual-concept.md) | Visual concept Masked Holly (white/red/green) | Superseded by 008 |
+| [008](./008-cheeky-editorial-ops.md) | Cheeky Editorial Ops redesign | Accepted |
 
 Новый ADR: скопируй шаблон ниже, не удаляй старые.
 

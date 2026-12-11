@@ -2,7 +2,9 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useMe } from '@/features/auth/use-me';
 import { listGames } from '@/features/games/api';
-import { formatBudget, formatDateTime } from '@/shared/lib/dates';
+import type { GameListItem, GameStatus } from '@/features/games/types';
+import { formatBudget, formatCountdown, formatDateTime } from '@/shared/lib/dates';
+import { BrandIcon } from '@/shared/ui/brand-icons';
 
 export function GamesPage() {
   const [searchParams] = useSearchParams();
@@ -16,39 +18,46 @@ export function GamesPage() {
   const name = meQuery.data?.displayName ?? 'друг';
   const games = gamesQuery.data ?? [];
   const showingArchived = filter === 'archived';
+  const isEmpty = !gamesQuery.isLoading && games.length === 0;
 
   return (
-    <section className="hero">
-      <div className="page-heading">
-        <div>
-          <h1>Привет, {name}</h1>
-          <p className="lede">
-            {showingArchived
-              ? 'Завершённые и отменённые игры.'
-              : 'Ваши активные игры Тайного Санты.'}
-          </p>
-        </div>
-        <div className="actions" style={{ marginTop: 0 }}>
-          <Link className="btn btn-primary" to="/games/create">
-            Создать игру
-          </Link>
-          <Link className="btn btn-secondary" to="/join">
-            Присоединиться
-          </Link>
-        </div>
-      </div>
+    <section className={`home-page${showingArchived ? ' home-page-archive' : ''}`}>
+      <header className="home-hero">
+        <p className="eyebrow">{showingArchived ? 'Архив миссий' : 'Твои игры'}</p>
+        <h1 className="home-title">
+          {showingArchived ? 'Уже отгремело' : `Привет, ${name}`}
+        </h1>
+        <p className="home-lede">
+          {showingArchived
+            ? 'Завершённые и отменённые игры — без суеты.'
+            : isEmpty
+              ? 'Собери своих. Запусти жеребьёвку. Сохрани интригу.'
+              : 'Ближайшие секреты и то, что ждёт внимания.'}
+        </p>
 
-      <p className="nav" style={{ marginBottom: '1.5rem' }}>
-        <Link to="/games" className={!showingArchived ? 'active' : undefined}>
+        {!showingArchived ? (
+          <div className="home-cta">
+            <Link className="btn btn-hero" to="/games/create">
+              Создать игру
+            </Link>
+            <Link className="btn btn-secondary" to="/join">
+              Есть код
+            </Link>
+          </div>
+        ) : null}
+      </header>
+
+      <nav className="home-tabs" aria-label="Фильтр игр">
+        <Link to="/games" className={!showingArchived ? 'home-tab active' : 'home-tab'}>
           Активные
         </Link>
         <Link
           to="/games?filter=archived"
-          className={showingArchived ? 'active' : undefined}
+          className={showingArchived ? 'home-tab active' : 'home-tab'}
         >
           Завершённые
         </Link>
-      </p>
+      </nav>
 
       {gamesQuery.isLoading ? <p className="lede">Загружаем игры…</p> : null}
 
@@ -56,40 +65,115 @@ export function GamesPage() {
         <p className="status-error">{gamesQuery.error.message}</p>
       ) : null}
 
-      {!gamesQuery.isLoading && games.length === 0 ? (
-        <div className="status-block">
-          <p>
-            {showingArchived
-              ? 'Пока нет завершённых игр.'
-              : 'Пока нет активных игр. Создайте свою или вступите по коду/ссылке.'}
-          </p>
+      {isEmpty && !showingArchived ? <HomeEmptyWelcome /> : null}
+
+      {isEmpty && showingArchived ? (
+        <div className="empty-state">
+          <BrandIcon name="star" size={48} title="Архив пуст" />
+          <p className="empty-state-title">Архив пока молчит</p>
+          <p>Завершённые игры появятся здесь.</p>
+          <Link className="btn btn-secondary" to="/games">
+            К активным
+          </Link>
         </div>
       ) : null}
 
-      <ul className="game-list">
-        {games.map((game) => (
-          <li key={game.id}>
-            <Link className="game-card" to={`/games/${game.id}`}>
-              <div className="game-card-top">
-                <strong>{game.title}</strong>
-                <span className="badge">{statusLabel(game.status)}</span>
-              </div>
-              <p>
-                Жеребьёвка: {formatDateTime(game.drawAt, game.timezone)} ·{' '}
-                {game.memberCount} уч. · {formatBudget(game.budget)}
-              </p>
-              <p className="muted">
-                {game.isOrganizer ? 'Вы организатор' : 'Участник'}
-              </p>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {!isEmpty ? (
+        <ul className="invite-list">
+          {games.map((game) => (
+            <li key={game.id}>
+              <GameInviteCard game={game} archived={showingArchived} />
+            </li>
+          ))}
+        </ul>
+      ) : null}
     </section>
   );
 }
 
-function statusLabel(status: string) {
+function HomeEmptyWelcome() {
+  return (
+    <div className="home-empty">
+      <div className="home-empty-lead">
+        <BrandIcon name="mask" size={56} title="Нет активных игр" />
+        <p className="empty-state-title">Операция ещё не началась</p>
+        <p>
+          Создай игру для компании или вступи по коду — дальше Тайный Санта возьмёт интригу на себя.
+        </p>
+      </div>
+
+      <ol className="home-steps" aria-label="Как это работает">
+        <li>
+          <BrandIcon name="gift" size={28} />
+          <div>
+            <strong>Собери своих</strong>
+            <span>Создай игру и разошли приглашение</span>
+          </div>
+        </li>
+        <li>
+          <BrandIcon name="envelope" size={28} />
+          <div>
+            <strong>Жеребьёвка</strong>
+            <span>Конверты появятся сами — без спойлеров</span>
+          </div>
+        </li>
+        <li>
+          <BrandIcon name="seal" size={28} />
+          <div>
+            <strong>Секрет до праздника</strong>
+            <span>Пожелания, чаты и вручение в одном месте</span>
+          </div>
+        </li>
+      </ol>
+    </div>
+  );
+}
+
+function GameInviteCard({
+  game,
+  archived,
+}: {
+  game: GameListItem;
+  archived: boolean;
+}) {
+  const event = nextEvent(game);
+  const attention = attentionFor(game.status, archived);
+
+  return (
+    <Link
+      className={`invite-card${archived ? ' invite-card-archive' : ''}${attention ? ' invite-card-attention' : ''}`}
+      to={`/games/${game.id}`}
+    >
+      <div className="invite-card-top">
+        <p className="invite-card-kicker">
+          {game.isOrganizer ? 'Ты организатор' : 'Ты в игре'}
+        </p>
+        <span className={`badge${attention ? ' badge-attention' : archived ? ' badge-muted' : ''}`}>
+          {statusLabel(game.status)}
+        </span>
+      </div>
+
+      <h2 className="invite-card-title">{game.title}</h2>
+
+      {!archived && event ? (
+        <p className="invite-card-countdown">
+          <span className="type-numeric invite-card-count">{event.countdown}</span>
+          <span className="invite-card-count-label">{event.label}</span>
+        </p>
+      ) : null}
+
+      <div className="invite-card-meta">
+        <span>{game.memberCount} уч.</span>
+        <span>{formatBudget(game.budget)}</span>
+        <span>{formatDateTime(event?.at ?? game.exchangeAt, game.timezone)}</span>
+      </div>
+
+      {attention ? <p className="invite-card-hint">{attention}</p> : null}
+    </Link>
+  );
+}
+
+function statusLabel(status: GameStatus) {
   switch (status) {
     case 'RECRUITING':
       return 'Набор';
@@ -106,4 +190,35 @@ function statusLabel(status: string) {
     default:
       return status;
   }
+}
+
+function attentionFor(status: GameStatus, archived: boolean): string | null {
+  if (archived) return null;
+  switch (status) {
+    case 'DRAWING':
+      return 'Жеребьёвка уже идёт — загляни';
+    case 'PREPARING':
+      return 'Кажется, у тебя есть секретное письмо';
+    case 'EXCHANGE':
+      return 'Время вручения — не пропусти';
+    case 'RECRUITING':
+      return 'Зови друзей, пока набор открыт';
+    default:
+      return null;
+  }
+}
+
+function nextEvent(game: GameListItem): { at: string; label: string; countdown: string } {
+  const now = Date.now();
+  const pick =
+    game.status === 'EXCHANGE' || game.status === 'COMPLETED' || game.status === 'CANCELLED'
+      ? { at: game.exchangeAt, label: 'к вручению' }
+      : game.status === 'PREPARING'
+        ? { at: game.giftDeadlineAt, label: 'до дедлайна подарка' }
+        : { at: game.drawAt, label: 'до жеребьёвки' };
+
+  return {
+    ...pick,
+    countdown: formatCountdown(pick.at, now),
+  };
 }

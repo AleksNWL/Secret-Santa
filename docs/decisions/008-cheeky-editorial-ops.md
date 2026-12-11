@@ -1,14 +1,14 @@
 # ADR-008 — Visual concept: Cheeky Editorial Ops
 
-- **Status:** Proposed (ожидает approve владельца продукта)
+- **Status:** Accepted
 - **Date:** 2026-12-11
-- **Supersedes:** [ADR-007](./007-visual-concept.md) Masked Holly — после accept и внедрения токенов
+- **Supersedes:** [ADR-007](./007-visual-concept.md) Masked Holly
 
 ## Context
 
-Полный редизайн UI: логотип Cheeky Santa (mask + cherry + cream) не совпадает с белым Masked Holly; глобальный snowfall/lights дают «дешёвый NY-сайт»; композиции экранов однотипны. Phase 0–1 зафиксировали три концепции и hybrid recommendation в [docs/design/art-direction.md](../design/art-direction.md).
+Полный редизайн UI: логотип Cheeky Santa (mask + cherry + cream) не совпадал с белым Masked Holly; глобальный snowfall/lights давали «дешёвый NY-сайт». Владелец продукта подтвердил hybrid recommendation из [docs/design/art-direction.md](../design/art-direction.md).
 
-## Decision (proposed)
+## Decision
 
 **Mood:** «Cheeky Editorial Ops» —
 
@@ -16,22 +16,31 @@
 - **Editorial** — light surfaces (warm cream paper), typography, invite/home  
 - **Playful** — точечные stickers / hero CTA / empty states  
 
-**Palette foundation:** Deep Cherry `#98091F`, Christmas Red `#D51F36`, Warm Cream `#FFF4E6`, Ink `#261D20`; accents Blush / Pine / Gold.
+**Palette foundation (tokens in `apps/web/src/shared/styles/index.css`):**
 
-**Type (proposed):** Unbounded or Golos (display) + Manrope or Onest (UI) — final pick in RD-DS-002.
+| Raw | Hex |
+|-----|-----|
+| Deep Cherry | `#98091F` |
+| Christmas Red | `#D51F36` |
+| Warm Cream | `#FFF4E6` |
+| Ink | `#261D20` |
+| Blush Pink | `#F5C8D5` |
+| Pine Green | `#173D32` |
+| Champagne Gold | `#E4BD78` |
 
-**Motion:** CSS/SVG first; optional `motion` only for reveal if needed.
+Semantic: `background`, `surface`, `surface-elevated`, `primary*`, `secondary`, `accent` (gold), text roles, border, focus, success/warning/error, disabled, overlay.
 
-**Non-goals:** dual design systems; Telegram Mini App; API changes; permanent snowfall.
+**Type:** **Unbounded** (display) + **Manrope** (UI), Cyrillic via Google Fonts. Self-host deferred (OQ-DESIGN-06).
+
+**Motion:** CSS/SVG only (RD-MOTION-001 closed; no `motion` package).
+
+**Defaults:** no global snowfall / festive light strip.
+
+**Non-goals:** dual design systems; Telegram Mini App; API changes.
 
 ## Consequences
 
 + Узнаваемость от лого; сильнее emotional peaks; designer-product feel.  
-− Нужна миграция всех экранов по roadmap; риск scope creep — фазы и gates обязательны.  
-− ADR-007 остаётся описанием **текущего** кода до Phase 2 complete.
-
-## Approve checklist
-
-- [ ] Концепция hybrid принята (или зафиксированы правки)
-- [ ] OQ-DESIGN-01…06 решены или отложены явно
-- [ ] Status → Accepted; progress → Phase 2 RD-DS-001
++ Redesign Phases 0–6 complete — Masked Holly retired as current.  
+− Deferred: OQ-DESIGN-05 (extra mascot poses), OQ-DESIGN-06 (self-host fonts).  
+Closed: OQ-DESIGN-01 chrome RU, OQ-DESIGN-02 fonts, OQ-DESIGN-03 motion lib, OQ-DESIGN-04 nav IA.

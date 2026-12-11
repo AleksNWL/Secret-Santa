@@ -1,9 +1,9 @@
 # Дизайн-система — Cheeky Santa (редизайн)
 
-**Статус:** Proposal (Phase 1) — не внедрять в production до approve art direction  
-**Текущий MVP в коде:** ADR-007 Masked Holly — `apps/web/src/shared/styles/index.css`  
-**Целевой mood:** [art-direction.md](./art-direction.md) — Hybrid «Cheeky Editorial Ops»  
-**После approve:** ADR-008 + Phase 2 implementation
+**Статус:** Accepted — Phase 2–6 complete (tokens → screens → motion → QA)  
+**Код:** `apps/web/src/shared/styles/index.css` (ADR-008)  
+**Mood:** [art-direction.md](./art-direction.md) — Hybrid «Cheeky Editorial Ops»  
+**Motion:** [motion-system.md](./motion-system.md) — CSS/SVG only
 
 ---
 
@@ -41,6 +41,7 @@
 | `--color-primary` | `#D51F36` | `#E84555` | Primary CTA |
 | `--color-primary-hover` | `#BE1A2F` | `#F0626E` | Hover |
 | `--color-primary-pressed` | `#98091F` | `#C6283A` | Active |
+| `--color-primary-ink` | `#FFFFFF` | `#FFF4E6` | Text on primary CTA |
 | `--color-secondary` | `#173D32` | `#2F6B58` | Secondary accent / nav |
 | `--color-accent` | `#E4BD78` | `#E4BD78` | Gold seals, highlights |
 | `--color-accent-soft` | `#F5C8D5` | `#5A3340` | Soft playful |
@@ -61,76 +62,93 @@
 
 ---
 
-## Типографика
+## Типографика (RD-DS-002)
 
-| Role | Font | Size / weight (guide) |
-|------|------|------------------------|
-| Display | Unbounded (или Golos) | clamp 2.5–3.5rem / 700 |
-| Page heading | Unbounded / Manrope | clamp 1.75–2.25rem / 650 |
-| Section heading | Manrope | 1.25–1.4rem / 650 |
-| Body | Manrope / Onest | 1rem / 400–500, lh 1.5 |
-| Body small | same | 0.9rem |
-| Caption | same | 0.75–0.8rem, muted |
-| Label | same | 0.8rem / 600, optional tracking |
-| Button | same | 0.95rem / 600 |
-| Numeric display | tabular-nums | 1.5–2.5rem display for countdown |
+**Решение:** Display = **Unbounded**, UI = **Manrope** (оба с кириллицей).  
+Подключение: Google Fonts (`index.html`). Self-host отложен (OQ-DESIGN-06).
 
-Подключение: Google Fonts или self-host (предпочтительно self-host для prod stability — решить в DS-002).
+| Role | Class / token | Spec |
+|------|---------------|------|
+| Display | `.type-display` / `--text-display` | Unbounded 700, clamp 2.5–3.5rem |
+| Page heading | `.type-page` / `--text-page` | Unbounded 700, clamp 1.75–2.25rem |
+| Section | `.type-section` / `--text-section` | Manrope 600, ~1.2–1.4rem |
+| Body | `.type-body` / `--text-body` | Manrope 400, 1rem / lh 1.5 |
+| Body small | `.type-body-sm` | 0.9rem |
+| Caption | `.type-caption` | 0.78rem muted |
+| Label | `.type-label` | 0.8rem / 600 + tracking |
+| Button | `.type-button` / `.btn` | 0.95rem / 600 |
+| Numeric | `.type-numeric` | Unbounded + `tabular-nums` |
+
+Mapped: `.hero h1` → page; `.brand-hero` → display; `.lede` → body; `.field span` → label; `.eyebrow` → caption.
 
 ---
 
-## Сетка и отступы
+## Сетка и отступы (RD-DS-002)
 
 | Token | Value |
 |-------|-------|
-| `--space-1` … `--space-8` | 4 / 8 / 12 / 16 / 24 / 32 (+ `--space-10` 40, `--space-12` 48) |
-| Content mobile | full + padding 16–20 |
-| Content tablet | max 720 |
-| Content desktop | max 960–1120; dual-column gutters 24–32 |
-| Radius | `--radius-sm` 6 · `--radius-md` 10 · `--radius-lg` 16 · `--radius-pill` только chips |
-| Border | 1.5px default; accent rails 3–4px sparingly |
+| `--space-1` … `--space-12` | 4 / 8 / 12 / 16 / **20** / 24 / 32 / 40 / 48 |
+| `--content-max-sm/md/lg` | 36rem / 45rem / 70rem |
+| `--radius-sm/md/lg/pill` | 6 / 10 / 16 / 999 |
+| `--border-width` | 1.5px |
+| `.app-main` | `min(var(--content-max-md), 100%)`; padding 16→24 from md |
 
 ---
 
 ## Компоненты — миграция
 
-### Сейчас (сохранить поведение, заменить вид)
+### Primitives (RD-DS-003 DONE)
 
-| Primitive | Класс сегодня | Действие |
-|-----------|---------------|----------|
-| Button | `.btn`, `.btn-primary/secondary/danger` | Redesign + variants: tertiary, icon, hero-cta |
-| Field | `.field` | Labels, focus gold/pine, error |
-| Toast | `.toast*` | Hierarchy by tone |
-| Badge | `.badge` | Меньше uppercase spam; status dots |
-| Envelope | `.envelope*` | Seal + multi-step motion |
-| Chat bubble | `.chat-bubble*` | Undercover thread chrome |
-| Theme toggle | `.theme-toggle` | Keep |
-| Avatar editor | `.avatar-editor*` | Align radii/colors |
-| Game card | `.game-card` | → invitation card |
-| Status block | `.status-block` | Не дефолт для всего; surfaces |
+| Primitive | Classes |
+|-----------|---------|
+| Button | `.btn` + `primary` / `secondary` / `tertiary` / `danger` / `icon` / `hero` |
+| Field | `.field`, `.field-invalid`, shared input/textarea/select focus ring |
+| Surface | `.surface`, `.surface-elevated`, `.surface-accent` (`.status-block` alias) |
+| Toast | `.toast` + `error` / `success` (gold rail default) |
+| Badge | `.badge` + `attention` / `success` / `muted` (dot, no uppercase spam) |
+| Avatar | `.avatar` + `sm/md/lg/xl` / `ring`; editor aligned to cream/cherry |
+| Theme toggle | `.theme-toggle` |
+| Game card | `.game-card` (ticket-leaning surface; full invite card later) |
 
-### Добавить в Phase 2–4
+### Brand SVG kit (RD-DS-005)
 
-Countdown, Stepper, Progress, Avatar / AvatarGroup, Tabs, Dialog/Sheet, Skeleton, EmptyState, ErrorState, Icon set (SVG), Seal, Ticket/InviteCard, Nav (bottom + rail), Special CTAs.
+`BrandIcon` — `envelope | seal | gift | tag | star | flake | mask | ribbon`  
+Тоны: `brand` (default) / `ink` / `muted`. CSS classes `.bi-fill|accent|ink|cream`.
 
-### Удалить после миграции
+Wired lightly: auth motif, home empty states. Full envelope motion — Phase 3/5.
 
-- `Snowfall` как global default  
-- `festive-lights` гирлянда  
-- Hardcoded `#f6e27a` bulb colors  
-- Дублирующие inline styles на pages где возможно
+### Добавлено к Phase 6
+
+Countdown, wizard steps, progress, Avatar editor, tabs (home/game-nav), EmptyState, BrandIcon kit, Seal, InviteTicket, bottom nav + rail, hero CTA.
+
+### Удалено в RD-DS-001+
+
+- Global `Snowfall` + `festive-lights`  
+- Dot-grid body pattern / holly greens as default surfaces  
+- Masked Holly as current visual concept (ADR-007 superseded)
+
+### Compat
+
+Compat aliases (`--color-bg-elevated`, `--color-accent-cta`, …) remain only in tokens file for older class names — not a dual DS.
 
 ---
 
-## Навигационные паттерны
+## Навигационные паттерны (RD-DS-004)
 
-См. [art-direction.md](./art-direction.md) § Навигация и [screen-map.md](./screen-map.md).
+| Viewport | Pattern |
+|----------|---------|
+| Mobile (<1024, authed) | Compact topbar + **bottom nav** (Игры / Создать / События / Профиль) |
+| Desktop (≥1024, authed) | **Left rail** (бренд, Игры, Создать, Код, Уведомления, Профиль, theme, legal) |
+| In-game | Sticky **game-nav** tabs: Обзор · Пожелания · Чаты · Конверт · Управление (org) |
+| Guest | Topbar only (бренд + Вход + theme) |
+
+Routes unchanged. Wordmark chrome: «Тайный Санта».
 
 ---
 
 ## Dev preview
 
-**DS-006:** route `/dev/design-system` (только non-prod / `import.meta.env.DEV`) — swatches, type scale, buttons, forms, envelope, empty samples, theme toggle.
+**RD-DS-006 DONE:** `/dev/design-system` при `import.meta.env.DEV` — colors, type, buttons, fields, surfaces, badges, toasts, avatars, BrandIcon grid, empty state, theme toggle. В production route не регистрируется.
 
 ---
 
@@ -148,5 +166,5 @@ Countdown, Stepper, Progress, Avatar / AvatarGroup, Tabs, Dialog/Sheet, Skeleton
 
 | ADR | Статус |
 |-----|--------|
-| [007](../decisions/007-visual-concept.md) | Accepted — текущий код |
-| 008 Cheeky Editorial Ops | Draft after human approve of this proposal |
+| [007](../decisions/007-visual-concept.md) | **Superseded** — Masked Holly (history only) |
+| [008](../decisions/008-cheeky-editorial-ops.md) | **Accepted** — текущий visual concept |

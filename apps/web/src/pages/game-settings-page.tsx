@@ -5,6 +5,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { getGame, updateGame } from '@/features/games/api';
 import { isoToLocalInput, localInputToIso } from '@/shared/lib/dates';
+import { BrandIcon } from '@/shared/ui/brand-icons';
 import { useToast } from '@/shared/ui/toast-context';
 
 const schema = z.object({
@@ -86,22 +87,47 @@ export function GameSettingsPage() {
   }
 
   if (!gameQuery.data?.isOrganizer) {
-    return <p className="status-error">Доступно только организатору</p>;
+    return (
+      <section className="flow-page page-enter">
+        <div className="empty-state">
+          <BrandIcon name="seal" size={40} />
+          <h1 className="empty-state-title">Только для организатора</h1>
+          <Link className="btn btn-secondary" to={`/games/${id}`}>
+            К игре
+          </Link>
+        </div>
+      </section>
+    );
   }
 
   if (gameQuery.data.status !== 'RECRUITING') {
     return (
-      <p className="status-error">
-        После начала жеребьёвки настройки в этой версии ограничены.
-      </p>
+      <section className="flow-page page-enter">
+        <div className="empty-state">
+          <BrandIcon name="seal" size={40} />
+          <h1 className="empty-state-title">Настройки закрыты</h1>
+          <p>
+            После начала жеребьёвки править даты и бюджет в этой версии уже нельзя.
+          </p>
+          <Link className="btn btn-secondary" to={`/games/${id}/manage`}>
+            К управлению
+          </Link>
+        </div>
+      </section>
     );
   }
 
   return (
-    <section className="hero">
-      <h1>Настройки игры</h1>
+    <section className="flow-page page-enter">
+      <div className="flow-hero">
+        <BrandIcon name="ribbon" size={40} />
+        <p className="eyebrow">Пока идёт набор</p>
+        <h1 className="hub-title">Настройки игры</h1>
+        <p className="hub-desc">Меняй, пока приглашения ещё открыты.</p>
+      </div>
+
       <form
-        className="form"
+        className="form flow-panel"
         onSubmit={form.handleSubmit((values) => mutation.mutate(values))}
       >
         <label className="field">
@@ -152,12 +178,12 @@ export function GameSettingsPage() {
         <div className="actions">
           <button
             type="submit"
-            className="btn btn-primary"
+            className="btn btn-hero"
             disabled={mutation.isPending}
           >
-            Сохранить
+            {mutation.isPending ? 'Сохраняем…' : 'Сохранить'}
           </button>
-          <Link className="btn btn-secondary" to={`/games/${id}`}>
+          <Link className="btn btn-tertiary" to={`/games/${id}/manage`}>
             Назад
           </Link>
         </div>

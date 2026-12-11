@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { deleteAccount, logout, logoutAll } from '@/features/auth/api';
 import { meQueryKey } from '@/features/auth/use-me';
+import { BrandIcon } from '@/shared/ui/brand-icons';
 import { useToast } from '@/shared/ui/toast-context';
 
 export function ProfileSettingsPage() {
@@ -33,14 +34,18 @@ export function ProfileSettingsPage() {
   };
 
   return (
-    <section className="hero">
-      <h1>Настройки аккаунта</h1>
-      <p className="lede">
-        Можно выйти из текущей сессии или из всех устройств. Удаление аккаунта
-        пока упрощённое: сессии отзываются, данные профиля анонимизируются.
-      </p>
+    <section className="flow-page page-enter">
+      <div className="flow-hero">
+        <BrandIcon name="ribbon" size={40} />
+        <p className="eyebrow">Безопасность</p>
+        <h1 className="hub-title">Настройки аккаунта</h1>
+        <p className="hub-desc">
+          Выход с устройства или со всех сразу. Удаление обезличивает профиль и
+          отзывает сессии.
+        </p>
+      </div>
 
-      <div className="actions stacked">
+      <div className="flow-panel account-actions">
         <button
           type="button"
           className="btn btn-secondary"
@@ -71,6 +76,9 @@ export function ProfileSettingsPage() {
         >
           {busy === 'delete' ? 'Удаляем…' : 'Удалить аккаунт'}
         </button>
+        <Link className="btn btn-tertiary" to="/profile">
+          К профилю
+        </Link>
       </div>
     </section>
   );

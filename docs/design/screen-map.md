@@ -26,7 +26,7 @@
 | S-PROFILE-SET | Аккаунт | `/profile/settings` | Logout / delete | Утилитарно + ясность | Exists |
 | S-LEGAL-P | Privacy | `/privacy` | Legal | Typography-led, без декора-шума | Exists |
 | S-LEGAL-T | Terms | `/terms` | Legal | Same | Exists |
-| S-DS-PREVIEW | Design system | `/dev/design-system` | Dev only | Phase 2 | Planned |
+| S-DS-PREVIEW | Design system | `/dev/design-system` | Dev only | Tokens + primitives gallery | DONE (DEV) |
 
 Необязательные отдельные pages: draw confirm, gift pickers, share invite — modal / bottom sheet.
 

@@ -3,6 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { getYandexAuthUrl, devLogin } from '@/features/auth/api';
 import { ENABLE_DEV_AUTH } from '@/shared/config/env';
 import { consumeReturnTo, peekReturnTo, saveReturnTo } from '@/shared/lib/return-to';
+import { BrandIcon } from '@/shared/ui/brand-icons';
 import { useToast } from '@/shared/ui/toast-context';
 
 export function AuthPage() {
@@ -42,53 +43,52 @@ export function AuthPage() {
   };
 
   return (
-    <section className="hero auth-hero page-enter">
-      <div className="brand-hero-block">
-        <img
-          className="brand-hero-logo"
-          src="/logo.png"
-          alt="Secret Santa"
-          width={132}
-          height={132}
-        />
-        <p className="brand-hero">Secret Santa</p>
-      </div>
-      <h1 className="auth-title">Новый год ближе, чем кажется</h1>
-      <p className="lede">
-        Соберите друзей, запустите жеребьёвку и откройте конверт — подарки без спойлеров до
-        самого праздника.
-      </p>
+    <section className="auth-stage page-enter">
+      <article className="auth-postcard">
+        <div className="auth-postcard-perforation" aria-hidden />
 
-      <div className="auth-visual" aria-hidden>
-        <div className="envelope envelope-idle envelope-festive">
-          <div className="envelope-flap" />
-          <div className="envelope-body">
-            <span>С Новым годом</span>
-          </div>
+        <div className="auth-postcard-stamp" aria-hidden>
+          <BrandIcon name="seal" size={52} />
         </div>
-      </div>
 
-      <div className="actions">
-        <button type="button" className="btn btn-primary" onClick={startYandex}>
-          Войти через Яндекс ID
-        </button>
-        {ENABLE_DEV_AUTH ? (
-          <button
-            type="button"
-            className="btn btn-secondary"
-            onClick={() => void startDev()}
-            disabled={devBusy}
-          >
-            {devBusy ? 'Входим…' : 'Dev login (local)'}
+        <img
+          className="auth-postcard-logo"
+          src="/logo.png"
+          alt=""
+          width={120}
+          height={120}
+        />
+
+        <p className="auth-postcard-brand">Тайный Санта</p>
+        <h1 className="auth-postcard-title">Псс… секретная операция начинается</h1>
+        <p className="auth-postcard-line">Никому ни слова.</p>
+
+        <div className="auth-postcard-actions">
+          <button type="button" className="btn btn-hero" onClick={startYandex}>
+            Войти через Яндекс ID
           </button>
-        ) : null}
-      </div>
+          {ENABLE_DEV_AUTH ? (
+            <button
+              type="button"
+              className="btn btn-tertiary"
+              onClick={() => void startDev()}
+              disabled={devBusy}
+            >
+              {devBusy ? 'Входим…' : 'Dev login'}
+            </button>
+          ) : null}
+        </div>
 
-      <p className="muted legal-inline">
-        Продолжая, вы принимаете{' '}
-        <Link to="/terms">условия</Link> и{' '}
-        <Link to="/privacy">политику конфиденциальности</Link>.
-      </p>
+        <p className="auth-postcard-legal">
+          Продолжая, принимаешь{' '}
+          <Link to="/terms">условия</Link> и{' '}
+          <Link to="/privacy">конфиденциальность</Link>.
+        </p>
+
+        <div className="auth-postcard-corner" aria-hidden>
+          <BrandIcon name="mask" size={28} tone="muted" />
+        </div>
+      </article>
     </section>
   );
 }

@@ -40,3 +40,15 @@ export function formatBudget(budget: {
   }
   return `${budget.min ?? 0}–${budget.max ?? 0} ${currency}`;
 }
+
+/** Short relative countdown for hub / invite cards. */
+export function formatCountdown(iso: string, now = Date.now()): string {
+  const target = new Date(iso).getTime();
+  if (Number.isNaN(target)) return '—';
+  const diff = target - now;
+  if (diff <= 0) return 'сейчас';
+  const hours = Math.floor(diff / 3_600_000);
+  if (hours < 24) return hours <= 1 ? '1 ч' : `${hours} ч`;
+  const days = Math.floor(hours / 24);
+  return `${days} д`;
+}

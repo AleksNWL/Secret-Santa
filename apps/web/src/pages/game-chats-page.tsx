@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { listConversations } from '@/features/chat/api';
 import { formatDateTime } from '@/shared/lib/dates';
+import { BrandIcon } from '@/shared/ui/brand-icons';
 
 export function GameChatsPage() {
   const { id = '' } = useParams();
@@ -19,53 +20,73 @@ export function GameChatsPage() {
 
   if (query.isError) {
     return (
-      <p className="status-error">
-        {query.error instanceof Error
-          ? query.error.message
-          : 'Не удалось загрузить чаты'}
-      </p>
+      <section className="flow-page page-enter">
+        <div className="empty-state">
+          <BrandIcon name="mask" size={40} />
+          <h1 className="empty-state-title">Чаты недоступны</h1>
+          <p className="status-error">
+            {query.error instanceof Error
+              ? query.error.message
+              : 'Не удалось загрузить чаты'}
+          </p>
+          <Link className="btn btn-secondary" to={`/games/${id}`}>
+            К игре
+          </Link>
+        </div>
+      </section>
     );
   }
 
   const items = query.data?.items ?? [];
 
   return (
-    <section className="hero">
-      <p className="eyebrow">Сообщения</p>
-      <h1>Чаты</h1>
-      <p className="lede">
-        До двух диалогов: с получателем (после открытия конверта) и с вашим
-        Тайным Сантой.
-      </p>
+    <section className="flow-page page-enter">
+      <div className="flow-hero">
+        <BrandIcon name="mask" size={40} />
+        <p className="eyebrow">Тихие переговоры</p>
+        <h1 className="hub-title">Чаты</h1>
+        <p className="hub-desc">
+          До двух диалогов: с получателем (после открытия конверта) и с твоим Тайным
+          Сантой. Личности Санты здесь нет.
+        </p>
+      </div>
 
       {items.length === 0 ? (
-        <p className="muted">
-          Пока нет доступных чатов. Откройте конверт, чтобы писать получателю.
-        </p>
+        <div className="empty-state">
+          <BrandIcon name="envelope" size={40} />
+          <h2 className="empty-state-title">Пока тишина</h2>
+          <p>
+            Открой конверт, чтобы писать получателю. Чат с Сантой появится, когда он
+            сможет отвечать по правилам игры.
+          </p>
+        </div>
       ) : (
-        <ul className="member-list">
+        <ul className="chat-list">
           {items.map((item) => (
             <li key={item.id}>
-              <Link
-                className="game-card"
-                to={`/games/${id}/chats/${item.id}`}
-              >
-                <div className="game-card-top">
-                  <strong>{item.title}</strong>
+              <Link className="chat-card" to={`/games/${id}/chats/${item.id}`}>
+                <div className="chat-card-top">
+                  <div className="chat-card-title-row">
+                    <BrandIcon
+                      name={item.direction === 'my_santa' ? 'mask' : 'gift'}
+                      size={22}
+                    />
+                    <strong>{item.title}</strong>
+                  </div>
                   {item.unreadCount > 0 ? (
-                    <span className="badge">{item.unreadCount}</span>
+                    <span className="badge badge-accent">{item.unreadCount}</span>
                   ) : (
                     <span className="badge">
                       {item.direction === 'my_santa' ? 'Санта' : 'Получатель'}
                     </span>
                   )}
                 </div>
-                <p className="muted">
+                <p className="chat-card-preview">
                   {item.lastMessagePreview
                     ? `${item.lastMessagePreview.fromMe ? 'Вы: ' : ''}${item.lastMessagePreview.body}`
                     : 'Нет сообщений'}
                 </p>
-                <p className="muted">
+                <p className="muted chat-card-time">
                   {formatDateTime(item.updatedAt, 'Europe/Moscow')}
                 </p>
               </Link>
@@ -75,7 +96,7 @@ export function GameChatsPage() {
       )}
 
       <div className="actions">
-        <Link className="btn btn-secondary" to={`/games/${id}`}>
+        <Link className="btn btn-tertiary" to={`/games/${id}`}>
           К игре
         </Link>
       </div>

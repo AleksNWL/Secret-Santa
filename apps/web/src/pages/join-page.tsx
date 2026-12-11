@@ -9,8 +9,9 @@ import {
   previewInviteByCode,
   previewInviteByToken,
 } from '@/features/games/api';
-import { formatBudget, formatDateTime } from '@/shared/lib/dates';
 import { saveReturnTo } from '@/shared/lib/return-to';
+import { BrandIcon } from '@/shared/ui/brand-icons';
+import { InviteTicket } from '@/shared/ui/invite-ticket';
 import { useToast } from '@/shared/ui/toast-context';
 
 export function JoinByTokenPage() {
@@ -58,14 +59,17 @@ export function JoinByTokenPage() {
 
   if (previewQuery.isError || !previewQuery.data) {
     return (
-      <section className="hero">
-        <h1>Приглашение недоступно</h1>
-        <p className="status-error">
-          {previewQuery.error?.message ?? 'Ссылка недействительна'}
-        </p>
-        <Link className="btn btn-secondary" to="/join">
-          Ввести код
-        </Link>
+      <section className="flow-page page-enter">
+        <div className="empty-state">
+          <BrandIcon name="envelope" size={48} />
+          <h1 className="hub-title">Приглашение недоступно</h1>
+          <p className="status-error">
+            {previewQuery.error?.message ?? 'Ссылка недействительна или устарела'}
+          </p>
+          <Link className="btn btn-secondary" to="/join">
+            Ввести код
+          </Link>
+        </div>
       </section>
     );
   }
@@ -74,31 +78,44 @@ export function JoinByTokenPage() {
   const authed = meQuery.isSuccess && Boolean(meQuery.data);
 
   return (
-    <section className="hero">
-      <h1>{invite.title}</h1>
-      <InviteDetails invite={invite} />
-      <div className="actions">
-        {authed ? (
-          <button
-            type="button"
-            className="btn btn-primary"
-            disabled={!invite.canJoin || joinMutation.isPending}
-            onClick={() => joinMutation.mutate()}
-          >
-            {invite.canJoin ? 'Вступить' : 'Вступление недоступно'}
-          </button>
-        ) : (
-          <Link
-            className="btn btn-primary"
-            to={`/auth?return_to=${encodeURIComponent(path)}`}
-          >
-            Войти и вступить
-          </Link>
-        )}
-        <Link className="btn btn-secondary" to="/join">
-          Ввести код
-        </Link>
+    <section className="flow-page page-enter">
+      <div className="flow-hero">
+        <BrandIcon name="envelope" size={40} />
+        <p className="eyebrow">Тебя зовут в игру</p>
+        <h1 className="hub-title">Секретное приглашение</h1>
       </div>
+
+      <InviteTicket
+        invite={invite}
+        actions={
+          <>
+            {authed ? (
+              <button
+                type="button"
+                className="btn btn-hero"
+                disabled={!invite.canJoin || joinMutation.isPending}
+                onClick={() => joinMutation.mutate()}
+              >
+                {invite.canJoin
+                  ? joinMutation.isPending
+                    ? 'Вступаем…'
+                    : 'Вступить'
+                  : 'Вступление недоступно'}
+              </button>
+            ) : (
+              <Link
+                className="btn btn-hero"
+                to={`/auth?return_to=${encodeURIComponent(path)}`}
+              >
+                Войти и вступить
+              </Link>
+            )}
+            <Link className="btn btn-tertiary" to="/join">
+              Ввести код
+            </Link>
+          </>
+        }
+      />
     </section>
   );
 }
@@ -154,11 +171,15 @@ export function JoinByCodePage() {
   const authed = meQuery.isSuccess && Boolean(meQuery.data);
 
   return (
-    <section className="hero">
-      <h1>Присоединиться</h1>
-      <p className="lede">Введите код приглашения от организатора.</p>
+    <section className="flow-page page-enter">
+      <div className="flow-hero">
+        <BrandIcon name="seal" size={40} />
+        <p className="eyebrow">Есть код от друга?</p>
+        <h1 className="hub-title">Присоединиться</h1>
+        <p className="hub-desc">Введи код приглашения — покажем билет до входа.</p>
+      </div>
 
-      <form className="form" onSubmit={onSubmit}>
+      <form className="form flow-panel" onSubmit={onSubmit}>
         <label className="field">
           <span>Код</span>
           <input
@@ -166,6 +187,7 @@ export function JoinByCodePage() {
             onChange={(e) => setCode(e.target.value.toUpperCase())}
             autoComplete="off"
             placeholder="AB12CD"
+            className="code-input"
           />
         </label>
         <button
@@ -173,69 +195,35 @@ export function JoinByCodePage() {
           className="btn btn-primary"
           disabled={previewMutation.isPending}
         >
-          Найти игру
+          {previewMutation.isPending ? 'Ищем…' : 'Найти игру'}
         </button>
       </form>
 
       {invite ? (
-        <div className="stack-gap" style={{ marginTop: '1.5rem' }}>
-          <h2>{invite.title}</h2>
-          <InviteDetails invite={invite} />
-          <div className="actions">
-            {authed ? (
+        <InviteTicket
+          invite={invite}
+          actions={
+            authed ? (
               <button
                 type="button"
-                className="btn btn-primary"
+                className="btn btn-hero"
                 disabled={!invite.canJoin || joinMutation.isPending}
                 onClick={() => joinMutation.mutate(invite.code)}
               >
-                Вступить
+                {joinMutation.isPending ? 'Вступаем…' : 'Вступить'}
               </button>
             ) : (
               <Link
-                className="btn btn-primary"
+                className="btn btn-hero"
                 to={`/auth?return_to=${encodeURIComponent(`/join/${invite.token}`)}`}
                 onClick={() => saveReturnTo(`/join/${invite.token}`)}
               >
                 Войти и вступить
               </Link>
-            )}
-          </div>
-        </div>
+            )
+          }
+        />
       ) : null}
     </section>
-  );
-}
-
-function InviteDetails({
-  invite,
-}: {
-  invite: {
-    organizerName: string;
-    description: string | null;
-    memberCount: number;
-    budget: { type: string; currency: string; min: number | null; max: number | null };
-    drawAt: string;
-    giftDeadlineAt: string;
-    exchangeAt: string;
-    timezone: string;
-    rulesText: string | null;
-    canJoin: boolean;
-  };
-}) {
-  return (
-    <div className="status-block stack-gap">
-      <p>Организатор: {invite.organizerName}</p>
-      {invite.description ? <p>{invite.description}</p> : null}
-      <p>Участников: {invite.memberCount}</p>
-      <p>Бюджет: {formatBudget(invite.budget)}</p>
-      <p>Жеребьёвка: {formatDateTime(invite.drawAt, invite.timezone)}</p>
-      <p>Подготовка до: {formatDateTime(invite.giftDeadlineAt, invite.timezone)}</p>
-      <p>Вручение: {formatDateTime(invite.exchangeAt, invite.timezone)}</p>
-      {invite.rulesText ? <p>Правила: {invite.rulesText}</p> : null}
-      {!invite.canJoin ? (
-        <p className="status-error">Сейчас вступить нельзя</p>
-      ) : null}
-    </div>
   );
 }

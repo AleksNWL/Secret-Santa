@@ -17,6 +17,7 @@ import { LegalPrivacyPage } from '@/pages/legal-privacy-page';
 import { LegalTermsPage } from '@/pages/legal-terms-page';
 import { NotificationsPage } from '@/pages/notifications-page';
 import { OnboardingPage } from '@/pages/onboarding-page';
+import { DesignSystemPage } from '@/pages/design-system-page';
 import { ProfilePage } from '@/pages/profile-page';
 import { ProfileSettingsPage } from '@/pages/profile-settings-page';
 
@@ -35,6 +36,10 @@ export function AppRouter() {
         <Route path="join/:token" element={<JoinByTokenPage />} />
         <Route path="privacy" element={<LegalPrivacyPage />} />
         <Route path="terms" element={<LegalTermsPage />} />
+
+        {import.meta.env.DEV ? (
+          <Route path="dev/design-system" element={<DesignSystemPage />} />
+        ) : null}
 
         <Route element={<RequireAuth />}>
           <Route path="games" element={<GamesPage />} />

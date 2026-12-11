@@ -1,14 +1,26 @@
 # Motion System — Cheeky Santa
 
-**Статус:** Proposal (Phase 1 / детализация в Phase 5)  
-**Стек:** CSS + SVG предпочтительно; `motion` (Framer) — только если CSS не хватает для reveal (решение в RD-MOTION-001)  
-**Обязательно:** `prefers-reduced-motion: reduce` → мгновенные конечные состояния, без обязательной анимации
+**Статус:** Accepted (RD-MOTION-001…003)  
+**Стек:** **CSS + SVG only** — без Framer / `motion` package  
+**Хелпер:** `usePrefersReducedMotion` (`apps/web/src/shared/lib/motion.ts`)  
+**Обязательно:** `prefers-reduced-motion: reduce` → skip ceremony after API, instant dossier
+
+---
+
+## Решение библиотеки (RD-MOTION-001)
+
+| Вариант | Вердикт |
+|---------|---------|
+| CSS / SVG + timers | **Выбрано** — достаточно для envelope sequence; zero bundle |
+| `motion` / Framer | Отклонено для MVP — OQ-DESIGN-03 **closed** |
+
+Reveal уже API-gated и step-based (`idle → loading → seal → ribbon → flap → card`). Polished timings use `--dur-reveal-step` + `--ease-spring`.
 
 ---
 
 ## Принципы
 
-1. Короткие (120–400ms UI; до ~1.2s для reveal sequence).
+1. Короткие (120–400ms UI; ~1.0–1.3s для reveal sequence).
 2. Тактильность > декоративность.
 3. Анимируем смысл (открытие, подтверждение), не всё подряд.
 4. Никаких бесконечных global effects (snowfall out).
@@ -22,29 +34,30 @@
 | Token | Value |
 |-------|-------|
 | `--ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` |
-| `--ease-spring` | soft spring via CSS или motion spring `{ stiffness: 380, damping: 28 }` |
+| `--ease-spring` | `cubic-bezier(0.34, 1.4, 0.64, 1)` |
 | `--dur-fast` | 120ms |
 | `--dur-mid` | 220ms |
 | `--dur-slow` | 400ms |
-| `--dur-reveal-step` | 280–350ms |
+| `--dur-reveal-step` | 320ms |
 
 ---
 
-## Каталог
+## Каталог (внедрено)
 
 | ID | Где | Поведение | Reduced |
 |----|-----|-----------|---------|
-| M-tap | Buttons | Scale 0.97 → 1 / slight Y | Instant color only |
-| M-enter | Pages / sections | Fade + 8–12px Y | Instant show |
-| M-step | Create wizard | Crossfade / slide horizontal | Instant swap |
-| M-badge | Unread | Soft pulse once or rare | Static badge |
+| M-tap | Buttons | Scale / slight Y | Instant color only |
+| M-enter | Pages / sections | Fade + Y | Instant show |
+| M-step | Create wizard | Active step lift / border | Instant swap |
+| M-badge | Unread attention | Soft pulse **once** | Static badge |
 | M-progress | Gift / wishes | Width ease | Jump to value |
 | M-seal | Reveal start | Seal crack / stamp | Hide seal, show content |
 | M-ribbon | Reveal | Untie / slide off | Skip |
-| M-flap | Reveal | Envelope open | Flap opacity down |
+| M-flap | Reveal | Envelope open + body glow | Flap opacity down |
 | M-card-in | Recipient card | Scale+fade settle | Instant |
-| M-sticker | Empty / invite | Occasional pop | Static |
-| M-wobble | Decor only | Very subtle, rare | Off |
+| M-sticker | Invite ticket stamp | Occasional pop | Static |
+| M-toast | Toasts | Slide+fade in | Instant |
+| M-bubble | Chat bubbles | Short fade-up | Instant |
 
 ---
 
@@ -61,16 +74,17 @@
 
 **До API success:** имя получателя не монтируется в DOM.
 
-Ошибки: откат к sealed + toast.  
-Повторный просмотр: короткий version без «сюрприза» или skip to card.
+Ошибки: откат к sealed + toast («Не вышло открыть конверт»).  
+Повторный просмотр: короткий version без «сюрприза» → сразу dossier.
 
 ---
 
-## Что убрать из MVP motion
+## Что убрано из MVP motion
 
 - Global snowfall loop  
 - Header bulb twinkle strip  
-- Continuous logo bob на всех страницах (допустимо редко на auth)
+- Continuous logo bob на всех страницах (допустимо редко на auth)  
+- Infinite badge pulse  
 
 ---
 
@@ -78,4 +92,5 @@
 
 - `transform` / `opacity` only для continuous  
 - SVG seal предпочтительнее canvas/3D  
-- Не ставить Three.js / тяжёлые 3D ради конверта
+- Не ставить Three.js / тяжёлые 3D ради конверта  
+- Нет зависимости `motion` в `apps/web/package.json`

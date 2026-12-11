@@ -2,12 +2,12 @@
 
 ## Направление
 
-**Утверждение ожидается:** Hybrid **Cheeky Editorial Ops**  
+**Утверждено:** Hybrid **Cheeky Editorial Ops**  
 (Christmas Editorial × Santa Undercover × дозированный Playful)
 
-Источник: [art-direction.md](./art-direction.md) · Roadmap: [redesign-roadmap.md](./redesign-roadmap.md)
+Источник: [art-direction.md](./art-direction.md) · Roadmap: [redesign-roadmap.md](./redesign-roadmap.md) · ADR-008
 
-Текущий код всё ещё на ADR-007 Masked Holly до Phase 2.
+Токены в коде (RD-DS-001); primitives/screens — дальше по roadmap.
 
 Избегать: glassmorphism-спам, вечный снег, emoji-коллаж, одинаковые карточки, Inter/purple SaaS, детский cartoon Christmas, dashboard-метрики без смысла.
 
@@ -20,13 +20,11 @@
 5. `prefers-reduced-motion`: reveal без обязательной анимации.
 6. Frontend не доверенный: anonymity на backend.
 
-## Навигация (целевая)
+## Навигация (RD-DS-004)
 
-- Global: home / notifications / profile (+ create/join access).
-- Mobile: bottom nav; Desktop: rail + wide stage.
-- In-game: contextual tabs — Обзор · Пожелания · Чаты · (Управление).
-
-Детали: art-direction § Навигация.
+- Mobile bottom nav: Игры · Создать · События · Профиль.
+- Desktop rail: + Код (join) + legal/theme.
+- In-game tabs: Обзор · Пожелания · Чаты · Конверт · Управление (org).
 
 ## Ключевые сценарии
 
