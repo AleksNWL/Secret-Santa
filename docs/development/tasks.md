@@ -254,31 +254,32 @@
 ### RECIPIENT-001 — Reveal API (no leak before)
 - **Deps:** DRAW-003
 - **Acceptance:** tests that pre-reveal responses omit identity
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RECIPIENT-002 — Envelope UI + motion/reduced-motion
 - **Deps:** RECIPIENT-001
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### RECIPIENT-003 — Recipient profile + wishes view
 - **Deps:** RECIPIENT-001, WISH-006
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### GIFT-001 — Gift timestamps API transitions
 - **Deps:** DRAW-003; OQ-07
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### GIFT-002 — Gift progress UI on hub
 - **Deps:** GIFT-001
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### GIFT-003 — Org progress aggregates (no assignment graph)
 - **Deps:** GIFT-001
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### GIFT-004 — Withdraw-after-draw policy implementation
 - **Deps:** OQ-06 decided; MEMBER-002
-- **Статус:** TODO
+- **Статус:** DONE
+
 
 ---
 

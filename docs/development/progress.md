@@ -1,7 +1,7 @@
 # Progress
 
 **Обновлено:** 2026-12-11  
-**Текущая фаза:** Phase 5 — Draw Engine  
+**Текущая фаза:** Phase 6 — Recipient & Gifts  
 **Статус фазы:** DONE
 
 ## Сводка
@@ -14,32 +14,31 @@
 | 3 Games & Invitations | DONE | 11 / 11 |
 | 4 Wishes | DONE | 6 / 6 |
 | 5 Draw | DONE | 8 / 8 |
-| 6 Recipient & Gifts | TODO | 0 / 7 |
+| 6 Recipient & Gifts | DONE | 7 / 7 |
 | 7 Chat | TODO | 0 / 9 |
 | 8 Notifications & Lifecycle | TODO | 0 / 8 |
 | 9 Polish & Release | TODO | 0 / 8 |
 
 ## Сейчас
 
-- Classic derangement (`crypto.randomInt` + Fisher–Yates, fallback cycle).
-- `POST /games/:id/draw/start` (org) + `GET .../draw/status` (без пар).
-- Транзакция: `FOR UPDATE` → DRAWING → assignments + conversations → invites off → PREPARING.
-- Cron каждую минуту для `drawAt <= now` + n&lt;3 → notify org (dedupe).
-- Hub/manage: CTA «Запустить жеребьёвку»; PREPARING/DRAWING без recipient.
-- OQ-04 → A (персистить DRAWING).
+- `GET/POST /games/:id/recipient` — sealed `{ revealed: false }` до `recipientViewedAt`.
+- Envelope UI + reduced-motion; профиль/wishes/wishlist получателя.
+- `PATCH /games/:id/members/me/gift` — независимые timestamps (OQ-07A).
+- Hub gift progress CTA; manage overview aggregates без assignment graph.
+- Withdraw после draw через `withdrawnAt` (OQ-06).
 
-## Проверки Phase 5
+## Проверки Phase 6
 
-- `pnpm --filter @secret-santa/api test:unit` — OK (6)
-- `pnpm --filter @secret-santa/api test:integration` — OK (2, concurrency)
+- `pnpm --filter @secret-santa/api test` — OK (10: draw + recipient secrecy)
 - `pnpm typecheck` / `lint` / `build` — OK
 
 ## Известные ограничения
 
-- Reveal получателя и gift progress — Phase 6.
-- In-app notification center UI — Phase 8 (записи в БД уже создаются).
-- Chat messages — Phase 7 (Conversation shell создаётся на draw).
+- Org clear для giftGiven/received (короткое окно) — не в MVP UI.
+- Chat / WS — Phase 7.
+- Notification center UI — Phase 8.
 
 ## Следующая задача
 
-**`RECIPIENT-001` — Reveal API (no leak before)** (старт Phase 6) после подтверждения.
+**`CHAT-001` — Conversation model + create on draw** (старт Phase 7) после подтверждения.
+  _(Conversation shell уже создаётся на draw — Phase 7: messages/list/WS.)_

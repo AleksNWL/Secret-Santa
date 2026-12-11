@@ -4,7 +4,11 @@ import type {
   GameHub,
   GameListItem,
   GameMemberItem,
+  GiftProgress,
   InvitePreview,
+  ManageOverview,
+  RecipientState,
+  RecipientWishes,
 } from './types';
 
 export function listGames(filter: 'active' | 'archived' = 'active') {
@@ -65,7 +69,7 @@ export function removeMember(gameId: string, memberId: string) {
 }
 
 export function leaveGame(gameId: string) {
-  return api.post<{ ok: boolean }>(`/games/${gameId}/leave`);
+  return api.post<{ ok: boolean; withdrawn?: boolean }>(`/games/${gameId}/leave`);
 }
 
 export function startDraw(gameId: string) {
@@ -81,4 +85,34 @@ export function getDrawStatus(gameId: string) {
     assignmentCount: number;
     lastFailure: { type: string; createdAt: string } | null;
   }>(`/games/${gameId}/draw/status`);
+}
+
+export function getRecipient(gameId: string) {
+  return api.get<RecipientState>(`/games/${gameId}/recipient`);
+}
+
+export function revealRecipient(gameId: string) {
+  return api.post<Extract<RecipientState, { revealed: true }>>(
+    `/games/${gameId}/recipient/reveal`,
+  );
+}
+
+export function getRecipientWishes(gameId: string) {
+  return api.get<RecipientWishes>(`/games/${gameId}/recipient/wishes`);
+}
+
+export function updateGift(
+  gameId: string,
+  payload: Partial<{
+    giftSelected: boolean;
+    giftReady: boolean;
+    giftGiven: boolean;
+    giftReceived: boolean;
+  }>,
+) {
+  return api.patch<GiftProgress>(`/games/${gameId}/members/me/gift`, payload);
+}
+
+export function getManageOverview(gameId: string) {
+  return api.get<ManageOverview>(`/games/${gameId}/manage/overview`);
 }

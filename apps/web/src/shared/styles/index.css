@@ -339,11 +339,75 @@ body {
   border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
 }
 
+.envelope-scene {
+  text-align: center;
+}
+
+.envelope {
+  position: relative;
+  width: min(280px, 70vw);
+  height: 180px;
+  margin: var(--space-8) auto;
+  perspective: 800px;
+}
+
+.envelope-body {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background:
+    linear-gradient(160deg, #3a2a1f 0%, #241910 60%, #1a120e 100%);
+  border: 1px solid color-mix(in srgb, var(--color-accent-soft) 35%, transparent);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-display);
+  letter-spacing: 0.04em;
+  color: var(--color-accent-soft);
+}
+
+.envelope-flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 55%;
+  transform-origin: top center;
+  background: linear-gradient(180deg, #4a3426 0%, #2c1e16 100%);
+  clip-path: polygon(0 0, 50% 100%, 100% 0);
+  z-index: 2;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.envelope-opening .envelope-flap {
+  transform: rotateX(168deg);
+}
+
+.recipient-name {
+  animation: recipient-reveal 700ms ease both;
+}
+
+@keyframes recipient-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+
+  .envelope-opening .envelope-flap {
+    transform: none;
+    opacity: 0.35;
   }
 }

@@ -75,7 +75,8 @@
 
 См. EC-02. Рекомендация: флаг WITHDRAWN без перераспределения.
 
-**Статус:** OPEN
+**Статус:** CLOSED — **B / WITHDRAWN**  
+`POST /games/:id/leave` после draw ставит `withdrawnAt`, assignments не меняются.
 
 ---
 
@@ -87,7 +88,9 @@
 | B | Все отметки необратимы |
 | C | Все обратимы всегда |
 
-**Статус:** OPEN
+**Статус:** CLOSED — **A**  
+Member может снять `giftSelected`/`giftReady` до `giftGiven`; `giftGiven`/`giftReceived` member не снимает.
+
 
 ---
 

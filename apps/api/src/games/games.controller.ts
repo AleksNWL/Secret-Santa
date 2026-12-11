@@ -54,6 +54,14 @@ export class GamesController {
     return this.games.getHub(id, user.id);
   }
 
+  @Get(':id/manage/overview')
+  manageOverview(
+    @CurrentUser() user: SessionUser,
+    @Param('id', ParseUUIDPipe) id: string,
+  ) {
+    return this.games.getManageOverview(id, user.id);
+  }
+
   @Patch(':id')
   update(
     @CurrentUser() user: SessionUser,

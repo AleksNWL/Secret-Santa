@@ -51,6 +51,11 @@ export type GameHub = {
     displayName: string;
     profileCompleted: boolean;
     hasRevealedRecipient: boolean;
+    giftSelectedAt: string | null;
+    giftReadyAt: string | null;
+    giftGivenAt: string | null;
+    giftReceivedAt: string | null;
+    withdrawnAt: string | null;
   } | null;
   isOrganizer: boolean;
   invitation?: {
@@ -66,6 +71,9 @@ export type GameHub = {
     needsWishes: boolean;
     canLeave: boolean;
     canStartDraw: boolean;
+    canRevealRecipient: boolean;
+    canViewRecipient: boolean;
+    canUpdateGift: boolean;
   };
 };
 
@@ -94,8 +102,82 @@ export type GameMemberItem = {
   displayName: string;
   avatarUrl: string | null;
   profileCompleted: boolean;
+  hasRevealedRecipient?: boolean;
+  giftSelected?: boolean;
+  giftReady?: boolean;
+  giftGiven?: boolean;
+  giftReceived?: boolean;
+  withdrawn?: boolean;
   leftAt: string | null;
   createdAt: string;
+};
+
+export type RecipientSealed = { revealed: false };
+
+export type RecipientOpen = {
+  revealed: true;
+  revealedAt: string;
+  recipient: {
+    displayName: string;
+    avatarUrl: string | null;
+    wishes: string | null;
+    antiWishes: string | null;
+    profileCompleted: boolean;
+    withdrawn: boolean;
+  };
+};
+
+export type RecipientState = RecipientSealed | RecipientOpen;
+
+export type RecipientWishes = {
+  recipient: {
+    displayName: string;
+    avatarUrl: string | null;
+  };
+  wishes: string | null;
+  antiWishes: string | null;
+  wishlist: Array<{
+    id: string;
+    title: string;
+    url: string | null;
+    approximatePrice: number | null;
+    comment: string | null;
+    priority: number;
+  }>;
+};
+
+export type GiftProgress = {
+  giftSelectedAt: string | null;
+  giftReadyAt: string | null;
+  giftGivenAt: string | null;
+  giftReceivedAt: string | null;
+};
+
+export type ManageOverview = {
+  aggregate: {
+    members: number;
+    playing: number;
+    wishesFilled: number;
+    revealed: number;
+    giftSelected: number;
+    giftReady: number;
+    giftGiven: number;
+    giftReceived: number;
+    withdrawn: number;
+  };
+  members: Array<{
+    id: string;
+    displayName: string;
+    role: 'ORGANIZER' | 'PARTICIPANT';
+    isPlaying: boolean;
+    profileCompleted: boolean;
+    hasRevealedRecipient: boolean;
+    giftSelected: boolean;
+    giftReady: boolean;
+    giftGiven: boolean;
+    giftReceived: boolean;
+    withdrawn: boolean;
+  }>;
 };
 
 export type CreateGamePayload = {

@@ -1,6 +1,11 @@
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { getGame, getInvitation, leaveGame } from '@/features/games/api';
+import {
+  getGame,
+  getInvitation,
+  leaveGame,
+  updateGift,
+} from '@/features/games/api';
 import { formatBudget, formatDateTime } from '@/shared/lib/dates';
 import { useToast } from '@/shared/ui/toast-context';
 
@@ -24,15 +29,43 @@ export function GameHubPage() {
 
   const leaveMutation = useMutation({
     mutationFn: () => leaveGame(id),
-    onSuccess: async () => {
+    onSuccess: async (result) => {
       await queryClient.invalidateQueries({ queryKey: ['games'] });
-      pushToast({ title: 'Вы вышли из игры' });
-      navigate('/games');
+      pushToast({
+        title: result.withdrawn
+          ? 'Вы вышли после жеребьёвки (назначение сохранено)'
+          : 'Вы вышли из игры',
+      });
+      if (!result.withdrawn) {
+        navigate('/games');
+      } else {
+        await queryClient.invalidateQueries({ queryKey: ['games', id] });
+      }
     },
     onError: (error) => {
       pushToast({
         tone: 'error',
         title: 'Не удалось выйти',
+        description: error instanceof Error ? error.message : 'Unknown error',
+      });
+    },
+  });
+
+  const giftMutation = useMutation({
+    mutationFn: (payload: {
+      giftSelected?: boolean;
+      giftReady?: boolean;
+      giftGiven?: boolean;
+      giftReceived?: boolean;
+    }) => updateGift(id, payload),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['games', id] });
+      pushToast({ title: 'Прогресс обновлён' });
+    },
+    onError: (error) => {
+      pushToast({
+        tone: 'error',
+        title: 'Не удалось обновить подарок',
         description: error instanceof Error ? error.message : 'Unknown error',
       });
     },
@@ -52,6 +85,7 @@ export function GameHubPage() {
 
   const game = gameQuery.data;
   const invite = inviteQuery.data;
+  const me = game.myMembership;
 
   const copy = async (value: string, label: string) => {
     try {
@@ -103,18 +137,86 @@ export function GameHubPage() {
         {game.cta.needsWishes ? (
           <p className="status-error">Заполните пожелания — Санте будет проще.</p>
         ) : null}
-        {game.myMembership?.profileCompleted ? (
+        {me?.profileCompleted ? (
           <p className="status-ok">Ваша анкета сохранена.</p>
+        ) : null}
+        {me?.withdrawnAt ? (
+          <p className="status-error">
+            Вы вышли после жеребьёвки. Назначение сохранено.
+          </p>
         ) : null}
         {game.status === 'DRAWING' ? (
           <p className="status-ok">Идёт жеребьёвка — подождите немного.</p>
         ) : null}
-        {game.status === 'PREPARING' ? (
+        {game.status === 'PREPARING' && !me?.hasRevealedRecipient ? (
           <p className="status-ok">
-            Жеребьёвка завершена. Получателя можно будет открыть на следующем шаге.
+            Жеребьёвка завершена. Откройте конверт, чтобы узнать получателя.
           </p>
         ) : null}
+        {me?.hasRevealedRecipient ? (
+          <p className="status-ok">Получатель уже открыт.</p>
+        ) : null}
       </div>
+
+      {game.cta.canUpdateGift && me ? (
+        <div className="status-block stack-gap">
+          <p>
+            <strong>Мой подарок</strong>
+          </p>
+          <p className="muted">
+            {[
+              me.giftSelectedAt ? 'выбран' : null,
+              me.giftReadyAt ? 'готов' : null,
+              me.giftGivenAt ? 'вручён' : null,
+              me.giftReceivedAt ? 'свой получен' : null,
+            ]
+              .filter(Boolean)
+              .join(' · ') || 'ещё без отметок'}
+          </p>
+          <div className="actions" style={{ marginTop: 0 }}>
+            {!me.giftSelectedAt ? (
+              <button
+                type="button"
+                className="btn btn-secondary"
+                disabled={giftMutation.isPending}
+                onClick={() => giftMutation.mutate({ giftSelected: true })}
+              >
+                Выбрал
+              </button>
+            ) : null}
+            {!me.giftReadyAt ? (
+              <button
+                type="button"
+                className="btn btn-secondary"
+                disabled={giftMutation.isPending}
+                onClick={() => giftMutation.mutate({ giftReady: true })}
+              >
+                Готов
+              </button>
+            ) : null}
+            {!me.giftGivenAt ? (
+              <button
+                type="button"
+                className="btn btn-secondary"
+                disabled={giftMutation.isPending}
+                onClick={() => giftMutation.mutate({ giftGiven: true })}
+              >
+                Подарил
+              </button>
+            ) : null}
+            {!me.giftReceivedAt ? (
+              <button
+                type="button"
+                className="btn btn-secondary"
+                disabled={giftMutation.isPending}
+                onClick={() => giftMutation.mutate({ giftReceived: true })}
+              >
+                Получил
+              </button>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
 
       {game.isOrganizer && invite ? (
         <div className="status-block stack-gap">
@@ -146,13 +248,23 @@ export function GameHubPage() {
       ) : null}
 
       <div className="actions">
+        {game.cta.canRevealRecipient ? (
+          <Link className="btn btn-primary" to={`/games/${id}/recipient`}>
+            Открыть конверт
+          </Link>
+        ) : null}
+        {game.cta.canViewRecipient ? (
+          <Link className="btn btn-primary" to={`/games/${id}/recipient`}>
+            Мой получатель
+          </Link>
+        ) : null}
         {game.cta.canStartDraw ? (
           <Link className="btn btn-primary" to={`/games/${id}/manage`}>
             Запустить жеребьёвку
           </Link>
         ) : null}
         {game.cta.canFillWishes ? (
-          <Link className="btn btn-primary" to={`/games/${id}/wishes`}>
+          <Link className="btn btn-secondary" to={`/games/${id}/wishes`}>
             {game.cta.needsWishes ? 'Заполнить пожелания' : 'Мои пожелания'}
           </Link>
         ) : null}
@@ -171,7 +283,19 @@ export function GameHubPage() {
             type="button"
             className="btn btn-danger"
             disabled={leaveMutation.isPending}
-            onClick={() => leaveMutation.mutate()}
+            onClick={() => {
+              const afterDraw =
+                game.status === 'PREPARING' || game.status === 'EXCHANGE';
+              if (
+                window.confirm(
+                  afterDraw
+                    ? 'Выйти после жеребьёвки? Назначение сохранится, перераспределения не будет.'
+                    : 'Выйти из игры?',
+                )
+              ) {
+                leaveMutation.mutate();
+              }
+            }}
           >
             Выйти из игры
           </button>

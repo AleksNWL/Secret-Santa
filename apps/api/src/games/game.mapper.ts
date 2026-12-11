@@ -31,6 +31,12 @@ export function mapMemberPublic(member: MemberWithUser) {
     displayName: member.displayName,
     avatarUrl: member.user.avatarUrl,
     profileCompleted: Boolean(member.profileCompletedAt),
+    hasRevealedRecipient: Boolean(member.recipientViewedAt),
+    giftSelected: Boolean(member.giftSelectedAt),
+    giftReady: Boolean(member.giftReadyAt),
+    giftGiven: Boolean(member.giftGivenAt),
+    giftReceived: Boolean(member.giftReceivedAt),
+    withdrawn: Boolean(member.withdrawnAt),
     leftAt: member.leftAt,
     createdAt: member.createdAt,
   };
@@ -51,6 +57,7 @@ export function mapMyMembership(member: GameMember | null) {
     giftReadyAt: member.giftReadyAt,
     giftGivenAt: member.giftGivenAt,
     giftReceivedAt: member.giftReceivedAt,
+    withdrawnAt: member.withdrawnAt,
   };
 }
 
@@ -139,11 +146,36 @@ export function mapGameHub(input: {
       canLeave:
         membership.role !== MemberRole.ORGANIZER &&
         !membership.leftAt &&
-        game.status === GameStatus.RECRUITING,
+        !membership.withdrawnAt &&
+        (game.status === GameStatus.RECRUITING ||
+          game.status === GameStatus.PREPARING ||
+          game.status === GameStatus.EXCHANGE),
       canStartDraw:
         isOrganizer &&
         game.status === GameStatus.RECRUITING &&
         playingCount >= 3,
+      canRevealRecipient:
+        Boolean(membership.isPlaying) &&
+        !membership.leftAt &&
+        !membership.withdrawnAt &&
+        !membership.recipientViewedAt &&
+        (game.status === GameStatus.PREPARING ||
+          game.status === GameStatus.EXCHANGE ||
+          game.status === GameStatus.COMPLETED),
+      canViewRecipient:
+        Boolean(membership.isPlaying) &&
+        !membership.leftAt &&
+        Boolean(membership.recipientViewedAt) &&
+        (game.status === GameStatus.PREPARING ||
+          game.status === GameStatus.EXCHANGE ||
+          game.status === GameStatus.COMPLETED),
+      canUpdateGift:
+        Boolean(membership.isPlaying) &&
+        !membership.leftAt &&
+        !membership.withdrawnAt &&
+        Boolean(membership.recipientViewedAt) &&
+        (game.status === GameStatus.PREPARING ||
+          game.status === GameStatus.EXCHANGE),
     },
   };
 }

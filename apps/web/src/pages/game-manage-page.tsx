@@ -4,7 +4,7 @@ import {
   cancelGame,
   getGame,
   getInvitation,
-  listMembers,
+  getManageOverview,
   removeMember,
   startDraw,
 } from '@/features/games/api';
@@ -22,22 +22,22 @@ export function GameManagePage() {
     enabled: Boolean(id),
   });
 
-  const membersQuery = useQuery({
-    queryKey: ['games', id, 'members'],
-    queryFn: () => listMembers(id),
-    enabled: Boolean(id),
+  const overviewQuery = useQuery({
+    queryKey: ['games', id, 'manage', 'overview'],
+    queryFn: () => getManageOverview(id),
+    enabled: Boolean(id) && Boolean(gameQuery.data?.isOrganizer),
   });
 
   const inviteQuery = useQuery({
     queryKey: ['games', id, 'invitation'],
     queryFn: () => getInvitation(id),
-    enabled: Boolean(id),
+    enabled: Boolean(id) && gameQuery.data?.status === 'RECRUITING',
   });
 
   const invalidate = async () => {
     await Promise.all([
       queryClient.invalidateQueries({ queryKey: ['games', id] }),
-      queryClient.invalidateQueries({ queryKey: ['games', id, 'members'] }),
+      queryClient.invalidateQueries({ queryKey: ['games', id, 'manage'] }),
       queryClient.invalidateQueries({ queryKey: ['games'] }),
     ]);
   };
@@ -89,7 +89,7 @@ export function GameManagePage() {
     },
   });
 
-  if (gameQuery.isLoading || membersQuery.isLoading) {
+  if (gameQuery.isLoading || overviewQuery.isLoading) {
     return <p className="lede">Загружаем панель…</p>;
   }
 
@@ -98,17 +98,42 @@ export function GameManagePage() {
   }
 
   const game = gameQuery.data;
-  const members = membersQuery.data?.items ?? [];
+  const overview = overviewQuery.data;
+  const members = overview?.members ?? [];
+  const agg = overview?.aggregate;
   const invite = inviteQuery.data;
 
   return (
     <section className="hero">
       <h1>Управление</h1>
-      <p className="lede">
-        {game.title} · участников {members.length} · играют{' '}
-        {members.filter((m) => m.isPlaying).length} · анкеты{' '}
-        {game.counts.wishesFilled}/{game.counts.playing}
-      </p>
+      <p className="lede">{game.title}</p>
+
+      {agg ? (
+        <div className="status-block stack-gap">
+          <p>
+            Участники: <strong>{agg.members}</strong> · играют:{' '}
+            <strong>{agg.playing}</strong> · анкеты:{' '}
+            <strong>
+              {agg.wishesFilled}/{agg.playing}
+            </strong>
+          </p>
+          <p>
+            Открыли получателя: <strong>{agg.revealed}</strong> · выбрали подарок:{' '}
+            <strong>{agg.giftSelected}</strong> · готово:{' '}
+            <strong>{agg.giftReady}</strong>
+          </p>
+          <p>
+            Вручили: <strong>{agg.giftGiven}</strong> · получили:{' '}
+            <strong>{agg.giftReceived}</strong>
+            {agg.withdrawn ? (
+              <>
+                {' '}
+                · вышли после жеребьёвки: <strong>{agg.withdrawn}</strong>
+              </>
+            ) : null}
+          </p>
+        </div>
+      ) : null}
 
       {invite ? (
         <div className="status-block stack-gap">
@@ -133,7 +158,13 @@ export function GameManagePage() {
               <p className="muted">
                 {member.role === 'ORGANIZER' ? 'Организатор' : 'Участник'}
                 {member.isPlaying ? '' : ' · не играет'}
-                {member.profileCompleted ? ' · анкета есть' : ' · анкета пуста'}
+                {member.profileCompleted ? ' · анкета' : ' · без анкеты'}
+                {member.hasRevealedRecipient ? ' · открыл' : ''}
+                {member.giftSelected ? ' · выбрал' : ''}
+                {member.giftReady ? ' · готов' : ''}
+                {member.giftGiven ? ' · вручил' : ''}
+                {member.giftReceived ? ' · получил' : ''}
+                {member.withdrawn ? ' · вышел' : ''}
               </p>
             </div>
             {member.role !== 'ORGANIZER' && game.status === 'RECRUITING' ? (

@@ -267,6 +267,59 @@ export class GamesService {
     return this.getHub(gameId, userId);
   }
 
+  /** Org progress aggregates — never assignment pairs (BR-ORG-01). */
+  async getManageOverview(gameId: string, userId: string) {
+    await this.access.requireOrganizer(gameId, userId);
+
+    const members = await this.prisma.gameMember.findMany({
+      where: { gameId, leftAt: null },
+      orderBy: [{ role: 'asc' }, { createdAt: 'asc' }],
+      select: {
+        id: true,
+        displayName: true,
+        role: true,
+        isPlaying: true,
+        profileCompletedAt: true,
+        recipientViewedAt: true,
+        giftSelectedAt: true,
+        giftReadyAt: true,
+        giftGivenAt: true,
+        giftReceivedAt: true,
+        withdrawnAt: true,
+      },
+    });
+
+    const playing = members.filter((m) => m.isPlaying);
+    const aggregate = {
+      members: members.length,
+      playing: playing.length,
+      wishesFilled: playing.filter((m) => m.profileCompletedAt).length,
+      revealed: playing.filter((m) => m.recipientViewedAt).length,
+      giftSelected: playing.filter((m) => m.giftSelectedAt).length,
+      giftReady: playing.filter((m) => m.giftReadyAt).length,
+      giftGiven: playing.filter((m) => m.giftGivenAt).length,
+      giftReceived: playing.filter((m) => m.giftReceivedAt).length,
+      withdrawn: playing.filter((m) => m.withdrawnAt).length,
+    };
+
+    return {
+      aggregate,
+      members: members.map((m) => ({
+        id: m.id,
+        displayName: m.displayName,
+        role: m.role,
+        isPlaying: m.isPlaying,
+        profileCompleted: Boolean(m.profileCompletedAt),
+        hasRevealedRecipient: Boolean(m.recipientViewedAt),
+        giftSelected: Boolean(m.giftSelectedAt),
+        giftReady: Boolean(m.giftReadyAt),
+        giftGiven: Boolean(m.giftGivenAt),
+        giftReceived: Boolean(m.giftReceivedAt),
+        withdrawn: Boolean(m.withdrawnAt),
+      })),
+    };
+  }
+
   async cancel(gameId: string, userId: string) {
     const { game } = await this.access.requireOrganizer(gameId, userId);
     if (game.status !== GameStatus.RECRUITING) {
