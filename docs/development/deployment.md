@@ -47,6 +47,22 @@ API container внутри слушает `3000`, наружу пробрасы�
 - Одна реплика API в MVP (scheduler later)
 - HTTPS termination на nginx в production
 
+## VPS рядом с Visitly (рекомендуемый prod)
+
+На `80.93.61.241` порты **80/443** уже заняты `visitly_nginx`. Не поднимай `docker-compose.prod.yml` с сервисом `proxy`.
+
+```bash
+# /opt/secret-santa
+cp .env.example .env   # NODE_ENV=production, WEB_ORIGIN, Yandex, VITE_*
+docker compose -f docker-compose.vps.yml up -d --build
+```
+
+- Контейнеры `secret-santa-api` / `secret-santa-web` в сети `visitly_public`.
+- Drop-in: `deploy/nginx.santa.visitly-dropin.conf` → `/opt/visitly/nginx/santa.conf`, mount в Visitly compose как `smartcity.conf`.
+- TLS: расширить существующий cert `visitly.ru` доменами `santa.visitly.org` + `api.santa.visitly.org` (webroot ACME).
+
+См. [launch-checklist.md](./launch-checklist.md).
+
 ## Не в MVP
 
 Kubernetes, сложный service mesh, обязательный Redis.

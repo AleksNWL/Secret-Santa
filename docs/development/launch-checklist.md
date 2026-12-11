@@ -19,12 +19,21 @@
 
 ## Deploy
 
+**На VPS с Visitly** (общий `:80/:443` — не поднимать свой proxy):
+
 ```bash
-cp .env.example .env   # затем заполнить prod значения
-docker compose -f docker-compose.prod.yml up -d --build
+cp .env.example .env   # prod: NODE_ENV=production, WEB_ORIGIN, Yandex, VITE_*
+docker compose -f docker-compose.vps.yml up -d --build
+# drop-in: deploy/nginx.santa.visitly-dropin.conf → visitly_nginx conf.d/santa.conf
+# TLS: expand visitly.ru cert with santa.visitly.org + api.santa.visitly.org
 ```
 
-Или: `docker compose up -d --build` + reverse-proxy `deploy/nginx.santa.conf`.
+**Standalone** (свободные 80/443):
+
+```bash
+docker compose -f docker-compose.prod.yml up -d --build
+# или: compose без proxy + deploy/nginx.santa.conf
+```
 
 ## Smoke (prod-like)
 
