@@ -8,6 +8,7 @@
 | [002](./002-modular-monolith.md) | Модульный монолит | Proposed |
 | [003](./003-classic-derangement.md) | Классическая жеребьёвка | Accepted (из брифа) |
 | [004](./004-session-auth.md) | Session cookie auth | Proposed |
+| [005](./005-money-minor-units.md) | Деньги в минорных единицах | Accepted |
 
 Новый ADR: скопируй шаблон ниже, не удаляй старые.
 

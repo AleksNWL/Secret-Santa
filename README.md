@@ -4,25 +4,55 @@
 
 ## Статус
 
-**Phase 0 — Product & Architecture.** Документация подготовлена. Реализация приложения ещё не начата.
+**Phase 1 — Project Foundation** завершена. Далее — Phase 2 (Auth & Profile).
 
 ## Документация
 
-Начните с [docs/README.md](./docs/README.md).
+- [docs/README.md](./docs/README.md)
+- Для AI-агентов: [AGENTS.md](./AGENTS.md)
 
-Для AI-агентов: [AGENTS.md](./AGENTS.md).
-
-## Стек (предложение)
+## Стек
 
 - **Frontend:** React, TypeScript, Vite, TanStack Query, Tailwind  
-- **Backend:** NestJS, PostgreSQL, Prisma, REST (+ Socket.IO по решению)  
-- **Auth:** Яндекс ID  
+- **Backend:** NestJS, PostgreSQL, Prisma, REST  
+- **Auth (Phase 2):** Яндекс ID  
 
-Подробности: [docs/architecture/tech-stack.md](./docs/architecture/tech-stack.md).
+## Быстрый старт (local)
 
-## Локальный запуск
+Требования: Node 20+, pnpm 9, Docker.
 
-Появится после Phase 1 (`FOUNDATION-*`).
+```bash
+cp .env.example .env
+pnpm install
+pnpm docker:db          # PostgreSQL на localhost:55432
+pnpm db:migrate         # Prisma migrate
+pnpm dev                # API :3100 + Web :5173
+```
+
+Проверка API:
+
+```bash
+curl http://localhost:3100/health
+```
+
+Полезные скрипты:
+
+| Script | Описание |
+|--------|----------|
+| `pnpm dev` | API + Web |
+| `pnpm typecheck` / `pnpm lint` / `pnpm build` | Проверки |
+| `pnpm docker:db` | Только Postgres |
+| `pnpm docker:up` | Полный compose (db + api + web) |
+
+Порты по умолчанию выбраны так, чтобы реже конфликтовать с другими локальными сервисами: **API 3100**, **Postgres 55432**, **Web 5173**.
+
+## Структура
+
+```text
+apps/api   NestJS + Prisma
+apps/web   React + Vite
+docs/      Источник истины
+```
 
 ## Лицензия
 

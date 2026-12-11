@@ -1,0 +1,29 @@
+{
+  "name": "secret-santa",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "pnpm -r --parallel --filter @secret-santa/api --filter @secret-santa/web run dev",
+    "dev:api": "pnpm --filter @secret-santa/api dev",
+    "dev:web": "pnpm --filter @secret-santa/web dev",
+    "build": "pnpm -r --filter @secret-santa/api --filter @secret-santa/web run build",
+    "typecheck": "pnpm -r --filter @secret-santa/api --filter @secret-santa/web run typecheck",
+    "lint": "pnpm -r --filter @secret-santa/api --filter @secret-santa/web run lint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:generate": "pnpm --filter @secret-santa/api prisma:generate",
+    "db:migrate": "pnpm --filter @secret-santa/api prisma:migrate",
+    "db:migrate:deploy": "pnpm --filter @secret-santa/api prisma:migrate:deploy",
+    "docker:up": "docker compose up -d --build",
+    "docker:db": "docker compose -f docker-compose.dev.yml up -d",
+    "docker:down": "docker compose down",
+    "docker:logs": "docker compose logs -f"
+  },
+  "devDependencies": {
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2"
+  }
+}

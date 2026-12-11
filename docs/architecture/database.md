@@ -75,7 +75,7 @@ DrawAssignment 1──1 Conversation (giver→receiver direction)
 | giftDeadlineAt | timestamptz | |
 | exchangeAt | timestamptz | |
 | budgetType | enum | FIXED \| RANGE |
-| budgetMin / budgetMax | int? | копейки или рубли×100 — зафиксировать в ADR |
+| budgetMin / budgetMax | int? | минорные единицы (копейки для RUB) — [ADR-005](../decisions/005-money-minor-units.md) |
 | currency | text | `RUB` |
 | rulesText | text? | |
 | drawStartedAt / drawCompletedAt | timestamptz? | |

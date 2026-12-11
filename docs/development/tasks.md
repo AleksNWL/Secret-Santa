@@ -15,7 +15,7 @@
 - **Scope:** product/, architecture/, design/, development/, decisions/, README, AGENTS, cursor rules
 - **Не входит:** код приложения, зависимости, миграции
 - **Критерии:** структура создана; OQ зафиксированы; roadmap+tasks есть
-- **Статус:** REVIEW
+- **Статус:** DONE
 
 ---
 
@@ -28,7 +28,7 @@
 - **Не входит:** бизнес-фичи, OAuth
 - **Acceptance:** репозиторий открывается; web/api стартуют stub; typecheck scripts есть
 - **Checks:** install, typecheck stub
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### FOUNDATION-002 — NestJS API bootstrap
 - **Цель:** Базовый NestJS app + config validation
@@ -36,7 +36,7 @@
 - **Scope:** app module, Zod/env validation, global exception filter, logger
 - **Не входит:** доменные модули
 - **Acceptance:** `/health` 200; неверный env → fail fast
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### FOUNDATION-003 — Vite React bootstrap
 - **Цель:** React+TS+Vite+Router+Tailwind skeleton
@@ -44,7 +44,7 @@
 - **Scope:** routing shell, query client provider, design tokens placeholder
 - **Не входит:** финальный UI
 - **Acceptance:** пустая страница рендерится; build проходит
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### FOUNDATION-004 — PostgreSQL + Prisma
 - **Цель:** БД в Compose + Prisma init
@@ -52,32 +52,32 @@
 - **Scope:** docker postgres, prisma schema stub, migrate deploy script
 - **Не входит:** полная финальная схема всех модулей сразу (можно наращивать) — **минимум User-ready path**
 - **Acceptance:** migrate up на чистой БД
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### FOUNDATION-005 — Docker Compose dev stack
 - **Цель:** One-command local stack
 - **Deps:** FOUNDATION-002, FOUNDATION-003, FOUNDATION-004
 - **Scope:** api, web, db services; docs in deployment.md
 - **Acceptance:** `compose up` поднимает сервисы
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### FOUNDATION-006 — Shared API client & error UX baseline
 - **Цель:** Fetch wrapper + error/toast conventions
 - **Deps:** FOUNDATION-003
 - **Scope:** credentials/cookies client; typed error mapping
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### FOUNDATION-007 — Lint / format / CI skeleton
 - **Цель:** ESLint, Prettier, basic CI workflow
 - **Deps:** FOUNDATION-001
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### FOUNDATION-008 — Prisma schema baseline for auth+games core
 - **Цель:** Зафиксировать начальную схему User/AuthIdentity/Session/Game/Member/Invitation
 - **Deps:** FOUNDATION-004
 - **Scope:** migrations; indexes/uniques from database.md (core)
 - **Не входит:** chat/draw tables (можно в следующих фазах)
-- **Статус:** TODO
+- **Статус:** DONE
 
 ---
 

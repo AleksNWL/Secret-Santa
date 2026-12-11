@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+:root {
+  --color-bg: #1a1410;
+  --color-bg-elevated: #261c16;
+  --color-ink: #f6efe6;
+  --color-ink-muted: #cbbba8;
+  --color-accent: #c45c26;
+  --color-accent-soft: #e8a47a;
+  --color-ok: #6f9e6b;
+  --color-error: #d4655a;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: "Avenir Next", "Segoe UI", sans-serif;
+  --radius-md: 12px;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--color-ink);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #3a2418 0%, transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, #2a1a28 0%, transparent 50%),
+    var(--color-bg);
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  padding: var(--space-4) var(--space-6);
+  border-bottom: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
+}
+
+.brand {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  letter-spacing: 0.02em;
+}
+
+.app-main {
+  flex: 1;
+  width: min(720px, 100%);
+  margin: 0 auto;
+  padding: var(--space-8) var(--space-6);
+}
+
+.hero h1 {
+  margin: 0 0 var(--space-4);
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.lede {
+  margin: 0 0 var(--space-6);
+  color: var(--color-ink-muted);
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.status-block {
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-bg-elevated) 90%, black);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+}
+
+.status-ok {
+  margin: 0;
+  color: var(--color-ok);
+}
+
+.status-error {
+  margin: 0;
+  color: var(--color-error);
+}
+
+.toast-viewport {
+  position: fixed;
+  right: var(--space-4);
+  bottom: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  z-index: 50;
+  width: min(360px, calc(100vw - 2rem));
+}
+
+.toast {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-elevated);
+  border: 1px solid color-mix(in srgb, var(--color-ink) 14%, transparent);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+}
+
+.toast-title {
+  margin: 0;
+  font-weight: 600;
+}
+
+.toast-description {
+  margin: var(--space-1) 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+}
+
+.toast-error {
+  border-color: color-mix(in srgb, var(--color-error) 50%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

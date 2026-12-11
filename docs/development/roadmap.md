@@ -4,15 +4,17 @@
 
 ## Phase 0 — Product & Architecture
 
-Статус: **IN_PROGRESS → завершается документацией**.
+Статус: **DONE**.
 
 - Требования, scope, бизнес-правила, lifecycle
 - Архитектура, БД, API, security, draw, chat
 - UX map, roadmap, tasks, Cursor rules
 
-**Exit:** документация утверждена заказчиком; открытые OQ обработаны или явно отложены с default.
+**Exit:** документация утверждена; OQ остаются OPEN с recommended defaults.
 
 ## Phase 1 — Project Foundation
+
+Статус: **DONE**.
 
 Монорепо/папки, Vite React, NestJS, Postgres, Prisma, Docker Compose, env, error handling, CI lint/typecheck skeleton.
 

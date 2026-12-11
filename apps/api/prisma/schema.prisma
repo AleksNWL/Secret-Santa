@@ -1,0 +1,206 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum GameStatus {
+  RECRUITING
+  DRAWING
+  PREPARING
+  EXCHANGE
+  COMPLETED
+  CANCELLED
+}
+
+enum BudgetType {
+  FIXED
+  RANGE
+}
+
+enum MemberRole {
+  ORGANIZER
+  PARTICIPANT
+}
+
+model User {
+  id                    String    @id @default(uuid()) @db.Uuid
+  displayName           String
+  avatarUrl             String?
+  onboardingCompletedAt DateTime? @db.Timestamptz(3)
+  createdAt             DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt             DateTime  @updatedAt @db.Timestamptz(3)
+  deletedAt             DateTime? @db.Timestamptz(3)
+
+  identities   AuthIdentity[]
+  sessions     Session[]
+  organizedGames Game[]       @relation("GameOrganizer")
+  memberships  GameMember[]
+  notifications Notification[]
+
+  @@map("users")
+}
+
+model AuthIdentity {
+  id             String   @id @default(uuid()) @db.Uuid
+  userId         String   @db.Uuid
+  provider       String
+  providerUserId String
+  createdAt      DateTime @default(now()) @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerUserId])
+  @@index([userId])
+  @@map("auth_identities")
+}
+
+model Session {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  tokenHash String
+  expiresAt DateTime  @db.Timestamptz(3)
+  revokedAt DateTime? @db.Timestamptz(3)
+  userAgent String?
+  ip        String?
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@unique([tokenHash])
+  @@index([expiresAt])
+  @@map("sessions")
+}
+
+model Game {
+  id              String     @id @default(uuid()) @db.Uuid
+  organizerId     String     @db.Uuid
+  title           String
+  description     String?
+  status          GameStatus @default(RECRUITING)
+  timezone        String     @default("Europe/Moscow")
+  drawAt          DateTime   @db.Timestamptz(3)
+  giftDeadlineAt  DateTime   @db.Timestamptz(3)
+  exchangeAt      DateTime   @db.Timestamptz(3)
+  budgetType      BudgetType
+  /// Amounts stored in minor units (kopecks for RUB)
+  budgetMin       Int?
+  budgetMax       Int?
+  currency        String     @default("RUB")
+  rulesText       String?
+  drawStartedAt   DateTime?  @db.Timestamptz(3)
+  drawCompletedAt DateTime?  @db.Timestamptz(3)
+  completedAt     DateTime?  @db.Timestamptz(3)
+  cancelledAt     DateTime?  @db.Timestamptz(3)
+  createdAt       DateTime   @default(now()) @db.Timestamptz(3)
+  updatedAt       DateTime   @updatedAt @db.Timestamptz(3)
+
+  organizer     User              @relation("GameOrganizer", fields: [organizerId], references: [id])
+  members       GameMember[]
+  invitations   GameInvitation[]
+  events        GameEvent[]
+  notifications Notification[]
+
+  @@index([organizerId])
+  @@index([status, drawAt])
+  @@map("games")
+}
+
+model GameMember {
+  id                 String    @id @default(uuid()) @db.Uuid
+  gameId             String    @db.Uuid
+  userId             String    @db.Uuid
+  role               MemberRole
+  isPlaying          Boolean   @default(true)
+  displayName        String
+  wishes             String?
+  antiWishes         String?
+  profileCompletedAt DateTime? @db.Timestamptz(3)
+  recipientViewedAt  DateTime? @db.Timestamptz(3)
+  giftSelectedAt     DateTime? @db.Timestamptz(3)
+  giftReadyAt        DateTime? @db.Timestamptz(3)
+  giftGivenAt        DateTime? @db.Timestamptz(3)
+  giftReceivedAt     DateTime? @db.Timestamptz(3)
+  leftAt             DateTime? @db.Timestamptz(3)
+  withdrawnAt        DateTime? @db.Timestamptz(3)
+  createdAt          DateTime  @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime  @updatedAt @db.Timestamptz(3)
+
+  game          Game           @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  wishlistItems WishlistItem[]
+
+  @@unique([gameId, userId])
+  @@index([gameId])
+  @@index([userId])
+  @@map("game_members")
+}
+
+model GameInvitation {
+  id            String    @id @default(uuid()) @db.Uuid
+  gameId        String    @db.Uuid
+  code          String    @unique
+  token         String    @unique
+  isActive      Boolean   @default(true)
+  deactivatedAt DateTime? @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @db.Timestamptz(3)
+
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@index([gameId])
+  @@map("game_invitations")
+}
+
+model WishlistItem {
+  id               String   @id @default(uuid()) @db.Uuid
+  memberId         String   @db.Uuid
+  title            String
+  url              String?
+  /// Approximate price in minor units (kopecks for RUB)
+  approximatePrice Int?
+  comment          String?
+  priority         Int      @default(0)
+  createdAt        DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime @updatedAt @db.Timestamptz(3)
+
+  member GameMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@index([memberId])
+  @@map("wishlist_items")
+}
+
+model Notification {
+  id        String    @id @default(uuid()) @db.Uuid
+  userId    String    @db.Uuid
+  gameId    String?   @db.Uuid
+  type      String
+  payload   Json      @default("{}")
+  dedupeKey String
+  readAt    DateTime? @db.Timestamptz(3)
+  createdAt DateTime  @default(now()) @db.Timestamptz(3)
+
+  user User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  game Game? @relation(fields: [gameId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, dedupeKey])
+  @@index([userId, createdAt])
+  @@map("notifications")
+}
+
+model GameEvent {
+  id          String   @id @default(uuid()) @db.Uuid
+  gameId      String   @db.Uuid
+  type        String
+  actorUserId String?  @db.Uuid
+  payload     Json     @default("{}")
+  createdAt   DateTime @default(now()) @db.Timestamptz(3)
+
+  game Game @relation(fields: [gameId], references: [id], onDelete: Cascade)
+
+  @@index([gameId, createdAt])
+  @@map("game_events")
+}
