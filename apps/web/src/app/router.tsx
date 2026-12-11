@@ -7,6 +7,7 @@ import { CreateGamePage } from '@/pages/create-game-page';
 import { GameHubPage } from '@/pages/game-hub-page';
 import { GameManagePage } from '@/pages/game-manage-page';
 import { GameSettingsPage } from '@/pages/game-settings-page';
+import { GameWishesPage } from '@/pages/game-wishes-page';
 import { GamesPage } from '@/pages/games-page';
 import { JoinByCodePage, JoinByTokenPage } from '@/pages/join-page';
 import { OnboardingPage } from '@/pages/onboarding-page';
@@ -31,6 +32,7 @@ export function AppRouter() {
           <Route path="games" element={<GamesPage />} />
           <Route path="games/create" element={<CreateGamePage />} />
           <Route path="games/:id" element={<GameHubPage />} />
+          <Route path="games/:id/wishes" element={<GameWishesPage />} />
           <Route path="games/:id/manage" element={<GameManagePage />} />
           <Route path="games/:id/settings" element={<GameSettingsPage />} />
           <Route path="profile" element={<ProfilePage />} />

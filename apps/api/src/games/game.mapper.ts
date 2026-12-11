@@ -80,11 +80,19 @@ export function mapGameHub(input: {
   membership: GameMember;
   memberCount: number;
   playingCount: number;
+  wishesFilledCount: number;
   invitation: GameInvitation | null;
   isOrganizer: boolean;
 }) {
-  const { game, membership, memberCount, playingCount, invitation, isOrganizer } =
-    input;
+  const {
+    game,
+    membership,
+    memberCount,
+    playingCount,
+    wishesFilledCount,
+    invitation,
+    isOrganizer,
+  } = input;
 
   return {
     id: game.id,
@@ -100,6 +108,7 @@ export function mapGameHub(input: {
     counts: {
       members: memberCount,
       playing: playingCount,
+      wishesFilled: wishesFilledCount,
     },
     myMembership: mapMyMembership(membership),
     isOrganizer,
@@ -121,6 +130,11 @@ export function mapGameHub(input: {
       canFillWishes:
         Boolean(membership.isPlaying) &&
         !membership.leftAt &&
+        game.status !== GameStatus.CANCELLED,
+      needsWishes:
+        Boolean(membership.isPlaying) &&
+        !membership.leftAt &&
+        !membership.profileCompletedAt &&
         game.status !== GameStatus.CANCELLED,
       canLeave:
         membership.role !== MemberRole.ORGANIZER &&

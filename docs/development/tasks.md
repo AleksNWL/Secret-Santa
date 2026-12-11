@@ -185,27 +185,27 @@
 
 ### WISH-001 — Wishes upsert API
 - **Deps:** MEMBER-001; OQ-02, OQ-03
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### WISH-002 — Wishlist items CRUD API
 - **Deps:** WISH-001
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### WISH-003 — Wishes + wishlist UI
 - **Deps:** WISH-002
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### WISH-004 — Completion indicators on hub/manage
 - **Deps:** WISH-001
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### WISH-005 — Post-draw wishes edit + notify hook
 - **Deps:** WISH-003, NOTIFY-001 (может быть stub event)
-- **Статус:** TODO
+- **Статус:** DONE
 
 ### WISH-006 — Recipient wishes read API (gated)
 - **Deps:** WISH-001, RECIPIENT-001
-- **Статус:** TODO
+- **Статус:** DONE
 
 ---
 

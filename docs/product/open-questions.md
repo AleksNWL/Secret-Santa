@@ -31,7 +31,7 @@
 | A (рекомендация) | Только core: имя в игре, wishes, anti-wishes, wishlist; остальное — backlog |
 | B | Добавить опциональные hobbies + allergies + note |
 
-**Статус:** OPEN
+**Статус:** DECIDED — A (Phase 4: только core-поля)
 
 ---
 
@@ -43,7 +43,7 @@
 | B | Обязательны до draw (блокируют «готовность», не join) |
 | C | Обязательны для join |
 
-**Статус:** OPEN
+**Статус:** DECIDED — A (Phase 4: optional; `profileCompletedAt` после явного save)
 
 ---
 

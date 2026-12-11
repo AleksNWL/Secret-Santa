@@ -118,6 +118,7 @@ export class GamesService {
         membership,
         memberCount: 1,
         playingCount: organizerPlays ? 1 : 0,
+        wishesFilledCount: 0,
         invitation: game.invitations[0] ?? null,
         isOrganizer: true,
       }),
@@ -164,18 +165,27 @@ export class GamesService {
   async getHub(gameId: string, userId: string) {
     const { game, membership } = await this.access.requireMember(gameId, userId);
 
-    const [memberCount, playingCount, invitation] = await Promise.all([
-      this.prisma.gameMember.count({
-        where: { gameId, leftAt: null },
-      }),
-      this.prisma.gameMember.count({
-        where: { gameId, leftAt: null, isPlaying: true },
-      }),
-      this.prisma.gameInvitation.findFirst({
-        where: { gameId },
-        orderBy: { createdAt: 'desc' },
-      }),
-    ]);
+    const [memberCount, playingCount, wishesFilledCount, invitation] =
+      await Promise.all([
+        this.prisma.gameMember.count({
+          where: { gameId, leftAt: null },
+        }),
+        this.prisma.gameMember.count({
+          where: { gameId, leftAt: null, isPlaying: true },
+        }),
+        this.prisma.gameMember.count({
+          where: {
+            gameId,
+            leftAt: null,
+            isPlaying: true,
+            profileCompletedAt: { not: null },
+          },
+        }),
+        this.prisma.gameInvitation.findFirst({
+          where: { gameId },
+          orderBy: { createdAt: 'desc' },
+        }),
+      ]);
 
     const isOrganizer =
       membership.role === MemberRole.ORGANIZER && game.organizerId === userId;
@@ -185,6 +195,7 @@ export class GamesService {
       membership,
       memberCount,
       playingCount,
+      wishesFilledCount,
       invitation,
       isOrganizer,
     });

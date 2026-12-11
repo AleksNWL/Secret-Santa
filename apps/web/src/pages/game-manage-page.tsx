@@ -89,7 +89,8 @@ export function GameManagePage() {
       <h1>Управление</h1>
       <p className="lede">
         {game.title} · участников {members.length} · играют{' '}
-        {members.filter((m) => m.isPlaying).length}
+        {members.filter((m) => m.isPlaying).length} · анкеты{' '}
+        {game.counts.wishesFilled}/{game.counts.playing}
       </p>
 
       {invite ? (

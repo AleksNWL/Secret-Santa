@@ -88,7 +88,10 @@ export function GameHubPage() {
       <div className="status-block stack-gap">
         <p>
           Участников: <strong>{game.counts.members}</strong> · играют:{' '}
-          <strong>{game.counts.playing}</strong>
+          <strong>{game.counts.playing}</strong> · анкеты:{' '}
+          <strong>
+            {game.counts.wishesFilled}/{game.counts.playing}
+          </strong>
         </p>
         <p>Бюджет: {formatBudget(game.budget)}</p>
         <p>Жеребьёвка: {formatDateTime(game.drawAt, game.timezone)}</p>
@@ -97,6 +100,12 @@ export function GameHubPage() {
         </p>
         <p>Вручение: {formatDateTime(game.exchangeAt, game.timezone)}</p>
         {game.rulesText ? <p>Правила: {game.rulesText}</p> : null}
+        {game.cta.needsWishes ? (
+          <p className="status-error">Заполните пожелания — Санте будет проще.</p>
+        ) : null}
+        {game.myMembership?.profileCompleted ? (
+          <p className="status-ok">Ваша анкета сохранена.</p>
+        ) : null}
       </div>
 
       {game.isOrganizer && invite ? (
@@ -129,8 +138,13 @@ export function GameHubPage() {
       ) : null}
 
       <div className="actions">
+        {game.cta.canFillWishes ? (
+          <Link className="btn btn-primary" to={`/games/${id}/wishes`}>
+            {game.cta.needsWishes ? 'Заполнить пожелания' : 'Мои пожелания'}
+          </Link>
+        ) : null}
         {game.cta.canManage ? (
-          <Link className="btn btn-primary" to={`/games/${id}/manage`}>
+          <Link className="btn btn-secondary" to={`/games/${id}/manage`}>
             Управление
           </Link>
         ) : null}

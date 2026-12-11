@@ -4,7 +4,7 @@
 
 ## Статус
 
-**Phase 3 — Games & Invitations** завершена. Далее — Phase 4 (Wishes & Wishlist).
+**Phase 4 — Wishes & Wishlist** завершена. Далее — Phase 5 (Draw Engine).
 
 ## Документация
 

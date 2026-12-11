@@ -38,6 +38,8 @@ Create game wizard, list, invite link/code, join (+ invite continuity), members 
 
 ## Phase 4 — Wishes & Wishlist
 
+Статус: **DONE**.
+
 Анкета, wishlist CRUD, hub indicators заполненности.
 
 **E2E:** оба участника сохраняют wishes.

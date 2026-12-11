@@ -102,6 +102,7 @@ model Game {
   organizer     User              @relation("GameOrganizer", fields: [organizerId], references: [id])
   members       GameMember[]
   invitations   GameInvitation[]
+  assignments   DrawAssignment[]
   events        GameEvent[]
   notifications Notification[]
 
@@ -133,6 +134,8 @@ model GameMember {
   game          Game           @relation(fields: [gameId], references: [id], onDelete: Cascade)
   user          User           @relation(fields: [userId], references: [id], onDelete: Cascade)
   wishlistItems WishlistItem[]
+  giftsGiven    DrawAssignment[] @relation("AssignmentGiver")
+  giftsReceived DrawAssignment[] @relation("AssignmentReceiver")
 
   @@unique([gameId, userId])
   @@index([gameId])
@@ -171,6 +174,25 @@ model WishlistItem {
 
   @@index([memberId])
   @@map("wishlist_items")
+}
+
+/// Populated by Draw engine (Phase 5). Present early for wishes notify/gated reads.
+model DrawAssignment {
+  id               String   @id @default(uuid()) @db.Uuid
+  gameId           String   @db.Uuid
+  giverMemberId    String   @db.Uuid
+  receiverMemberId String   @db.Uuid
+  version          Int      @default(1)
+  createdAt        DateTime @default(now()) @db.Timestamptz(3)
+
+  game     Game       @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  giver    GameMember @relation("AssignmentGiver", fields: [giverMemberId], references: [id], onDelete: Cascade)
+  receiver GameMember @relation("AssignmentReceiver", fields: [receiverMemberId], references: [id], onDelete: Cascade)
+
+  @@unique([gameId, giverMemberId, version])
+  @@unique([gameId, receiverMemberId, version])
+  @@index([gameId])
+  @@map("draw_assignments")
 }
 
 model Notification {
