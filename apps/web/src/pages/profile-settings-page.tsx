@@ -1,34 +1,30 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { useQueryClient } from '@tanstack/react-query';
+import { Link } from 'react-router-dom';
 import { deleteAccount, logout, logoutAll } from '@/features/auth/api';
-import { meQueryKey } from '@/features/auth/use-me';
+import { ApiError } from '@/shared/api/types';
 import { BrandIcon } from '@/shared/ui/brand-icons';
 import { useToast } from '@/shared/ui/toast-context';
 import { SnowSettings } from '@/shared/ui/snow-settings';
 
 export function ProfileSettingsPage() {
-  const navigate = useNavigate();
-  const queryClient = useQueryClient();
   const { pushToast } = useToast();
   const [busy, setBusy] = useState<string | null>(null);
 
-  const afterLogout = async () => {
-    queryClient.setQueryData(meQueryKey, null);
-    await queryClient.invalidateQueries({ queryKey: meQueryKey });
-    navigate('/auth', { replace: true });
-  };
+  const [confirming, setConfirming] = useState(false);
 
   const run = async (key: string, action: () => Promise<unknown>) => {
     setBusy(key);
     try {
       await action();
-      await afterLogout();
+      window.location.replace(key === 'delete' ? '/auth?deleted=1' : '/auth');
     } catch (error) {
       pushToast({
         tone: 'error',
         title: 'Операция не выполнена',
-        description: error instanceof Error ? error.message : 'Unknown error',
+        description:
+          error instanceof ApiError && error.status === 401
+            ? 'Сессия истекла. Войди снова.'
+            : 'Проверь подключение и попробуй ещё раз.',
       });
       setBusy(null);
     }
@@ -65,20 +61,41 @@ export function ProfileSettingsPage() {
         >
           {busy === 'logout-all' ? 'Выходим…' : 'Выйти везде'}
         </button>
-        <button
-          type="button"
-          className="btn btn-danger"
-          disabled={Boolean(busy)}
-          onClick={() => {
-            const ok = window.confirm(
-              'Удалить аккаунт? Это действие необратимо в текущей версии.',
-            );
-            if (!ok) return;
-            void run('delete', deleteAccount);
-          }}
-        >
-          {busy === 'delete' ? 'Удаляем…' : 'Удалить аккаунт'}
-        </button>
+        {confirming ? (
+          <section aria-labelledby="delete-title" className="flow-panel">
+            <h2 id="delete-title">Удалить аккаунт навсегда?</h2>
+            <p>
+              Имя и фото будут удалены из профиля. Ты выйдешь на всех
+              устройствах и потеряешь доступ к играм. С этим Яндекс ID снова
+              войти не получится.
+            </p>
+            <button
+              type="button"
+              className="btn btn-secondary"
+              disabled={Boolean(busy)}
+              onClick={() => setConfirming(false)}
+            >
+              Отмена
+            </button>
+            <button
+              type="button"
+              className="btn btn-danger"
+              disabled={Boolean(busy)}
+              onClick={() => void run('delete', deleteAccount)}
+            >
+              {busy === 'delete' ? 'Удаляем…' : 'Да, удалить навсегда'}
+            </button>
+          </section>
+        ) : (
+          <button
+            type="button"
+            className="btn btn-danger"
+            disabled={Boolean(busy)}
+            onClick={() => setConfirming(true)}
+          >
+            Удалить аккаунт
+          </button>
+        )}
         <Link className="btn btn-tertiary" to="/profile">
           К профилю
         </Link>

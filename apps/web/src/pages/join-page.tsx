@@ -1,5 +1,5 @@
 import { GiftLoader } from '@/shared/ui/gift-loader';
-import { FormEvent, useEffect, useState } from 'react';
+import { FormEvent, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { ApiError } from '@/shared/api/types';
@@ -10,7 +10,7 @@ import {
   previewInviteByCode,
   previewInviteByToken,
 } from '@/features/games/api';
-import { saveReturnTo } from '@/shared/lib/return-to';
+
 import { BrandIcon } from '@/shared/ui/brand-icons';
 import { InviteTicket } from '@/shared/ui/invite-ticket';
 import { useToast } from '@/shared/ui/toast-context';
@@ -20,11 +20,7 @@ export function JoinByTokenPage() {
   const navigate = useNavigate();
   const meQuery = useMe();
   const { pushToast } = useToast();
-  const path = `/join/${token}`;
-
-  useEffect(() => {
-    saveReturnTo(path);
-  }, [path]);
+  const path = `/join/${encodeURIComponent(token)}`;
 
   const previewQuery = useQuery({
     queryKey: ['invitations', token],
@@ -43,7 +39,7 @@ export function JoinByTokenPage() {
     },
     onError: (error) => {
       if (error instanceof ApiError && error.status === 401) {
-        navigate(`/auth?return_to=${encodeURIComponent(path)}`);
+        window.location.replace(`/auth?return_to=${encodeURIComponent(path)}`);
         return;
       }
       pushToast({
@@ -91,7 +87,14 @@ export function JoinByTokenPage() {
         invite={invite}
         actions={
           <>
-            {authed ? (
+            {authed && !meQuery.data?.onboardingCompleted ? (
+              <Link
+                className="btn btn-hero"
+                to={`/onboarding?return_to=${encodeURIComponent(path)}`}
+              >
+                Заполнить профиль
+              </Link>
+            ) : authed ? (
               <button
                 type="button"
                 className="btn btn-hero"
@@ -151,8 +154,7 @@ export function JoinByCodePage() {
       if (error instanceof ApiError && error.status === 401) {
         const token = previewMutation.data?.token;
         const path = token ? `/join/${encodeURIComponent(token)}` : '/join';
-        saveReturnTo(path);
-        navigate(`/auth?return_to=${encodeURIComponent(path)}`);
+        window.location.replace(`/auth?return_to=${encodeURIComponent(path)}`);
         return;
       }
       pushToast({
@@ -208,7 +210,14 @@ export function JoinByCodePage() {
         <InviteTicket
           invite={invite}
           actions={
-            authed ? (
+            authed && !meQuery.data?.onboardingCompleted ? (
+              <Link
+                className="btn btn-hero"
+                to={`/onboarding?return_to=${encodeURIComponent(`/join/${invite.token}`)}`}
+              >
+                Заполнить профиль
+              </Link>
+            ) : authed ? (
               <button
                 type="button"
                 className="btn btn-hero"
@@ -221,7 +230,6 @@ export function JoinByCodePage() {
               <Link
                 className="btn btn-hero"
                 to={`/auth?return_to=${encodeURIComponent(`/join/${invite.token}`)}`}
-                onClick={() => saveReturnTo(`/join/${invite.token}`)}
               >
                 Войти и вступить
               </Link>

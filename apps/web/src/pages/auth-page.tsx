@@ -1,13 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { HolidayOrnaments } from '@/shared/ui/holiday-ornaments';
 import { Link, useSearchParams } from 'react-router-dom';
 import { getYandexAuthUrl, devLogin } from '@/features/auth/api';
 import { ENABLE_DEV_AUTH } from '@/shared/config/env';
-import {
-  consumeReturnTo,
-  peekReturnTo,
-  saveReturnTo,
-} from '@/shared/lib/return-to';
+import { returnPath } from '@/shared/lib/return-to';
 import { BrandIcon } from '@/shared/ui/brand-icons';
 import { useToast } from '@/shared/ui/toast-context';
 
@@ -16,14 +12,7 @@ export function AuthPage() {
   const { pushToast } = useToast();
   const [devBusy, setDevBusy] = useState(false);
 
-  useEffect(() => {
-    const returnToParam = searchParams.get('return_to');
-    if (returnToParam?.startsWith('/')) {
-      saveReturnTo(returnToParam);
-    }
-  }, [searchParams]);
-
-  const returnTo = peekReturnTo() ?? '/games';
+  const returnTo = returnPath(searchParams);
 
   const startYandex = () => {
     window.location.href = getYandexAuthUrl(returnTo);
@@ -34,7 +23,7 @@ export function AuthPage() {
     try {
       const result = await devLogin({
         displayName: 'Dev User',
-        returnTo: consumeReturnTo('/games'),
+        returnTo,
       });
       window.location.href = result.redirectTo;
     } catch (error) {
@@ -72,6 +61,22 @@ export function AuthPage() {
           Собери друзей. Остальное — новогодняя магия.
         </p>
 
+        {searchParams.get('deleted') === '1' && (
+          <p role="status">Аккаунт удалён. Все сеансы завершены.</p>
+        )}
+        {searchParams.has('error') && (
+          <p role="alert">
+            {searchParams.get('error') === 'deleted'
+              ? 'Этот аккаунт удалён. Выбери другой Яндекс ID.'
+              : 'Не удалось войти. Открой исходную ссылку в Safari или Chrome и пройди вход в том же браузере.'}
+          </p>
+        )}
+        {returnTo.startsWith('/join/') && (
+          <p className="auth-postcard-line">
+            Если вход из Telegram не работает, открой эту страницу через меню ⋯
+            в обычном браузере.
+          </p>
+        )}
         <div className="auth-postcard-actions">
           <button type="button" className="btn btn-hero" onClick={startYandex}>
             Войти через Яндекс ID

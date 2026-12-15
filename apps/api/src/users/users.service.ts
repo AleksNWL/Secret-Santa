@@ -1,19 +1,20 @@
 import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { AppError } from '../common/errors/app-error';
-import { SessionService } from '../auth/session.service';
 import {
   AUTH_PROVIDER_DEV,
   AUTH_PROVIDER_YANDEX,
 } from '../auth/auth.constants';
-import { YandexProfile, YandexOAuthService } from '../auth/yandex-oauth.service';
+import {
+  YandexProfile,
+  YandexOAuthService,
+} from '../auth/yandex-oauth.service';
 import { AvatarStorageService } from './avatar-storage.service';
 
 @Injectable()
 export class UsersService {
   constructor(
     private readonly prisma: PrismaService,
-    private readonly sessions: SessionService,
     private readonly yandex: YandexOAuthService,
     private readonly avatars: AvatarStorageService,
   ) {}
@@ -31,7 +32,7 @@ export class UsersService {
 
     if (existing) {
       if (existing.user.deletedAt) {
-        throw new AppError('FORBIDDEN', 'Account is deleted', 403);
+        throw new AppError('FORBIDDEN', 'Аккаунт удалён', 403, 'deleted');
       }
       return existing.user;
     }
@@ -59,10 +60,7 @@ export class UsersService {
     });
   }
 
-  async findOrCreateDevUser(input: {
-    displayName: string;
-    loginKey?: string;
-  }) {
+  async findOrCreateDevUser(input: { displayName: string; loginKey?: string }) {
     const providerUserId = `local-dev:${input.loginKey?.trim() || 'default'}`;
     const existing = await this.prisma.authIdentity.findUnique({
       where: {
@@ -195,19 +193,24 @@ export class UsersService {
    * Limitation: does not yet block/transfer organized active games.
    */
   async deleteAccount(userId: string) {
-    await this.sessions.revokeAllForUser(userId);
     const current = await this.getById(userId);
+    const now = new Date();
+    await this.prisma.$transaction([
+      this.prisma.session.updateMany({
+        where: { userId, revokedAt: null },
+        data: { revokedAt: now },
+      }),
+      this.prisma.user.update({
+        where: { id: userId },
+        data: {
+          displayName: 'Удалённый пользователь',
+          avatarUrl: null,
+          deletedAt: now,
+          onboardingCompletedAt: null,
+        },
+      }),
+    ]);
     await this.avatars.deleteManagedAvatar(current.avatarUrl);
-
-    await this.prisma.user.update({
-      where: { id: userId },
-      data: {
-        displayName: 'Удалённый пользователь',
-        avatarUrl: null,
-        deletedAt: new Date(),
-        onboardingCompletedAt: null,
-      },
-    });
   }
 
   toPublicUser(user: {

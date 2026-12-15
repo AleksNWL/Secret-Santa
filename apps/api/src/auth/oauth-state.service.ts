@@ -32,7 +32,12 @@ export class OAuthStateService {
     if (!raw) {
       return '/games';
     }
-    if (!raw.startsWith('/') || raw.startsWith('//') || raw.includes('://')) {
+    if (
+      !raw.startsWith('/') ||
+      raw.startsWith('//') ||
+      raw.includes('://') ||
+      /[\\\s]/.test(raw)
+    ) {
       return '/games';
     }
     // Only allow relative app paths

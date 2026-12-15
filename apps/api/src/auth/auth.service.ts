@@ -9,6 +9,16 @@ import { OAuthStateService } from './oauth-state.service';
 import { SessionService } from './session.service';
 import { YandexOAuthService } from './yandex-oauth.service';
 
+type YandexCallback = {
+  code?: string;
+  state?: string;
+  error?: string;
+  oauthCookie?: string;
+  userAgent?: string;
+  ip?: string;
+  res: Response;
+};
+
 @Injectable()
 export class AuthService {
   constructor(
@@ -35,15 +45,29 @@ export class AuthService {
     return this.yandex.buildAuthorizeUrl({ state, codeChallenge });
   }
 
-  async handleYandexCallback(input: {
-    code?: string;
-    state?: string;
-    error?: string;
-    oauthCookie?: string;
-    userAgent?: string;
-    ip?: string;
-    res: Response;
-  }): Promise<string> {
+  async handleYandexCallback(input: YandexCallback): Promise<string> {
+    try {
+      return await this.finishYandex(input);
+    } catch (error) {
+      const url = new URL('/auth', this.config.webOrigin);
+      url.searchParams.set(
+        'error',
+        error instanceof AppError && error.details === 'deleted'
+          ? 'deleted'
+          : 'oauth',
+      );
+      try {
+        const pending = this.oauthState.openPending(input.oauthCookie);
+        if (pending.state === input.state)
+          url.searchParams.set('return_to', pending.returnTo);
+      } catch {
+        // A different browser may have received the callback without the PKCE cookie.
+      }
+      return url.href;
+    }
+  }
+
+  private async finishYandex(input: YandexCallback): Promise<string> {
     if (input.error) {
       throw new AppError(
         'UNAUTHORIZED',
@@ -105,10 +129,7 @@ export class AuthService {
 
     const returnTo = this.oauthState.sanitizeReturnTo(input.returnTo);
     return {
-      redirectTo: this.postAuthRedirect(
-        user.onboardingCompletedAt,
-        returnTo,
-      ),
+      redirectTo: this.postAuthRedirect(user.onboardingCompletedAt, returnTo),
     };
   }
 

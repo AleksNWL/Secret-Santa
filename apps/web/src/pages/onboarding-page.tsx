@@ -1,10 +1,10 @@
 import { GiftLoader } from '@/shared/ui/gift-loader';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { Navigate, useNavigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useSearchParams } from 'react-router-dom';
 import {
   completeOnboarding,
   deleteAvatar,
@@ -12,7 +12,7 @@ import {
 } from '@/features/auth/api';
 import { meQueryKey, useMe } from '@/features/auth/use-me';
 import { ApiError } from '@/shared/api/types';
-import { consumeReturnTo, saveReturnTo } from '@/shared/lib/return-to';
+import { returnPath } from '@/shared/lib/return-to';
 import { BrandIcon } from '@/shared/ui/brand-icons';
 import { AvatarEditor } from '@/shared/ui/avatar-editor';
 import { useToast } from '@/shared/ui/toast-context';
@@ -25,18 +25,11 @@ type FormValues = z.infer<typeof schema>;
 
 export function OnboardingPage() {
   const meQuery = useMe();
-  const navigate = useNavigate();
+
   const queryClient = useQueryClient();
   const { pushToast } = useToast();
   const [searchParams] = useSearchParams();
   const [avatarBusy, setAvatarBusy] = useState(false);
-
-  useEffect(() => {
-    const returnToParam = searchParams.get('return_to');
-    if (returnToParam?.startsWith('/')) {
-      saveReturnTo(returnToParam);
-    }
-  }, [searchParams]);
 
   const form = useForm<FormValues>({
     resolver: zodResolver(schema),
@@ -47,9 +40,8 @@ export function OnboardingPage() {
 
   const mutation = useMutation({
     mutationFn: completeOnboarding,
-    onSuccess: async () => {
-      await queryClient.invalidateQueries({ queryKey: meQueryKey });
-      navigate(consumeReturnTo('/games'), { replace: true });
+    onSuccess: (user) => {
+      queryClient.setQueryData(meQueryKey, user);
     },
     onError: (error) => {
       pushToast({
@@ -66,13 +58,18 @@ export function OnboardingPage() {
 
   if (meQuery.isError) {
     if (meQuery.error instanceof ApiError && meQuery.error.status === 401) {
-      return <Navigate to="/auth" replace />;
+      return (
+        <Navigate
+          to={`/auth?return_to=${encodeURIComponent(returnPath(searchParams))}`}
+          replace
+        />
+      );
     }
     return <p className="status-error">{meQuery.error.message}</p>;
   }
 
   if (meQuery.data?.onboardingCompleted) {
-    return <Navigate to={consumeReturnTo('/games')} replace />;
+    return <Navigate to={returnPath(searchParams)} replace />;
   }
 
   const refreshMe = async () => {

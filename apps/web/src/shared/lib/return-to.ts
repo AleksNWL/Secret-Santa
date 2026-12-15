@@ -1,21 +1,15 @@
-const KEY = 'ss_return_to';
-
-export function saveReturnTo(path: string) {
-  if (!path.startsWith('/') || path.startsWith('//')) {
-    return;
+export function returnPath(params: URLSearchParams): string {
+  const path = params.get('return_to');
+  if (
+    !path ||
+    path.length > 512 ||
+    !/^\/(games|join|profile|notifications)([/?#]|$)/.test(path) ||
+    path.includes('\\') ||
+    path.includes('://') ||
+    /\s/.test(path)
+  ) {
+    return '/games';
   }
-  sessionStorage.setItem(KEY, path);
-}
-
-export function peekReturnTo(): string | null {
-  return sessionStorage.getItem(KEY);
-}
-
-export function consumeReturnTo(fallback = '/games'): string {
-  const value = sessionStorage.getItem(KEY);
-  sessionStorage.removeItem(KEY);
-  if (!value || !value.startsWith('/') || value.startsWith('//')) {
-    return fallback;
-  }
-  return value;
+  const url = new URL(path, 'https://local.invalid');
+  return url.pathname === path.split(/[?#]/)[0] ? path : '/games';
 }

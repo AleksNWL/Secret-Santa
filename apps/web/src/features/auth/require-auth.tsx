@@ -1,7 +1,7 @@
 import { GiftLoader } from '@/shared/ui/gift-loader';
 import { Navigate, Outlet, useLocation } from 'react-router-dom';
 import { ApiError } from '@/shared/api/types';
-import { saveReturnTo } from '@/shared/lib/return-to';
+
 import { useMe } from './use-me';
 
 export function RequireAuth({
@@ -12,6 +12,9 @@ export function RequireAuth({
   const location = useLocation();
   const meQuery = useMe();
 
+  const target = encodeURIComponent(
+    location.pathname + location.search + location.hash,
+  );
   if (meQuery.isLoading) {
     return <GiftLoader label="Загружаем профиль…" />;
   }
@@ -20,8 +23,7 @@ export function RequireAuth({
     const unauthorized =
       meQuery.error instanceof ApiError && meQuery.error.status === 401;
     if (unauthorized) {
-      saveReturnTo(`${location.pathname}${location.search}`);
-      return <Navigate to="/auth" replace />;
+      return <Navigate to={`/auth?return_to=${target}`} replace />;
     }
     return (
       <p className="status-error">
@@ -32,11 +34,11 @@ export function RequireAuth({
 
   const user = meQuery.data;
   if (!user) {
-    return <Navigate to="/auth" replace />;
+    return <Navigate to={`/auth?return_to=${target}`} replace />;
   }
 
   if (requireOnboarding && !user.onboardingCompleted) {
-    return <Navigate to="/onboarding" replace />;
+    return <Navigate to={`/onboarding?return_to=${target}`} replace />;
   }
 
   return <Outlet />;
