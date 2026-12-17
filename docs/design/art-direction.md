@@ -1,6 +1,8 @@
 # Art Direction — Cheeky Santa Redesign
 
-**Статус:** Implemented (Phases 2–6 DONE)  
+> С 17.12.2026 визуальные решения ниже заменены [ADR-009](../decisions/009-northern-forest.md). Сохраняются управляемый снег и сценарий открытия конверта.
+
+**Исторический статус:** Implemented (Phases 2–6 DONE)
 **Дата:** 2026-12-11  
 **Логотип-источник:** `apps/web/public/logo.png`  
 **Связано:** [redesign-roadmap.md](./redesign-roadmap.md), [design-system.md](./design-system.md), [ADR-008](../decisions/008-cheeky-editorial-ops.md) (current; supersedes ADR-007)

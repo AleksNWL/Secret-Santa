@@ -1,3 +1,5 @@
+import { productLink } from '@/features/wishes/preview';
+import { WishlistCard } from '@/features/wishes/wishlist-card';
 import { GiftLoader } from '@/shared/ui/gift-loader';
 import { FormEvent, useState } from 'react';
 import { useForm } from 'react-hook-form';
@@ -28,6 +30,7 @@ export function GameWishesPage() {
   const { pushToast } = useToast();
   const [itemTitle, setItemTitle] = useState('');
   const [itemUrl, setItemUrl] = useState('');
+  const [comment, setComment] = useState('');
   const [itemPrice, setItemPrice] = useState('');
 
   const wishesQuery = useQuery({
@@ -81,6 +84,7 @@ export function GameWishesPage() {
     mutationFn: () =>
       addWishlistItem(id, {
         title: itemTitle.trim(),
+        comment: comment.trim() || null,
         url: itemUrl.trim() || null,
         approximatePrice: itemPrice ? Number(itemPrice) : null,
       }),
@@ -88,6 +92,7 @@ export function GameWishesPage() {
       setItemTitle('');
       setItemUrl('');
       setItemPrice('');
+      setComment('');
       await invalidate();
       pushToast({ title: 'Позиция добавлена' });
     },
@@ -134,6 +139,10 @@ export function GameWishesPage() {
   const onAddItem = (event: FormEvent) => {
     event.preventDefault();
     if (!itemTitle.trim()) return;
+    if (itemUrl.trim() && !productLink(itemUrl.trim())) {
+      pushToast({ tone: 'error', title: 'Вставь полную ссылку с https://' });
+      return;
+    }
     addItemMutation.mutate();
   };
 
@@ -164,22 +173,34 @@ export function GameWishesPage() {
       >
         <label className="field">
           <span>Имя в игре</span>
-          <input {...form.register('displayName')} />
+          <input
+            required
+            maxLength={80}
+            readOnly={!data.meta.editable}
+            {...form.register('displayName')}
+          />
+          {form.formState.errors.displayName && (
+            <span className="field-error">Укажи имя от 1 до 80 символов</span>
+          )}
         </label>
-        <label className="field">
-          <span>Что хотелось бы получить</span>
+        <label className="field wish-note">
+          <span>🎁 Хочу в подарок</span>
           <textarea
             rows={3}
+            maxLength={4000}
+            readOnly={!data.meta.editable}
             {...form.register('wishes')}
             placeholder="Идеи, размеры, вкусы…"
           />
         </label>
-        <label className="field">
-          <span>Чего точно не хотелось бы</span>
+        <label className="field wish-note avoid">
+          <span>🚫 Не хочу получать</span>
           <textarea
             rows={3}
+            maxLength={4000}
+            readOnly={!data.meta.editable}
             {...form.register('antiWishes')}
-            placeholder="Аллергии, анти-подарки…"
+            placeholder="Например, без орехов — у меня аллергия"
           />
         </label>
         <button
@@ -192,11 +213,14 @@ export function GameWishesPage() {
       </form>
 
       <div className="wishlist-section">
+        {form.formState.isDirty && (
+          <p role="status">В анкете есть несохранённые изменения</p>
+        )}
         <div className="flow-hero flow-hero-compact">
           <BrandIcon name="gift" size={32} />
           <h2 className="hub-title">Вишлист</h2>
           <p className="hub-desc">
-            Конкретные позиции со ссылками — опционально.
+            Добавь конкретные подарки. Анкета и список сохраняются отдельно.
           </p>
         </div>
 
@@ -207,31 +231,19 @@ export function GameWishesPage() {
         ) : (
           <ul className="wishlist-list">
             {data.wishlist.map((item) => (
-              <li key={item.id} className="wishlist-item">
-                <div>
-                  <strong>{item.title}</strong>
-                  {item.approximatePrice !== null ? (
-                    <p className="muted">~{item.approximatePrice} ₽</p>
-                  ) : null}
-                  {item.url ? (
-                    <p>
-                      <a href={item.url} target="_blank" rel="noreferrer">
-                        Ссылка
-                      </a>
-                    </p>
-                  ) : null}
-                  {item.comment ? (
-                    <p className="muted">{item.comment}</p>
-                  ) : null}
-                </div>
-                <button
-                  type="button"
-                  className="btn btn-danger"
-                  disabled={!data.meta.editable || deleteItemMutation.isPending}
-                  onClick={() => deleteItemMutation.mutate(item.id)}
-                >
-                  Удалить
-                </button>
+              <li key={item.id}>
+                <WishlistCard item={item}>
+                  <button
+                    type="button"
+                    className="btn btn-danger"
+                    disabled={
+                      !data.meta.editable || deleteItemMutation.isPending
+                    }
+                    onClick={() => deleteItemMutation.mutate(item.id)}
+                  >
+                    Удалить
+                  </button>
+                </WishlistCard>
               </li>
             ))}
           </ul>
@@ -241,6 +253,8 @@ export function GameWishesPage() {
           <label className="field">
             <span>Название</span>
             <input
+              required
+              maxLength={200}
               value={itemTitle}
               onChange={(e) => setItemTitle(e.target.value)}
               disabled={!data.meta.editable}
@@ -249,6 +263,7 @@ export function GameWishesPage() {
           <label className="field">
             <span>Ссылка</span>
             <input
+              inputMode="url"
               value={itemUrl}
               onChange={(e) => setItemUrl(e.target.value)}
               disabled={!data.meta.editable}
@@ -265,6 +280,30 @@ export function GameWishesPage() {
               disabled={!data.meta.editable}
             />
           </label>
+          <label className="field">
+            <span>Комментарий или ссылка на фото</span>
+            <input
+              maxLength={1000}
+              value={comment}
+              disabled={!data.meta.editable}
+              onChange={(e) => setComment(e.target.value)}
+              placeholder="Например, размер M"
+            />
+            <small className="muted">
+              Для Wildberries попробуем найти фото по артикулу. Для Ozon вставь
+              сюда адрес картинки с ir-*.ozone.ru вместо комментария.
+            </small>
+          </label>
+          {itemTitle.trim() && (
+            <WishlistCard
+              item={{
+                title: itemTitle.trim(),
+                url: itemUrl.trim(),
+                comment: comment.trim(),
+                approximatePrice: itemPrice ? Number(itemPrice) : null,
+              }}
+            />
+          )}
           <button
             type="submit"
             className="btn btn-secondary"

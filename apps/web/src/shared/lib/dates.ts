@@ -35,10 +35,12 @@ export function formatBudget(budget: {
   max: number | null;
 }) {
   const currency = budget.currency || 'RUB';
+  const amount = (value: number | null) => (value ?? 0).toLocaleString('ru-RU');
+  const unit = currency === 'RUB' ? '₽' : currency;
   if (budget.type === 'FIXED') {
-    return `${budget.min ?? 0} ${currency}`;
+    return `${amount(budget.min)} ${unit}`;
   }
-  return `${budget.min ?? 0}–${budget.max ?? 0} ${currency}`;
+  return `${amount(budget.min)}–${amount(budget.max)} ${unit}`;
 }
 
 /** Short relative countdown for hub / invite cards. */
@@ -47,8 +49,10 @@ export function formatCountdown(iso: string, now = Date.now()): string {
   if (Number.isNaN(target)) return '—';
   const diff = target - now;
   if (diff <= 0) return 'сейчас';
+  if (diff < 60000) return 'меньше минуты';
+  if (diff < 3600000) return `${Math.floor(diff / 60000)} мин`;
   const hours = Math.floor(diff / 3_600_000);
-  if (hours < 24) return hours <= 1 ? '1 ч' : `${hours} ч`;
+  if (hours < 24) return `${hours} ч`;
   const days = Math.floor(hours / 24);
   return `${days} д`;
 }

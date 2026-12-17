@@ -1,8 +1,11 @@
+import { GiftProgress } from '@/features/games/gift-progress';
+import { WishlistCard } from '@/features/wishes/wishlist-card';
 import { GiftLoader } from '@/shared/ui/gift-loader';
 import { useEffect, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import {
+  getGame,
   getRecipient,
   getRecipientWishes,
   revealRecipient,
@@ -43,6 +46,12 @@ export function GameRecipientPage() {
     ceremony === 'flap';
   const showDossier = Boolean(openState) && !ceremonyRunning;
 
+  const gameQuery = useQuery({
+    queryKey: ['games', id],
+    queryFn: () => getGame(id),
+    enabled: Boolean(id && showDossier),
+  });
+  const game = gameQuery.data;
   const wishesQuery = useQuery({
     queryKey: ['games', id, 'recipient', 'wishes'],
     queryFn: () => getRecipientWishes(id),
@@ -153,8 +162,8 @@ export function GameRecipientPage() {
         <p className="eyebrow">Секретное письмо</p>
         <h1 className="hub-title">Закрытый конверт</h1>
         <p className="hub-desc">
-          Имя и пожелания появятся только после открытия — сервер подтвердит,
-          потом праздник.
+          Открой письмо, когда никто не подглядывает. Внутри имя и пожелания
+          получателя.
         </p>
 
         <button
@@ -216,7 +225,7 @@ export function GameRecipientPage() {
       className={`reveal-dossier page-enter${justOpened ? ' reveal-dossier-enter' : ''}`}
     >
       {justOpened ? (
-        <p className="reveal-fanfare">Кажется, у тебя есть секретное письмо.</p>
+        <p className="reveal-fanfare">Вот кому ты даришь подарок!</p>
       ) : (
         <p className="eyebrow">Твой получатель</p>
       )}
@@ -234,7 +243,6 @@ export function GameRecipientPage() {
             <h1 className="recipient-name hub-title">
               {recipient.displayName}
             </h1>
-            <p className="muted">Секретное праздничное досье</p>
           </div>
         </div>
 
@@ -244,40 +252,34 @@ export function GameRecipientPage() {
           </p>
         ) : null}
 
-        <div className="dossier-block">
-          <p className="invite-card-kicker">Пожелания</p>
+        <div className="dossier-block wish-note">
+          <strong>🎁 Хочу в подарок</strong>
           <p>{wishes?.wishes || recipient.wishes || 'Пока не указаны'}</p>
         </div>
-        <div className="dossier-block">
-          <p className="invite-card-kicker">Нежелательно</p>
+        <div className="dossier-block wish-note avoid">
+          <strong>🚫 Не хочу получать</strong>
           <p>{wishes?.antiWishes || recipient.antiWishes || 'Не указаны'}</p>
         </div>
 
+        {wishesQuery.isError && (
+          <p role="alert">
+            Не удалось загрузить вишлист.{' '}
+            <button
+              className="btn btn-secondary"
+              type="button"
+              onClick={() => void wishesQuery.refetch()}
+            >
+              Повторить
+            </button>
+          </p>
+        )}
         {wishes?.wishlist?.length ? (
           <div className="dossier-block">
             <p className="invite-card-kicker">Вишлист</p>
-            <ul className="member-list">
+            <ul className="wishlist-list">
               {wishes.wishlist.map((item) => (
-                <li key={item.id} className="member-row">
-                  <div>
-                    <strong>{item.title}</strong>
-                    {item.approximatePrice != null ? (
-                      <p className="muted">{item.approximatePrice} ₽</p>
-                    ) : null}
-                    {item.comment ? (
-                      <p className="muted">{item.comment}</p>
-                    ) : null}
-                  </div>
-                  {item.url ? (
-                    <a
-                      className="btn btn-secondary"
-                      href={item.url}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Ссылка
-                    </a>
-                  ) : null}
+                <li key={item.id}>
+                  <WishlistCard item={item} />
                 </li>
               ))}
             </ul>
@@ -285,47 +287,16 @@ export function GameRecipientPage() {
         ) : null}
       </div>
 
-      <div className="hub-gift">
-        <p className="invite-card-kicker">Подготовка подарка</p>
-        <div className="actions" style={{ marginTop: 0 }}>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            disabled={giftMutation.isPending}
-            onClick={() => giftMutation.mutate({ giftSelected: true })}
-          >
-            Выбрал подарок
-          </button>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            disabled={giftMutation.isPending}
-            onClick={() => giftMutation.mutate({ giftReady: true })}
-          >
-            Отметить: подарок готов
-          </button>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            disabled={giftMutation.isPending}
-            onClick={() => giftMutation.mutate({ giftGiven: true })}
-          >
-            Отметить: подарил
-          </button>
-          <button
-            type="button"
-            className="btn btn-secondary"
-            disabled={giftMutation.isPending}
-            onClick={() => giftMutation.mutate({ giftReceived: true })}
-          >
-            Отметить: получил свой
-          </button>
-        </div>
-      </div>
-
+      {game?.cta.canUpdateGift && game.myMembership && (
+        <GiftProgress
+          me={game.myMembership}
+          pending={giftMutation.isPending}
+          onGift={(payload) => giftMutation.mutate(payload)}
+        />
+      )}
       <div className="hub-actions">
         <Link className="btn btn-primary" to={`/games/${id}/chats`}>
-          Написать анонимно
+          К чатам
         </Link>
         <Link className="btn btn-secondary" to={`/games/${id}/wishes`}>
           Мои пожелания

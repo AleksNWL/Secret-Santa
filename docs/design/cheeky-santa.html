@@ -1,0 +1,57 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cheeky Santa · Три варианта обзора</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:28px 3%;max-width:1290px;background:#eeedeb;color:#232220;font:15px Arial,sans-serif}body.dark{background:#161618;color:#faf7ed}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+header{margin-bottom:26px}header b{font:bold italic 26px Georgia;letter-spacing:-1px}button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;border-radius:30px;padding:10px 14px;font-weight:bold;font-size:13px}button:hover{filter:brightness(.91);text-decoration:underline}nav,#theme{background:#8882;border-radius:30px;padding:4px;gap:0}#theme{padding:14px 18px}[aria-pressed=true]{background:#222;color:white}.dark [aria-pressed=true]{background:white;color:#222}
+main{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}section{min-width:0}h2{font-size:16px;letter-spacing:-.4px;margin:0 0 12px}h2 span{opacity:.55;margin-right:8px}
+article{--ink:#421d20;--accent:#ac1732;--paper:#fff8e9;--panel:#fffdf6;background:var(--paper);color:var(--ink);border-radius:30px;overflow:hidden;padding:20px;box-shadow:0 10px 25px #2114110a,inset 0 0 0 1px #8882;min-height:665px}
+.row{font-size:13px;font-weight:bold}.avatar{border-radius:50%;background:var(--ink);color:var(--paper);width:32px;text-align:center;line-height:32px}
+h1{font-size:26px;letter-spacing:-1px;line-height:1.04;margin:12px 0}small{font:700 10px Arial;letter-spacing:1.5px;text-transform:uppercase}
+.hero{text-align:center;padding:18px 0}.a h1,.a strong{font-family:Georgia,serif}.a h1{font-style:italic;font-size:30px}.a .hero{margin:18px 0 14px;background:var(--panel);border:5px solid transparent;border-image:repeating-linear-gradient(45deg,#b53741 0 9px,transparent 9px 18px,#326259 18px 27px,transparent 27px 36px) 5;padding:20px 8px}.a small{color:var(--accent)}
+.art{display:block;width:100%;height:143px;overflow:visible}strong{display:block;font-size:32px;letter-spacing:-1px}p{font-size:14px;line-height:1.45;margin:7px 0 15px}.cta{width:100%;padding:16px 5px;background:var(--accent);color:white;font-size:15px}.pair{margin:14px 0;border-top:1px dashed #92847180;padding-top:12px}.pair div{display:flex;justify-content:space-between;gap:5px;font-size:13px;padding:6px 0;flex-wrap:wrap}.extra{display:flex;gap:8px;margin-top:12px}.extra button{flex:1;background:#90847819;padding:13px 3px}
+.b{--paper:#edf3ee;--ink:#123b32;--accent:#174f42;--panel:white}.b .hero{background:linear-gradient(#092e36,#32695f);color:#fffce3;margin:-20px -20px 0;padding:20px 20px 0;text-align:left}.b .art{width:calc(100% + 40px);margin:0 -20px;height:auto}.b h1{font:normal 32px Georgia}.b .avatar{background:#ffffff20;color:white}.b .box{background:var(--panel);border-radius:22px;padding:18px;margin-top:-30px;position:relative}.b .pair{margin-top:5px;border:0;padding:0}
+.c{--paper:#ffe0e8;--panel:#fff7e7;--ink:#391429;--accent:#b2163c}.c .hero{text-align:left;position:relative}.c h1{font:1000 36px/.96 Arial;letter-spacing:-2px;text-transform:uppercase;max-width:250px}.c small{background:var(--ink);color:var(--paper);padding:6px 10px;border-radius:6px;display:inline-block;transform:rotate(-3deg)}.c .art{height:166px;background:#ffb6ca;border:2px solid #391429;border-radius:20px;margin-top:16px}.c .box{background:var(--panel);padding:16px;border:2px solid var(--ink);border-radius:18px;box-shadow:3px 4px var(--ink)}.c .cta{border:2px solid #391429;border-radius:12px}.c .pair{margin:0 0 10px}
+.dark .a{--ink:#fff2db;--paper:#291d20;--panel:#39272b;--accent:#b8213e}.dark .a small{color:#ffa8ae}.dark .b{--ink:#edfff1;--paper:#0e2426;--panel:#1b3839;--accent:#276957}.dark .c{--ink:#ffdce6;--paper:#331529;--panel:#481d34}
+footer{font-size:13px;opacity:.76;margin:20px 0}dialog{border:none;border-radius:24px;padding:24px;max-width:min(360px,92vw);color:#321e22;background:#fff9ed}dialog::backdrop{background:#140e1bab}dialog button{background:#921433;color:white}
+@media(max-width:980px){main{grid-template-columns:1fr;max-width:420px;margin:auto;gap:30px}header,footer{max-width:420px;margin:0 auto 20px}footer{margin-top:20px}nav{order:3;width:100%}nav button{flex:1;padding:11px 1px}article{min-height:0;padding:16px}.b .hero{margin:-16px -16px 0}.c h1{font-size:31px}}
+</style>
+<header><b>Cheeky Santa</b><nav><button>Конверт</button><button>Подготовка</button><button>Вручение</button></nav><button id="theme">☾ Тёмная</button></header>
+<main></main><footer>Макеты обзора игры · Вымышленные данные · 2026 <span>Все действия остаются внутри демо</span></footer>
+<dialog><h2></h2><p></p><button onclick="this.parentNode.close()">Закрыть</button></dialog>
+<script>
+const art=[
+`<svg class="art" viewBox="0 0 300 160"><defs><linearGradient id="paper" x2=".3" y2="1"><stop stop-color="#fff5df"/><stop offset="1" stop-color="#dbab77"/></linearGradient><radialGradient id="wax" cx=".35" cy=".2" r=".8"><stop stop-color="#f95447"/><stop offset="1" stop-color="#8f071d"/></radialGradient></defs>
+<g fill="#c59045" font-size="26"><text x="9" y="61">✦</text><text x="262" y="118">✦</text><text x="245" y="37">✧</text></g>
+<g transform="rotate(-8 150 80)" style="filter:drop-shadow(0px 10px 6px #54251638)"><rect x="58" y="24" width="184" height="112" rx="6" fill="url(#paper)"/><path d="M58 132L144 67Q150 62 156 67L242 132Q242 136 235 136H65Q58 136 58 132" fill="#ffe1b5"/><path d="M58 28L143 95Q150 100 157 95L242 28Z" fill="#a16642" opacity=".42"/><path d="M58 28L143 88Q150 94 157 88L242 28Q242 24 236 24H64Q58 24 58 28" fill="#fff1d5"/><circle cx="150" cy="84" r="24" fill="url(#wax)" stroke="#a01a1e" stroke-width="2"/><circle cx="150" cy="83" r="19" fill="none" stroke="#f68266"/><path fill="#ffe0a2" d="M150 69l-8 12h4l-7 11h22l-7-11h4z"/></g></svg>`,
+`<svg class="art" viewBox="0 0 360 163"><defs><path id="fir" d="M0 0l-11 29h5l-13 25h8l-17 31h56L11 54h8L6 29h5Z"/></defs><circle cx="263" cy="40" r="29" fill="#ffedb9"/>${Array.from({length:48},(_,i)=>'<circle fill="white" opacity=".78" cx="'+(i*137%360)+'" cy="'+(i*i*31%117)+'" r="'+(i%3*.55+.6)+'"/>').join('')}
+<path fill="#7fa99a" d="M0 85L50 49L110 83L199 34L290 89L360 55V163H0Z"/><path fill="#dbeae0" d="M159 56L199 34L230 53L197 46L188 52L183 48Z"/>
+${Array.from({length:23},(_,i)=>'<use href="#fir" fill="'+(i%2?'#235449':'#103839')+'" transform="translate('+i*17+' '+(45+i*33%46)+') scale('+(1-i%4*.11)+')"/>').join('')}
+<path fill="#e1efe9" d="M0 113Q80 98 180 119T360 103V163H0Z"/><path fill="#a44832" d="M140 123V92L165 68L191 92V123Z"/><path fill="#633022" d="M191 92H231V123H191Z"/><path fill="#fff9de" d="M130 94L165 61H209L239 94H187L165 72L141 94Z"/><path fill="#ffca59" d="M157 92h15v14h-15zM202 98h17v11h-17z"/><path fill="#fff" d="M0 145Q166 101 360 138V163H0Z"/><use href="#fir" transform="translate(46 22) scale(1.45)" fill="#092f30"/><use href="#fir" transform="translate(326 49) scale(1.2)" fill="#092f30"/></svg>`,
+`<svg class="art" viewBox="0 0 300 166"><g fill="#fff7c0" stroke="#471329" stroke-width="2"><path d="M48 20l5 23 19 6-19 6-5 23-5-23-20-6 20-6Z"/><path d="M252 79l6 22 17 6-17 5-6 20-6-20-17-5 17-6Z"/></g><g transform="rotate(10 150 85)" stroke="#46132a" stroke-width="3" stroke-linejoin="round"><path fill="#46132a" d="M91 68H221V151H91Z"/><rect x="84" y="62" width="130" height="82" rx="6" fill="#ec3154"/><path fill="#fff1b1" d="M135 62h28v82h-28z"/><path fill="#ffe297" d="M150 55Q75 50 95 18Q118 -8 150 55Q178 -8 202 18Q222 48 150 55Z"/><rect x="75" y="51" width="148" height="28" rx="6" fill="#ff4d59"/><path fill="#fff1b1" d="M131 51h36v28h-36z"/></g></svg>`]
+let stage=1
+const labels=['Твоё письмо','Выбери подарок','День вручения']
+const details=['Имя увидишь только ты','До 23 декабря · 19:00 МСК','27 декабря · 17:00 МСК']
+const action=['Открыть конверт','Пожелания получателя','Отметки вручения']
+function render(i){
+stage=i
+document.querySelectorAll('nav button').forEach((el,k)=>{el.setAttribute('aria-pressed',i===k);el.onclick=()=>render(k)})
+document.querySelector('main').innerHTML=['Зимняя почта','Северный лес','Праздничный поп'].map((name,k)=>{
+const top='<div class="row">Санта с друзьями <span class="avatar">А</span></div>'
+const title='<small>12 участников</small><h1>'+labels[i]+'</h1>'
+const info='<strong>'+['Кому даришь?','До 1 500 ₽','27 декабря'][i]+'</strong><p>'+(i===2?'Встречаемся в 17:00 МСК':details[i])+'</p>'
+const btn='<button class="cta" onclick="show(0)">'+action[i]+' →</button>'
+const dates='<div class="pair">'+(i!==1?'<div>Бюджет <b>До 1 500 ₽</b></div>':'')+(i===0?'<div>Выбор подарка <b>23 дек · 19:00 МСК</b></div>':'')+(i!==2?'<div>Вручение <b>27 дек · 17:00 МСК</b></div>':'')+(i===1?'<div>Я дарю <b>Выбираю подарок</b></div>':'')+(i===2?'<div>Я дарю <b>Вручено ✓</b></div>':'')+'</div>'
+return '<section><h2><span>0'+(k+1)+'</span>'+name+'</h2><article class="'+ 'abc'[k]+'">'+(k===0?top+'<div class="hero">'+title+art[k]+info+'</div>'+btn+dates:k===1?'<div class="hero">'+top+'<br>'+title+art[k]+'</div><div class="box">'+info+btn+'</div>'+dates:top+'<div class="hero">'+title+art[k]+'</div><div class="box">'+info+dates+btn+'</div>')+'<div class="extra"><button onclick="show(1)">Моя анкета</button><button onclick="show(2)">Чаты</button></div></article></section>'
+}).join('')
+}
+function show(n){
+const d=document.querySelector('dialog')
+d.querySelector('h2').textContent=['Пожелания Леры','Моя анкета','Чаты','Я дарю · Мне дарят'][n|| (stage===2?3:0)]
+d.querySelector('p').textContent=['Хочу тёплые варежки или книгу про путешествия. Пожалуйста, без сладостей.','Буду рад термокружке для прогулок. Любимый цвет — зелёный.',stage===0?'Диалог с получателем появится после открытия конверта.':'Твой Тайный Санта · Новых сообщений нет. Получатель Лера · Новых сообщений нет.','Подарок вручён ✓ · Свой подарок пока не получил. Это пример двух независимых отметок.'][n|| (stage===2?3:0)]
+if(!n&&!stage)render(1)
+d.showModal()
+}
+document.querySelector('#theme').onclick=e=>e.target.textContent=document.body.classList.toggle('dark')?'☀ Светлая':'☾ Тёмная'
+render(1)
+</script></html>

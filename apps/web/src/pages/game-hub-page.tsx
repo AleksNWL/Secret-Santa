@@ -1,3 +1,4 @@
+import { GiftProgress } from '@/features/games/gift-progress';
 import { GiftLoader } from '@/shared/ui/gift-loader';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -344,26 +345,26 @@ function PreparingStage({
           <BrandIcon name="envelope" size={88} />
           <BrandIcon name="tree" size={40} className="hub-envelope-seal" />
           <h2 className="hub-envelope-title">Секретное письмо ждёт</h2>
-          <p className="hub-desc">Никому ни слова — сначала открой конверт.</p>
+          <p className="hub-desc">Загляни внутрь, когда будешь один.</p>
           <Link className="btn btn-hero" to={`/games/${game.id}/recipient`}>
-            Узнать, кому дарю
+            К конверту
           </Link>
         </div>
       ) : null}
 
       {revealed && !sealed ? (
         <div className="hub-envelope-hero hub-envelope-open">
-          <BrandIcon name="mask" size={56} />
-          <h2 className="hub-envelope-title">Получатель уже открыт</h2>
+          <p className="eyebrow">Бюджет подарка</p>
+          <h2 className="hub-envelope-title">{formatBudget(game.budget)}</h2>
           <p className="hub-desc">
-            Можно свериться с пожеланиями и написать в чат.
+            Выбрать до {formatDateTime(game.giftDeadlineAt, game.timezone)}
           </p>
           <div className="actions" style={{ marginTop: 0 }}>
             <Link
               className="btn btn-primary"
               to={`/games/${game.id}/recipient`}
             >
-              К получателю
+              Пожелания получателя
             </Link>
             {game.cta.canOpenChats ? (
               <Link
@@ -378,8 +379,15 @@ function PreparingStage({
       ) : null}
 
       <div className="hub-meta-row">
-        <span>До дедлайна: {formatCountdown(game.giftDeadlineAt)}</span>
-        <span>{formatBudget(game.budget)}</span>
+        {(sealed || !revealed) && (
+          <>
+            <span>
+              Выбрать до {formatDateTime(game.giftDeadlineAt, game.timezone)}
+            </span>
+            <span>{formatBudget(game.budget)}</span>
+          </>
+        )}
+        <span>Вручение · {formatDateTime(game.exchangeAt, game.timezone)}</span>
         <span>
           Анкеты {game.counts.wishesFilled}/{game.counts.playing}
         </span>
@@ -414,7 +422,9 @@ function ExchangeStage({
         <BrandIcon name="gift" size={40} />
         <p className="hub-countdown-label">День вручения</p>
         <p className="type-numeric hub-countdown-value">
-          {formatCountdown(game.exchangeAt)}
+          {Date.parse(game.exchangeAt) > Date.now()
+            ? formatCountdown(game.exchangeAt)
+            : 'Время дарить'}
         </p>
         <p className="muted">
           {formatDateTime(game.exchangeAt, game.timezone)}
@@ -459,79 +469,6 @@ function DoneStage({ game }: { game: GameHub }) {
           <Link className="btn btn-secondary" to={`/games/${game.id}/chats`}>
             К чатам
           </Link>
-        ) : null}
-      </div>
-    </div>
-  );
-}
-
-function GiftProgress({
-  me,
-  pending,
-  onGift,
-}: {
-  me: NonNullable<GameHub['myMembership']>;
-  pending: boolean;
-  onGift: (payload: {
-    giftSelected?: boolean;
-    giftReady?: boolean;
-    giftGiven?: boolean;
-    giftReceived?: boolean;
-  }) => void;
-}) {
-  const steps = [
-    me.giftSelectedAt ? 'выбран' : null,
-    me.giftReadyAt ? 'готов' : null,
-    me.giftGivenAt ? 'вручён' : null,
-    me.giftReceivedAt ? 'свой получен' : null,
-  ].filter(Boolean);
-
-  return (
-    <div className="hub-gift">
-      <p className="invite-card-kicker">Мой подарок</p>
-      <p className="muted">
-        {steps.length ? steps.join(' · ') : 'ещё без отметок'}
-      </p>
-      <div className="actions" style={{ marginTop: 0 }}>
-        {!me.giftSelectedAt ? (
-          <button
-            type="button"
-            className="btn btn-secondary"
-            disabled={pending}
-            onClick={() => onGift({ giftSelected: true })}
-          >
-            Отметить: выбрал
-          </button>
-        ) : null}
-        {!me.giftReadyAt ? (
-          <button
-            type="button"
-            className="btn btn-secondary"
-            disabled={pending}
-            onClick={() => onGift({ giftReady: true })}
-          >
-            Отметить: подарок готов
-          </button>
-        ) : null}
-        {!me.giftGivenAt ? (
-          <button
-            type="button"
-            className="btn btn-secondary"
-            disabled={pending}
-            onClick={() => onGift({ giftGiven: true })}
-          >
-            Отметить: подарил
-          </button>
-        ) : null}
-        {!me.giftReceivedAt ? (
-          <button
-            type="button"
-            className="btn btn-secondary"
-            disabled={pending}
-            onClick={() => onGift({ giftReceived: true })}
-          >
-            Отметить: получил
-          </button>
         ) : null}
       </div>
     </div>

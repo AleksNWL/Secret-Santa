@@ -1,6 +1,6 @@
 @import 'tailwindcss';
 
-/* ADR-008 Cheeky Editorial Ops — cream / cherry / ink (+ dark ops) */
+/* ADR-009 Northern Forest */
 :root,
 html[data-theme='light'] {
   /* Brand raw */
@@ -13,31 +13,31 @@ html[data-theme='light'] {
   --brand-gold: #e4bd78;
 
   /* Semantic */
-  --color-bg: #fff4e6;
-  --color-surface: #fff9f0;
+  --color-bg: #edf3ee;
+  --color-surface: #f6faf7;
   --color-surface-elevated: #ffffff;
-  --color-surface-tint: #f8e8dc;
-  --color-primary: #d51f36;
-  --color-primary-hover: #be1a2f;
-  --color-primary-pressed: #98091f;
+  --color-surface-tint: #e1efe9;
+  --color-primary: #174f42;
+  --color-primary-hover: #216353;
+  --color-primary-pressed: #103b34;
   --color-primary-ink: #ffffff;
-  --color-secondary: #173d32;
+  --color-secondary: #225c51;
   --color-secondary-soft: #d8ebe3;
   --color-accent: #e4bd78;
-  --color-accent-soft: #f5c8d5;
-  --color-ink: #261d20;
-  --color-ink-secondary: #5c4a4e;
-  --color-ink-muted: #8a7579;
-  --color-border: #e8d5c8;
-  --color-focus: #173d32;
-  --color-ok: #173d32;
-  --color-warning: #b8863a;
-  --color-error: #a01028;
+  --color-accent-soft: #f9ded6;
+  --color-ink: #123b32;
+  --color-ink-secondary: #3b5e56;
+  --color-ink-muted: #526d65;
+  --color-border: #cddfd7;
+  --color-focus: #176353;
+  --color-ok: #17634a;
+  --color-warning: #885617;
+  --color-error: #a22e35;
   --color-disabled: color-mix(in srgb, var(--color-ink) 38%, var(--color-bg));
   --color-overlay: rgb(38 29 32 / 0.45);
   --color-shadow: rgb(38 29 32 / 0.1);
-  --envelope-fill: #fff9f0;
-  --envelope-flap: #d51f36;
+  --envelope-fill: #f5faf4;
+  --envelope-flap: #226558;
   --envelope-seal: #98091f;
   --envelope-ink: #98091f;
 
@@ -49,8 +49,8 @@ html[data-theme='light'] {
   --color-accent-ink: var(--color-primary-ink);
   --surface-pattern: #f0e4d4;
 
-  /* Typography — Unbounded (display) + Manrope (UI); both Cyrillic */
-  --font-display: 'Unbounded', 'Avenir Next', 'Segoe UI', sans-serif;
+  /* Typography — Georgia (display) + Manrope (UI); both Cyrillic */
+  --font-display: Georgia, 'Times New Roman', serif;
   --font-body: 'Manrope', 'Avenir Next', 'Segoe UI', sans-serif;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
@@ -106,31 +106,31 @@ html[data-theme='dark'] {
   --brand-pine: #173d32;
   --brand-gold: #e4bd78;
 
-  --color-bg: #14080a;
-  --color-surface: #241418;
-  --color-surface-elevated: #2e1a1f;
-  --color-surface-tint: #1a1012;
-  --color-primary: #e84555;
-  --color-primary-hover: #f0626e;
-  --color-primary-pressed: #c6283a;
-  --color-primary-ink: #fff4e6;
-  --color-secondary: #2f6b58;
-  --color-secondary-soft: #1b332c;
-  --color-accent: #e4bd78;
-  --color-accent-soft: #5a3340;
-  --color-ink: #fff4e6;
-  --color-ink-secondary: #d4c0c4;
-  --color-ink-muted: #a89296;
-  --color-border: #3d282c;
-  --color-focus: #e4bd78;
-  --color-ok: #3d9b7a;
-  --color-warning: #e4bd78;
-  --color-error: #ff8a95;
+  --color-bg: #0e2426;
+  --color-surface: #122d30;
+  --color-surface-elevated: #1b3839;
+  --color-surface-tint: #10292b;
+  --color-primary: #99dcc5;
+  --color-primary-hover: #b2ead4;
+  --color-primary-pressed: #73c6ac;
+  --color-primary-ink: #092f2b;
+  --color-secondary: #a0decb;
+  --color-secondary-soft: #214740;
+  --color-accent: #ffda95;
+  --color-accent-soft: #58383b;
+  --color-ink: #edfff1;
+  --color-ink-secondary: #c1dcd5;
+  --color-ink-muted: #a5c2bc;
+  --color-border: #365957;
+  --color-focus: #ffda95;
+  --color-ok: #99dfbd;
+  --color-warning: #ffd488;
+  --color-error: #ffa8a1;
   --color-disabled: color-mix(in srgb, var(--color-ink) 35%, var(--color-bg));
   --color-overlay: rgb(20 8 10 / 0.7);
   --color-shadow: rgb(0 0 0 / 0.45);
-  --envelope-fill: #2a1418;
-  --envelope-flap: #d51f36;
+  --envelope-fill: #163332;
+  --envelope-flap: #226558;
   --envelope-seal: #e4bd78;
   --envelope-ink: #e4bd78;
 

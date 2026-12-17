@@ -10,7 +10,6 @@ import {
   formatDateTime,
 } from '@/shared/lib/dates';
 import { BrandIcon } from '@/shared/ui/brand-icons';
-import { HolidayOrnaments } from '@/shared/ui/holiday-ornaments';
 
 export function GamesPage() {
   const [searchParams] = useSearchParams();
@@ -32,19 +31,16 @@ export function GamesPage() {
       className={`home-page${showingArchived ? ' home-page-archive' : ''}`}
     >
       <header className="home-hero">
-        <HolidayOrnaments />
-        <p className="eyebrow">
-          {showingArchived ? 'Архив миссий' : 'Твои игры'}
-        </p>
+        <p className="eyebrow">{showingArchived ? 'Архив игр' : 'Твои игры'}</p>
         <h1 className="home-title">
-          {showingArchived ? 'Уже отгремело' : `Привет, ${name}`}
+          {showingArchived ? 'Прошлые праздники' : `Привет, ${name}`}
         </h1>
         <p className="home-lede">
           {showingArchived
             ? 'Завершённые и отменённые игры — без суеты.'
             : isEmpty
               ? 'Собери своих. Запусти жеребьёвку. Сохрани интригу.'
-              : 'Ближайшие секреты и то, что ждёт внимания.'}
+              : 'Здесь твои игры, сроки и подсказки для подарков.'}
         </p>
 
         {!showingArchived ? (
@@ -111,7 +107,7 @@ function HomeEmptyWelcome() {
     <div className="home-empty">
       <div className="home-empty-lead">
         <BrandIcon name="mask" size={56} title="Нет активных игр" />
-        <p className="empty-state-title">Операция ещё не началась</p>
+        <p className="empty-state-title">Пока нет игр</p>
         <p>
           Создай игру для компании или вступи по коду — дальше Тайный Санта
           возьмёт интригу на себя.
